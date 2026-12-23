@@ -2556,7 +2556,11 @@ a.btn { text-decoration: none; }
     }
     cardEl.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('#scratchAllBtn')) return;
-      if (!revealed) { try { showToast('은색 하트를 문질러 보세요'); } catch (err) {} return; }
+      if (!revealed) {
+        if (suppressFlipClick) return;   /* the click that ends a scratching gesture is not a "tap to open" */
+        try { showToast('은색 하트를 문질러 보세요'); } catch (err) {}
+        return;
+      }
       toggleFlip();
     });
     cardEl.addEventListener('keydown', function (e) {
