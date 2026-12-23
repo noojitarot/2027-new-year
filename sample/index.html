@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>누지타로 신년운세 종이무대</title>
+<script>
+/* Time-of-day backdrop in five stages (by the visitor's device clock):
+   dawn 04:00-05:59 · morning 06:00-09:59 · day 10:00-15:59 · sunset 16:00-17:59 · night 18:00-03:59.
+   ?tod=dawn|morning|day|sunset|night overrides for preview/testing (?time=day|night still works).
+   data-tod drives the backdrop image; data-time keeps the old "night" flag for the warm night wash
+   and the candle glow. Set before CSS paints to avoid a flash. */
+(function () {
+  var q = null;
+  try { q = new URLSearchParams(window.location.search); } catch (e) {}
+  var t = q ? (q.get('tod') || q.get('time')) : null;
+  if (t !== 'dawn' && t !== 'morning' && t !== 'day' && t !== 'sunset' && t !== 'night') {
+    var h = new Date().getHours();
+    t = (h >= 4 && h < 6) ? 'dawn'
+      : (h >= 6 && h < 10) ? 'morning'
+      : (h >= 10 && h < 16) ? 'day'
+      : (h >= 16 && h < 18) ? 'sunset'
+      : 'night';
+  }
+  document.documentElement.setAttribute('data-tod', t);
+  document.documentElement.setAttribute('data-time', t === 'night' ? 'night' : 'day');
+})();
+</script>
+<style>
+/*
+  Whimsy + cozy paper-cutout stage (version 5):
+  Not a grand velvety theatre — a warm, sunny attic / little forest post office in colored pencil
+  and gouache paper cutouts. Pure warm-white wall (no blue cast, day or night) with an ARCHED
+  white painted wood window (gentle arch top, compact height so white wall shows below it) onto a
+  snowy winter landscape (five time-of-day versions switch automatically by local time: dawn,
+  morning, day, sunset, night — only the view through the glass and the faint light around the
+  window change, the white wall and frame stay the same pixels), paper
+  snowflakes drifting softly inside the arched glass, tiny warm champagne fairy-light bulbs on
+  the star garland that hold a very faint, still glow only at night, a pink + pale-green tartan rug (from the
+  user's own tartan pattern) on a pale natural oak floor, warm ivory-cream linen curtains with a
+  soft rounded scalloped valance carrying a Bode-style hand-cut patchwork band (cream, deep forest
+  green, burgundy, indian pink, mustard) with running-stitch seams, a thick crochet (koba-neul) shell lace
+  trim, a limp, slouchy, frayed ecru linen-gauze ribbon drooping from the centre seam, and tiny hand-embroidered motifs
+  (little lamb + mustard star on the left, a green four-leaf clover on the right), plus soft
+  vertical folds (their wavy inner edges gather softly toward the sides when opened), a warm
+  champagne rose-gold foil star garland swag (rose-champagne foil that matches the indian-pink
+  logo and tartan rug) across the clean white wall with a dusty indian-pink
+  Ballet-script "nooji tarot" + rose "2027 New Year Fortune" logo image (title-logo.png,
+  rendered with the free Google Fonts 'Ballet' as a picture so it never depends on web fonts)
+  sitting right on the wall, a wall-hugging half-moon
+  (semi-circular) oak console table with all four legs level on the floor (no shadow behind)
+  parked right under the window sill with a small cream crochet lace doily lying on the tabletop
+  under the teacup and one lace corner hanging naturally over the front edge, a teacup on the
+  left, a slender brass candlestick with a lit candle flame on the right, two little cream
+  flying lambs with tiny angel wings, each carrying a burgundy wax-sealed letter in its mouth,
+  and on the floor at the front right, in front of the table's legs and the right-front corner of
+  the tartan rug, a generous bundle of vintage envelopes (twine tie, burgundy wax seal, postage
+  stamps) with two little gift boxes (burgundy, blush pink) set in front of its lower front edge; the left floor corner is left clear
+  so the pink tartan rug reads clean across it.
+  Tapping the curtain opens it with a light, airy, hushed linen swish (curtain-open.mp3, played soft at 0.23) and a soft little hand-bell "ding-a-ling" bell chime; tapping the sealed envelope
+  plays the familiar paper "슥삭" swish (paper-open.mp3), peels the wax seal, flips the top flap open and lets the letter sheet rise a little
+  before opening the cotton-paper letter (warm beige paper frame, the Ballet-script "Happy New Year" header
+  at the top, photo chapters with readings, PDF keepsake) on the warm dusty-rose table — the "inside of the envelope".
+*/
+
+@font-face {
+  font-family: 'Alex Brush';
+  src: url('AlexBrush-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('CormorantGaramond.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('CormorantGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+/* Bookmark back of the 06 mindset heart card: Nanum Myeongjo (Bold / ExtraBold, SIL Open Font License).
+   Shipped as local files so the card reads the same in the mini-app (no network) and on the web. */
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('NanumMyeongjo-700.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('NanumMyeongjo-800.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Letter salutation ("누룽지 님께"): plain text in the mini-app's built-in Hahmlet serif,
+   17px, burgundy #6E232B with a gentle 0.06em tracking — no image, no custom web font. */
+
+:root {
+  --table-top: #EBD3CF;
+  --table-bottom: #DFC0BB;
+  --ivory: #F8F3E8;
+  --burgundy: #6E232B;
+  --deep-burgundy: #3A1116;
+  --dusty-rose: #B4746D;
+  --ink: #3D2124;
+  --ink-soft: #755558;
+  --gold: #C8A262;
+  --banner-ink: #B86B74;
+  --banner-sub: #AE5F6A;
+  --stage-dark: #6A4A38;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--stage-dark);
+  color: var(--ink);
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+/* =========================================================
+   STAGE VIEW
+   ========================================================= */
+body[data-view="stage"] .letter-view { display: none; }
+/* the stage stays alive (hidden, out of flow) so its paper-drop animations are not restarted */
+body[data-view="letter"] .stage-frame {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+body[data-view="letter"] {
+  background:
+    linear-gradient(175deg, rgba(240, 232, 220, 0.90) 0%, rgba(229, 217, 200, 0.94) 100%),
+    url('paper-tex.jpg') center / cover repeat;
+  padding: max(22px, env(safe-area-inset-top)) 16px max(30px, env(safe-area-inset-bottom));
+}
+
+.stage-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #7A5643;
+}
+/* On taller phones the bands above and below the 9:16 stage glow softly with the warm ivory-cream curtain */
+.stage-frame::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  background: #CBBBA8 url('curtain-left.png') center / cover no-repeat;
+  filter: blur(26px) brightness(0.95) saturate(0.9);
+  transform: scale(1.18);
+  opacity: 0.95;
+  pointer-events: none;
+}
+.stage-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(115% 80% at 50% 46%, rgba(70, 42, 26, 0) 48%, rgba(62, 34, 20, 0.34) 100%);
+  pointer-events: none;
+}
+
+/* The scene is always the 9:16 drawing: every layer is placed by % of this same canvas.
+   It is also a size container (container-type: inline-size) so the stage hint pill can size
+   itself in cqw and keep the same proportion to the envelope at 320 / 390 / 1280 widths. */
+.scene {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  width: min(100%, 520px, calc(100dvh * 0.5625));
+  aspect-ratio: 9 / 16;
+  flex: 0 0 auto;
+  background: #F4F2EC url('stage-bg-day.jpg') center / 100% 100% no-repeat;
+  overflow: hidden;
+  box-shadow: 0 18px 52px rgba(74, 44, 26, 0.35), 0 0 0 1px rgba(150, 102, 66, 0.25);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* five-stage time-of-day snowy backdrops (all 756x1344, same window / wall / floor / rug pixels;
+   only the view through the glass and the light around the window change) */
+html[data-tod="dawn"] .scene { background-image: url('stage-bg-dawn.jpg'); }
+html[data-tod="morning"] .scene { background-image: url('stage-bg-morning.jpg'); }
+html[data-tod="sunset"] .scene { background-image: url('stage-bg-sunset.jpg'); }
+html[data-tod="night"] .scene {
+  background-image: url('stage-bg-night.jpg');
+  background-color: #F7F5F0;
+}
+
+/* ---------- Snowfall outside the arched window, clipped to the glass shape ----------
+   Measured on the 756x1344 backdrops (slimmed frame): the arched glass spans x 235-520,
+   y 316-807; the arch springs from the straight sides at y≈446 up to the apex (x≈378,
+   y 316) and meets the bottom rail at y 807. The polygon is in scene percentages, so the
+   box is the full stage and the clip follows the arch on any screen size. */
+.snow-window {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-clip-path: polygon(31.08% 60.04%, 31.08% 33.18%, 32.28% 30.65%, 33.47% 29.09%, 34.66% 27.98%, 35.85% 27.08%, 37.04% 26.41%, 38.1% 25.89%, 39.29% 25.37%, 40.48% 24.93%, 41.67% 24.55%, 42.86% 24.26%, 44.05% 23.96%, 45.24% 23.81%, 46.43% 23.66%, 47.62% 23.59%, 48.81% 23.51%, 49.87% 23.51%, 51.06% 23.51%, 52.25% 23.51%, 53.44% 23.59%, 54.63% 23.74%, 55.82% 24.03%, 57.01% 24.26%, 58.2% 24.63%, 59.39% 24.93%, 60.58% 25.3%, 61.77% 25.89%, 62.83% 26.41%, 64.02% 27.08%, 65.21% 27.9%, 66.4% 28.79%, 67.59% 30.36%, 68.78% 32.89%, 68.78% 60.04%);
+  clip-path: polygon(31.08% 60.04%, 31.08% 33.18%, 32.28% 30.65%, 33.47% 29.09%, 34.66% 27.98%, 35.85% 27.08%, 37.04% 26.41%, 38.1% 25.89%, 39.29% 25.37%, 40.48% 24.93%, 41.67% 24.55%, 42.86% 24.26%, 44.05% 23.96%, 45.24% 23.81%, 46.43% 23.66%, 47.62% 23.59%, 48.81% 23.51%, 49.87% 23.51%, 51.06% 23.51%, 52.25% 23.51%, 53.44% 23.59%, 54.63% 23.74%, 55.82% 24.03%, 57.01% 24.26%, 58.2% 24.63%, 59.39% 24.93%, 60.58% 25.3%, 61.77% 25.89%, 62.83% 26.41%, 64.02% 27.08%, 65.21% 27.9%, 66.4% 28.79%, 67.59% 30.36%, 68.78% 32.89%, 68.78% 60.04%);
+}
+.glass-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.09) 100%);
+  pointer-events: none;
+}
+.snow-col {
+  position: absolute;
+  top: 23.4%;
+  height: 36.9%;
+  width: 0;
+  animation: snowFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes snowFall {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+.snow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sz, 4px);
+  height: var(--sz, 4px);
+  margin-left: calc(var(--sz, 4px) / -2);
+  border-radius: 50%;
+  background: #FFFFFF;
+  /* pure white flake with a tiny cool cast shadow so it reads even on the pale snowscape */
+  box-shadow: 0 1px 1.4px rgba(92, 124, 166, 0.42), 0 0 3px rgba(255, 255, 255, 0.95);
+  opacity: 0.97;
+  animation: snowSway var(--sway-dur, 4s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+@keyframes snowSway {
+  0% { transform: translateX(calc(var(--sway, 10px) * -1)) rotate(-25deg); }
+  100% { transform: translateX(var(--sway, 10px)) rotate(25deg); }
+}
+/* a few hand-cut six-point paper snowflakes among the soft dots */
+.snow.star {
+  border-radius: 0;
+  background: linear-gradient(#fff, #fff) center / 100% 22% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 0.8px rgba(92, 124, 166, 0.5)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+}
+.snow.star::before,
+.snow.star::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff, #fff) center / 100% 22% no-repeat;
+  border-radius: 2px;
+}
+.snow.star::before { transform: rotate(60deg); }
+.snow.star::after { transform: rotate(-60deg); }
+
+/* ---------- Evening wash for the night backdrop: only a warm candle glow around the flame
+   and a whisper of warm dusk vignette. No blue/indigo overlay, so the white wall and the
+   white window frame stay pure white at night too. ---------- */
+.night-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background:
+    radial-gradient(21% 12% at 65.55% 58.15%, rgba(255, 198, 116, 0.40) 0%, rgba(255, 188, 104, 0.14) 46%, rgba(255, 178, 98, 0) 78%),
+    radial-gradient(120% 86% at 50% 46%, rgba(62, 44, 34, 0) 62%, rgba(58, 42, 32, 0.09) 100%);
+}
+html[data-time="night"] .night-wash { opacity: 1; }
+
+/* ---------- Time-of-day window light: a soft halo of window light spilling onto the white wall
+   (a ring around the window, so the glass and its colours are left alone). Clear pale blue at
+   dawn, an almost-clean cool white in the morning, a whisper of warm white at day, a breath of
+   dusty rose-lavender at sunset; kept faint so the wall and the white window frame stay clean
+   at every hour.
+   Night has no halo here (the candle glow in .night-wash only). ---------- */
+.sky-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+html[data-tod="dawn"] .sky-wash {
+  opacity: 1;
+  background: radial-gradient(47% 37% at 50% 42%, rgba(210, 229, 255, 0) 0 56%, rgba(210, 229, 255, 0.30) 66%, rgba(210, 229, 255, 0) 92%);
+}
+html[data-tod="morning"] .sky-wash {
+  opacity: 1;
+  background: radial-gradient(47% 37% at 50% 42%, rgba(250, 253, 255, 0) 0 56%, rgba(250, 253, 255, 0.20) 66%, rgba(250, 253, 255, 0) 92%);
+}
+html[data-tod="day"] .sky-wash {
+  /* daylight: only a whisper of warm white — no yellow tint on the wall */
+  opacity: 1;
+  background: radial-gradient(47% 37% at 50% 42%, rgba(255, 248, 236, 0) 0 56%, rgba(255, 248, 236, 0.07) 66%, rgba(255, 248, 236, 0) 92%);
+}
+html[data-tod="sunset"] .sky-wash {
+  /* dusk: a breath of dusty rose-lavender around the window, never a red flush */
+  opacity: 1;
+  background: radial-gradient(47% 37% at 50% 42%, rgba(198, 164, 190, 0) 0 56%, rgba(198, 164, 190, 0.12) 66%, rgba(198, 164, 190, 0) 93%);
+}
+
+.scene.leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  transition: opacity 0.42s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* snapping back from the letter to the open stage without replaying transitions */
+.scene.instant, .scene.instant * { transition: none !important; }
+
+.scene.open { cursor: default; }
+
+/* ---------- Curtains (warm ivory-cream linen, rounded scalloped valance with a bright vintage patchwork band in cream / botanical green / indian pink / butter mustard + a short, plain crochet scallop lace edge + a limp, frayed ecru linen-gauze ribbon drooping from the centre seam + tiny hand-embroidered motifs, soft wavy drape) ---------- */
+/* Each panel is a transparent PNG whose inner edge is a flowing S-curve. The wrapper slides sideways
+   from the top rod (translateX) while the cloth gathers toward the outer edge (scaleX + tiny skew),
+   so the opening is a soft drape motion instead of a straight ruler-like cut. */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 68%;
+  z-index: 20;
+  will-change: transform;
+  transition: transform 1.35s cubic-bezier(0.45, 0.02, 0.18, 1);
+}
+.curtain img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  transform-origin: top left;
+  will-change: transform;
+  transition: transform 1.35s cubic-bezier(0.52, 0.01, 0.22, 1);
+}
+.curtain-left {
+  left: 0;
+  transform-origin: top left;
+  z-index: 21;
+}
+.curtain-right {
+  right: 0;
+  transform-origin: top right;
+  z-index: 20;
+}
+.curtain-right img { transform-origin: top right; }
+.scene.open .curtain-left { transform: translateX(-13.24%); }
+.scene.open .curtain-right { transform: translateX(13.24%); }
+.scene.open .curtain-left img { transform: scaleX(0.33) skewY(-1.2deg); }
+.scene.open .curtain-right img { transform: scaleX(0.33) skewY(1.2deg); }
+/* once the panels are gathered at the sides, their wrapper boxes must not catch taps
+   meant for the envelope and the table underneath */
+.scene.open .curtain { pointer-events: none; }
+
+/* soft shadow the curtains cast onto the stage while closed */
+.curtain-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 14px rgba(88, 48, 36, 0.42);
+  opacity: 1;
+  transition: opacity 0.95s ease 0.3s;
+}
+.scene.open .curtain-shadow { opacity: 0.22; }
+
+/* ---------- Small oval lace doily tag: tap to open the curtain ----------
+   The first-screen tag is back to 수인님's own small oval lace doily (doily-tag.png, 1268x983):
+   warm vintage-cream cotton with a delicate lace-punched edge (the curtain folds show softly
+   through the lace holes), no eyelet hole and no hanging string. The centre cream ellipse is
+   opaque so the two small lines inside stay crisp and legible; a very soft natural shadow is
+   baked into the PNG itself — no CSS box-shadow and no drop-shadow filter.
+   Left 51.85%: the doily's centre sits on the same vertical line as the curtain's centre seam
+   (≈51.8–52.0% of the stage width) and the bow knot above it. Sized small and tight
+   (width 45.5%), bottom 11% like the original doily tag.
+   Inside the solid cream ellipse (measured on doily-tag.png: x 23.0–76.8% at its widest,
+   y 22.9–72.8%, visual centre x 49.9%, y 47.9% of the PNG height) sit two lines, both kept
+   clear of the lace:
+   - "knock, knock": an inline SVG hand-stitched in burgundy thread (#6E232B) — a running
+     stitch (round thread ends, 16/13 dashes), one crooked little tilt and wobble per letter,
+     so it reads as slow hand embroidery and stays razor sharp at every size (no font needed).
+   - "탭하여 입장하기": live HTML lettering in soft dusty-pink (#B56571) Hahmlet centred under it
+     (the button's aria-label also names it). */
+.curtain-tag {
+  position: absolute;
+  left: 51.85%;
+  bottom: 11%;
+  width: 45.5%;
+  aspect-ratio: 1268 / 983;
+  transform: translateX(-50%);
+  z-index: 35;
+  padding: 0;
+  background: url('doily-tag.png') center / 100% 100% no-repeat;
+  border: 0;
+  box-shadow: none;
+  color: var(--burgundy);
+  font-family: 'Hahmlet', serif;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  container-type: inline-size;
+  animation: tagBreath 2.6s ease-in-out infinite;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.curtain-tag:active {
+  animation: none;
+  transform: translateX(-50%) scale(0.96);
+}
+/* the two lines' visible ink block is centred on the solid cream centre of the doily
+   (x 49.9%, y 47.9% of the PNG; the left/right 0.2% difference sits the box on x 49.9%) */
+.curtain-tag .tag-text {
+  position: absolute;
+  left: 0;
+  right: 0.2%;
+  top: 49%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.curtain-tag .tag-knock {
+  display: block;
+  width: 44cqw;
+  height: auto;
+  overflow: visible;
+  /* the stitched ink sits ~0.5 CSS px right of the SVG box centre — nudge it back to the cream centre */
+  transform: translateX(-0.46cqw);
+}
+.curtain-tag .tag-knock .st {
+  fill: none;
+  stroke: #6E232B;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 16 13;
+}
+.curtain-tag .tag-main {
+  margin-top: 1.5cqw;
+  transform: translateX(0.25cqw);
+  font-family: 'Hahmlet', serif;
+  font-size: 5.9cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #B56571;
+}
+.scene.open .curtain-tag {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  pointer-events: none;
+  animation: none;
+}
+@keyframes tagBreath {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.045); }
+}
+
+/* ---------- Warm champagne rose-gold foil star garland across the clean white wall ----------
+   banner.png (1331x273) is the warm champagne rose-gold / dusty-rose foil star garland with a
+   continuous thin string swag across the centre and no ribbon/velvet. It was recoloured from the
+   cold sky-blue silver foil to warm rose-champagne so its colour temperature sits with the
+   indian-pink logo and the pink tartan rug. The dusty indian-pink 'Ballet' script
+   "nooji tarot" and the small rose serif subtitle are a transparent PNG (title-logo.png) placed
+   in the open centre of the swag, so they look identical everywhere (local fonts are not loaded
+   in the iPhone app). */
+.banner-wrap {
+  position: absolute;
+  left: 50%;
+  top: 1.8%;
+  width: 90%;
+  z-index: 12;
+  transform: translateX(-50%) translateY(-150%);
+  opacity: 0;
+  pointer-events: none;
+}
+.scene.open .banner-wrap {
+  animation: bannerDrop 0.95s cubic-bezier(0.18, 0.9, 0.28, 1.06) 0.55s both;
+}
+@keyframes bannerDrop {
+  0% { transform: translateX(-50%) translateY(-150%) rotate(-5deg); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) rotate(0deg); opacity: 1; }
+}
+.banner {
+  position: relative;
+  container-type: inline-size;
+  transform-origin: 50% 20%;
+}
+.scene.open .banner {
+  animation: bannerBob 5.6s ease-in-out 1.6s infinite;
+}
+@keyframes bannerBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-1.1%) rotate(-0.45deg); }
+}
+.banner > img.garland {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(96, 74, 58, 0.16));
+  pointer-events: none;
+}
+
+/* ---------- Warm star-lights on the star garland (night only, still & very faint) ----------
+   Every foil star of banner.png (28 stars: 6 big hanging stars, 10 medium, 12 small/tiny;
+   the centre calligraphy stays clear) carries its own soft warm glow sitting right on the star
+   itself — a #FFF4D6 core fading through #FFE0A3 into a faint halo — instead of dots parked
+   on the string. --x / --y are the measured star centres in % of banner.png (1331x273) and
+   --g is the glow diameter in cqw (≈1.72x the star's own width) so each glow hugs its star.
+   No animation: no breathing, no twinkle, no keyframes — every star simply holds one steady,
+   whisper-faint light (--o 0.35-0.46, +20% over the earlier 0.28-0.38, the most delicate
+   reading that still says "lit"), and
+   the whole layer is lit ONLY at night (18:00-03:59); it stays off at dawn, morning, day and
+   sunset. */
+.garland-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+html[data-tod="night"] .garland-lights { opacity: 1; }
+.gl {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--g) * 1cqw);
+  height: calc(var(--g) * 1cqw);
+  margin: calc(var(--g) * -0.5cqw) 0 0 calc(var(--g) * -0.5cqw);
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(255,249,232,0.95) 0%, rgba(255,243,214,0.88) 25%, rgba(255,232,178,0.62) 55%, rgba(255,224,158,0.26) 72%, rgba(255,216,140,0.08) 88%, rgba(255,212,136,0) 100%);
+  opacity: var(--o, 0.40);
+}
+/* "nooji tarot" (Google Fonts 'Ballet' script, SIL OFL) + "2027 New Year Fortune" as one
+   transparent PNG (870x376) so the calligraphy never falls back to a system font on the
+   iPhone app. Centred in the banner box. */
+.title-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 39%;
+  height: auto;
+  display: block;
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(96, 74, 58, 0.10));
+}
+
+/* ---------- Little winged lambs carrying wax-sealed letters ---------- */
+/* dove.png (790x634, same slot/animation as the old paper dove) is a fluffy cream baby lamb with
+   small angel wings and a burgundy wax-sealed letter in its mouth, keyed cleanly out of white.
+   No filter: drop-shadow here — on iOS WebKit a drop-shadow on an opacity/transform-animated
+   layer painted a rectangular shadow box that faded in and out. The paper-cut lamb reads fine
+   without a shadow, and the cleaned PNG has no stray translucent pixels. */
+.dove {
+  position: absolute;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.dove-bob {
+  width: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.dove img {
+  width: 100%;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.dove-right { left: 62%; top: 22.5%; width: 24.5%; }
+.dove-left { left: 13%; top: 20.5%; width: 24.5%; }
+.dove-left img { transform: scaleX(-1); }
+.scene.open .dove-right {
+  animation: doveInRight 1.05s cubic-bezier(0.2, 0.8, 0.3, 1) 0.82s both;
+}
+.scene.open .dove-left {
+  animation: doveInLeft 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) 0.9s both;
+}
+.scene.open .dove-right .dove-bob {
+  animation: doveBob 3.9s ease-in-out 2.0s infinite;
+}
+.scene.open .dove-left .dove-bob {
+  animation: doveBob 4.4s ease-in-out 2.3s infinite reverse;
+}
+@keyframes doveInRight {
+  0% { transform: translate(70%, 95%) scale(0.72) rotate(-8deg); opacity: 0; }
+  35% { opacity: 1; }
+  62% { transform: translate(-2%, -4%) scale(1.03) rotate(3deg); }
+  80% { transform: translate(2%, 1%) scale(0.99) rotate(-1.5deg); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes doveInLeft {
+  0% { transform: translate(-75%, 90%) scale(0.7) rotate(8deg); opacity: 0; }
+  35% { opacity: 1; }
+  62% { transform: translate(2%, -4%) scale(1.03) rotate(-3deg); }
+  80% { transform: translate(-2%, 1%) scale(0.99) rotate(1.5deg); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes doveBob {
+  0%, 100% { transform: translateY(0) rotate(-2.2deg); }
+  50% { transform: translateY(-3.4%) rotate(2.6deg); }
+}
+
+/* ---------- Wall-hugging half-moon (semicircular) oak console table ----------
+   table.png (753x733): straight back edge sits flush against the wall. The window sill
+   ends at ≈66.1% of the stage (y 888 of 1344), so the tabletop back edge (y≈218 of 733)
+   is parked at 66.5% (top 57.96%, width 52.4% → height 28.69% of the stage) right under
+   the sill, with the back feet landing on the floor line and front feet on the rug.
+   A small cream crochet lace doily lies on the tabletop under the teacup and one lace
+   corner hangs naturally over the front edge (no lace skirt around the rim); teacup
+   left, brass candlestick right, clear middle. The lit candle flame sits inside .table
+   (top 0.68%, left 79.68%) so it rides with the table; the night candle glow in
+   .night-wash is centred on the same spot (65.55% 58.15%). */
+.table {
+  position: absolute;
+  left: 50%;
+  top: 57.96%;
+  width: 52.4%;
+  z-index: 9;
+  opacity: 0;
+  transform: translateX(-50%) translateY(7%) scale(0.95);
+  transition: opacity 0.7s ease 0.42s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
+  pointer-events: none;
+}
+.scene.open .table {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.table img {
+  width: 100%;
+  display: block;
+  /* no drop-shadow: the old dark halo behind the table is gone; the wood sits clean on the wall */
+  filter: none;
+}
+
+/* ---------- Lit candle flame on the brass candlestick (measured on table.png 753x733: wick tip at x 600, y 4 → 79.68% / 0.55%) ---------- */
+.candle-flame {
+  position: absolute;
+  left: 79.68%;
+  top: 0.68%;
+  width: 3.2%;
+  aspect-ratio: 40 / 80;
+  transform: translate(-50%, -100%);
+  z-index: 3;
+  pointer-events: none;
+}
+.flame-glow {
+  position: absolute;
+  inset: -170% -150% -60% -150%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 228, 150, 0.72) 0%, rgba(255, 190, 90, 0.32) 42%, rgba(255, 170, 60, 0) 72%);
+  filter: blur(1.2px);
+  opacity: 0.85;
+  transform-origin: 50% 70%;
+  animation: flameGlow 2.6s ease-in-out infinite;
+}
+.flame-sway {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 0 3px rgba(255, 190, 90, 0.75));
+  animation: flameSway 1.9s ease-in-out infinite;
+}
+.flame-sway svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+/* night mode: the candle glows warmer and a little wider */
+html[data-time="night"] .flame-glow {
+  inset: -230% -210% -95% -210%;
+  background: radial-gradient(closest-side, rgba(255, 224, 140, 0.95) 0%, rgba(255, 188, 88, 0.5) 44%, rgba(255, 165, 60, 0) 74%);
+  animation-name: flameGlowNight;
+}
+html[data-time="night"] .flame-sway {
+  filter: drop-shadow(0 0 5px rgba(255, 196, 96, 0.95)) drop-shadow(0 0 10px rgba(255, 170, 70, 0.55));
+}
+@keyframes flameSway {
+  0%, 100% { transform: scale(1, 1) rotate(0deg) skewX(0deg); }
+  18% { transform: scale(1.03, 0.97) rotate(-1.8deg) skewX(-2deg); }
+  36% { transform: scale(0.97, 1.04) rotate(1.5deg) skewX(2.5deg); }
+  54% { transform: scale(1.02, 0.98) rotate(-1deg) skewX(-1deg); }
+  72% { transform: scale(0.98, 1.03) rotate(1.8deg) skewX(1.5deg); }
+  90% { transform: scale(1.01, 0.99) rotate(-0.6deg) skewX(0deg); }
+}
+@keyframes flameGlow {
+  0%, 100% { opacity: 0.76; transform: scale(0.96); }
+  30% { opacity: 0.92; transform: scale(1.05); }
+  60% { opacity: 0.8; transform: scale(0.98); }
+  80% { opacity: 0.98; transform: scale(1.07); }
+}
+@keyframes flameGlowNight {
+  0%, 100% { opacity: 0.88; transform: scale(0.98); }
+  30% { opacity: 1; transform: scale(1.06); }
+  60% { opacity: 0.92; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1.09); }
+}
+
+/* ---------- Sealed envelope resting in the clear centre of the tabletop ---------- */
+.envelope-btn {
+  position: absolute;
+  left: 50%;
+  top: 61.3%;
+  width: 24.2%;
+  z-index: 11;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px) scale(0.78) rotate(-2deg);
+  transition:
+    opacity 0.62s ease 0.98s,
+    transform 0.72s cubic-bezier(0.2, 0.9, 0.25, 1.12) 0.98s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.scene.open .envelope-btn {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1) rotate(-2deg);
+}
+.envelope-btn:active {
+  transform: translateX(-50%) translateY(0) scale(0.95) rotate(-2deg);
+  transition-duration: 0.12s;
+  transition-delay: 0s;
+}
+/* Layered envelope, built from the original envelope.png (680x518) so nothing of its
+   vintage cream paper or burgundy wax seal changes when closed (the soft drop shadow is a
+   baked silhouette layer instead of filter: drop-shadow):
+     lining (z1, hidden pocket interior) ← letter (z2, sheet that rises) ← flap (z3, top flap
+     hinged on the top edge) ← body (z4, envelope with the flap area cut out) ← seal (z5).
+   Tap: the wax seal trembles and peels off, the flap flips up around the top edge, the letter
+   sheet slides up ~91px (24% of its height) out of the open pocket, then the letter view opens. */
+.env-stage {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 680 / 518;
+  animation: envFloat 3.8s ease-in-out 1.85s infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.env-stage > img {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.env-shadow, .env-lining, .env-body, .env-flap, .env-seal {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.env-shadow { z-index: 0; inset: auto; left: -17.65%; top: -23.17%; width: 135.29%; height: 146.33%; }
+.env-lining { z-index: 1; }
+.env-letter {
+  left: 20.55%;
+  top: 10.99%;
+  width: 51.47%;
+  height: auto;
+  z-index: 2;
+  transform-origin: 50% 0%;
+  transform: rotate(-7.27deg) translateY(0%);
+  filter: drop-shadow(0 3px 4px rgba(88, 52, 28, 0.28));
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.env-body { z-index: 4; }
+.env-flap {
+  z-index: 3;
+  transform-origin: 46.10% 9.07%;
+  transform: perspective(560px) rotate(-7.27deg) rotateX(0deg) rotate(7.27deg);
+}
+.env-seal {
+  z-index: 5;
+  transform-origin: 51.18% 58.40%;
+  will-change: transform, opacity;
+}
+/* opening choreography (about 0.9 s): seal trembles & peels (0.02–0.60 s) → flap flips up
+   (0.24–0.74 s) → letter rises out of the pocket (0.46–0.88 s), then .leaving fades to the letter */
+.scene.opening .env-seal {
+  animation: sealPeel 0.58s cubic-bezier(0.42, 0.04, 0.32, 1) 0.02s 1 both;
+}
+@keyframes sealPeel {
+  0%   { transform: rotate(0deg) scale(1) translate(0%, 0%); opacity: 1; }
+  10%  { transform: rotate(-7deg) scale(1.02) translate(0%, 0%); opacity: 1; }
+  20%  { transform: rotate(6.5deg) scale(1.035) translate(0%, 0%); opacity: 1; }
+  30%  { transform: rotate(-6deg) scale(1.05) translate(0%, 0%); opacity: 1; }
+  40%  { transform: rotate(9deg) scale(1.1) translate(2%, 4%); opacity: 1; }
+  55%  { transform: rotate(20deg) scale(1.08) translate(5%, 13%); opacity: 0.9; }
+  100% { transform: rotate(38deg) scale(0.96) translate(11%, 30%); opacity: 0; }
+}
+.scene.opening .env-flap {
+  transform: perspective(760px) rotate(-7.27deg) rotateX(-152deg) rotate(7.27deg);
+  transition: transform 0.5s cubic-bezier(0.3, 0.2, 0.2, 1) 0.24s;
+}
+/* once the flap has passed vertical it is folded back behind the letter sheet */
+.scene.flap-passed .env-flap { z-index: 1; }
+.scene.opening .env-letter {
+  transform: rotate(-7.27deg) translateY(-26.5%);
+  transition: transform 0.42s cubic-bezier(0.18, 0.72, 0.22, 1) 0.46s;
+}
+.scene.instant .env-seal,
+.scene.instant .env-flap,
+.scene.instant .env-letter {
+  animation: none !important;
+  transition: none !important;
+}
+@keyframes envFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3.5%) rotate(0.8deg); }
+}
+.env-glow {
+  position: absolute;
+  inset: -26%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 240, 204, 0.9) 0%, rgba(255, 220, 150, 0.36) 46%, rgba(255, 214, 140, 0) 74%);
+  filter: blur(2px);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: envShimmer 2.8s ease-in-out 1.8s infinite;
+}
+@keyframes envShimmer {
+  0%, 100% { opacity: 0.22; transform: scale(0.92); }
+  50% { opacity: 0.8; transform: scale(1.07); }
+}
+.env-spark {
+  position: absolute;
+  z-index: 2;
+  color: #E3A244;
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 236, 180, 0.95), 0 0 2px #FFFDF5;
+  opacity: 0;
+  pointer-events: none;
+  animation: sparkTwinkle 2.4s ease-in-out infinite;
+}
+.env-spark.s1 { top: 1%; left: 2%; animation-delay: 1.8s; }
+.env-spark.s2 { top: 8%; right: -10%; font-size: 13px; animation-delay: 2.4s; }
+.env-spark.s3 { bottom: -12%; right: 12%; font-size: 12px; animation-delay: 3.1s; }
+@keyframes sparkTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(35deg); }
+}
+
+/* leaving into the letter: the envelope lifts toward the viewer and the glow blooms */
+.scene.leaving .envelope-btn {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4%) scale(1.22) rotate(0deg);
+  transition: transform 0.55s cubic-bezier(0.22, 0.9, 0.3, 1) 0s, opacity 0.3s ease 0.2s;
+}
+.scene.leaving .env-glow {
+  opacity: 1;
+  transform: scale(1.5);
+  transition: opacity 0.3s ease, transform 0.45s ease;
+  animation: none;
+}
+
+/* ---------- Two little gift boxes in front of a lush bundle of vintage letters on the floor, front right ----------
+   The left floor stays clear so the pink tartan rug shows plainly. parcel.png (817x637) is a
+   soft watercolor + colored-pencil still life: the star is a generous bundle of old cream
+   envelopes tied with twine, sealed with a deep burgundy wax seal and dotted with vintage
+   postage stamps, with the two small gift boxes (deep burgundy, blush pink) set in FRONT of
+   its lower front-right edge (so they overlap the front of the pile instead of hiding behind it).
+   Sized to width 23% (height ≈10.1% of the stage) and raised to bottom 11% so it sits on the
+   rug's front-right corner: the parcel spans y ≈78.9%–89.0% (ground shadow to ≈89.3%).
+   (The hint pill has moved up between the table's front legs, top 73.5% → ≈77.1%, so the
+   bottom of the stage below the parcel is clear of it.)
+   z-index 11 puts it in front of the table (z 9). right 9.5% keeps its visible right edge at
+   ≈90.3%, with ≈1.35% of air before the gathered right curtain cloth (measured leftmost
+   ≈91.65% over y 70–94%).
+   A soft elliptical ground shadow is drawn with a radial gradient instead of filter:
+   drop-shadow — on iOS WebKit a drop-shadow on an opacity/transform-animated layer painted a
+   rectangular shadow box. */
+.parcel {
+  position: absolute;
+  right: 9.5%;
+  bottom: 11%;
+  width: 23%;
+  z-index: 11;
+  opacity: 0;
+  transform: translateY(5%);
+  transition: opacity 0.8s ease 1.1s, transform 0.8s ease 1.1s;
+  pointer-events: none;
+}
+.scene.open .parcel { opacity: 1; transform: translateY(0); }
+.parcel::before {
+  content: '';
+  position: absolute;
+  left: 5%;
+  right: 3%;
+  bottom: -2.5%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(62, 36, 20, 0.36) 0%, rgba(62, 36, 20, 0.2) 52%, rgba(62, 36, 20, 0) 100%);
+  z-index: 0;
+}
+.parcel img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: block;
+}
+
+/* ---------- A natural ecru LINEN bow, structured enough to read clearly, on the closed curtain ----------
+   curtain-bow.png (672x675) is a hand-tied bow of matte raw linen: two full loops, a firm central
+   knot and two fringe-edged tails, with the loose weave / frayed selvedge of the gauze linen.
+   A soft warm contact shadow is baked into the PNG itself.
+   The knot centre sits at 50% x, 31.1% y of the PNG, on left 51.85% — the same vertical line as the
+   curtain's centre seam — and vertically right on the centre of the patchwork valance band
+   (band spans ≈2.85%–8.16% of the stage height, centre ≈5.5%; top 2.2% + 10.7% × 0.311 ≈ 5.5%).
+   transform-origin 50% 31.1% puts the pivot on the knot itself so the small -1.4° tilt leaves the
+   knot right on that line. It is the first-screen ribbon: visible while the curtain is closed and
+   fading away as the curtain opens.
+   No filter: drop-shadow here — on iPhone WebKit a drop-shadow on the opacity/transform-
+   animated bow layer painted a rectangular shadow box behind the ribbon; the shadow is baked in. */
+.curtain-bow {
+  position: absolute;
+  left: 51.85%;
+  top: 2.2%;
+  width: 19%;
+  z-index: 22;
+  transform: translateX(-50%) rotate(-1.4deg);
+  transform-origin: 50% 31.1%;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+  pointer-events: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.scene.open .curtain-bow {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-10%) scale(0.9) rotate(-1.4deg);
+}
+.curtain-bow img {
+  width: 100%;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ---------- Hint after the stage opens: quiet "편지 열어보기" — no pill, no shadow: transparent
+   background, calm Hahmlet serif lettering in deep rose-brown and only a thin soft underline,
+   tucked right under the envelope between the table's front legs.
+   Positioned at top 73.5% of the stage: the envelope's lower edge is at ≈71.9% and the table
+   apron's underside at ≈72.8% (table.png 753x733: y 378 → 57.96% + 378/733 × 28.69%), so the
+   line clears both and ends at ≈77.1% — the pink/green tartan rug (≈85.5%–95.2%) stays fully
+   in view. Sized in cqw against .scene (container-type: inline-size) so its width tracks the
+   envelope (24.8% of the stage). It is a real <button>: a tap on the text or on the envelope
+   both open the letter. ---------- */
+.stage-hint {
+  position: absolute;
+  left: 50%;
+  top: 73.5%;
+  transform: translateX(-50%);
+  z-index: 30;
+  margin: 0;
+  padding: 0.3cqw 0.5cqw 0.5cqw;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #5C2B30;
+  font-family: 'Hahmlet', serif;
+  font-size: clamp(11px, 3.3cqw, 14px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: opacity 0.65s ease 1.7s, transform 0.12s ease, border-color 0.2s ease;
+}
+/* thin, quiet hand-drawn-feeling underline right under the lettering */
+.stage-hint::before {
+  content: '';
+  position: absolute;
+  left: 0.5cqw;
+  right: 0.5cqw;
+  bottom: 0;
+  border-bottom: 1px solid rgba(92, 43, 48, 0.38);
+  pointer-events: none;
+}
+/* invisible finger-friendly hit area around the slim line (≈25px tall → 44px) without reaching
+   the envelope above (its lower edge is 11px above the hint top at 390px) */
+.stage-hint::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -6px;
+  bottom: -16px;
+}
+.stage-hint:focus-visible {
+  outline: 2px solid rgba(92, 43, 48, 0.55);
+  outline-offset: 3px;
+}
+.scene.open .stage-hint {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: hintPulse 2.4s ease-in-out 2.7s infinite;
+}
+.scene.open .stage-hint:active {
+  animation: none;
+  transform: translateX(-50%) scale(0.95);
+}
+.scene.open .stage-hint:active::before {
+  border-bottom-color: rgba(92, 43, 48, 0.62);
+}
+.scene.leaving .stage-hint { opacity: 0; visibility: visible; pointer-events: none; transition: opacity 0.3s ease; animation: none; }
+@keyframes hintPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.03); }
+}
+
+/* ---------- Little sound on/off toggle on the stage ---------- */
+.sound-toggle {
+  position: absolute;
+  top: 16%;
+  right: 3%;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sound-toggle .bubble {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(175deg, rgba(255, 250, 238, 0.94), rgba(240, 224, 200, 0.94));
+  border: 1px solid rgba(130, 72, 74, 0.32);
+  box-shadow: 0 4px 10px rgba(84, 50, 30, 0.3), inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  color: var(--burgundy);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+.sound-toggle:active .bubble { transform: scale(0.92); }
+.sound-toggle[aria-pressed="true"] .bubble { opacity: 0.62; }
+
+/* =========================================================
+   LETTER VIEW (inside the envelope)
+   ========================================================= */
+.letter-view {
+  width: 100%;
+  max-width: 460px;
+}
+body[data-view="letter"] .letter-view {
+  animation: letterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(26px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Warm beige paper mat around the letter (no tartan/check pattern here — the plaid stays only on
+   the stage rug in the backdrop image). A soft paper grain from paper-tex.jpg over warm beige
+   (#EAE0D2 → #E5D9C8) sits quietly beside the off-white letter sheet (#FBF8F3). */
+.letter-frame {
+  padding: 11px;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(234, 224, 210, 0.78) 0%, rgba(229, 217, 200, 0.86) 100%),
+    url('paper-tex.jpg') center / cover repeat;
+  border: 1px solid rgba(199, 172, 134, 0.6);
+  box-shadow: 0 24px 54px rgba(92, 62, 42, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.letter-paper {
+  background:
+    linear-gradient(180deg, rgba(252, 249, 243, 0.76) 0%, rgba(249, 244, 235, 0.82) 100%),
+    url('paper-tex.jpg') center / cover repeat;
+  color: var(--ink);
+  border-radius: 13px;
+  border: 1px solid rgba(200, 162, 98, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+  padding: 24px 18px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-head-clean {
+  text-align: center;
+  padding-bottom: 10px;
+}
+.letter-head-clean .letter-logo {
+  display: block;
+  width: 94%;
+  max-width: 320px;
+  height: auto;
+  margin: 4px auto 2px;
+}
+
+/* Soft blush-pink dotted rule under the salutation (replaces the old burgundy double rule).
+   Clean round dots drawn with a repeating radial gradient rather than border-style: dotted.
+   Roomier top/bottom margins let the smaller letter text breathe around the line. */
+.dot-rule {
+  height: 3px;
+  margin: 11px 2px 22px;
+  background-image: radial-gradient(circle, rgba(184, 107, 116, 0.45) 1.05px, transparent 1.15px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+}
+
+/* Letter salutation: a quiet, neat serif line — Hahmlet 15.5px, burgundy #6E232B, gentle tracking.
+   Sits left under the Happy New Year script, with the blush dotted rule of the letter paper
+   continuing underneath. */
+.letter-salutation {
+  position: relative;
+  margin: 8px 4px 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.075em;
+  color: var(--burgundy);
+  text-align: left;
+}
+/* Small watercolor / pressed four-leaf clover tucked at the right end of the salutation row,
+   resting on the blush dotted rule (clover.png — transparent botanical cutout, ~28px tall). */
+.salutation-clover {
+  position: absolute;
+  right: 0;
+  bottom: -15px;
+  height: 29px;
+  width: auto;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.intro-note {
+  margin: 18px 2px 22px;
+  font-size: 13.8px;
+  line-height: 1.85;
+  word-break: keep-all;
+  color: var(--ink);
+}
+
+/* ---------- Photo chapters: a clean frame for the user's own card photos, then the reading text ---------- */
+.letter-chapter {
+  margin: 0 0 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px dashed rgba(180, 116, 109, 0.35);
+}
+.letter-chapter:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 16px;
+}
+.chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 2px 12px;
+}
+.chapter-index {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--dusty-rose);
+  flex: 0 0 auto;
+}
+.chapter-title {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.015em;
+  color: var(--burgundy);
+}
+/* one-line summary of the chapter, right under the heading block (aligns with the title text) */
+.chapter-summary {
+  margin: -5px 2px 15px 37px;
+  font-family: 'Hahmlet', serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+  text-wrap: balance;
+  color: var(--dusty-rose);
+}
+.chapter-photo {
+  margin: 0 0 14px;
+}
+.photo-frame {
+  background: #FFFDF9;
+  border: 1px solid rgba(180, 116, 109, 0.32);
+  border-radius: 12px;
+  padding: 9px;
+  box-shadow: 0 8px 20px rgba(92, 46, 51, 0.08);
+}
+.photo-frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.photo-slot {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background:
+    linear-gradient(155deg, rgba(234, 224, 212, 0.55), rgba(248, 242, 232, 0.85)),
+    url('paper-tex.jpg') center / cover no-repeat;
+  border: 1px dashed rgba(140, 96, 72, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  padding: 14px;
+  color: var(--ink-soft);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.photo-slot .photo-mark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--dusty-rose);
+  margin-bottom: 2px;
+}
+.photo-slot strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+.chapter-reading {
+  margin: 0 2px;
+  font-size: 13.8px;
+  line-height: 1.85;
+  word-break: keep-all;
+  color: var(--ink);
+}
+.chapter-reading p {
+  margin: 0;
+}
+.chapter-reading p + p {
+  margin-top: 0.95em;
+}
+/* 04 2027년 월별 운세: each month's sub-heading + its paragraph */
+.chapter-reading .month-title {
+  margin: 1.15em 0 0.25em;
+  font-family: 'Hahmlet', serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.chapter-reading .month-title:first-child {
+  margin-top: 0;
+}
+.chapter-reading .month-title::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(180, 116, 109, 0.75);
+  flex: 0 0 auto;
+}
+
+/* ---------- 06 2027을 대하는 나의 마인드셋: one big HEART-shaped card ----------
+   The whole card is a single heart (clip-path polygon shared by both faces):
+   front = 9 of Cups photo under a silver foil you rub off with a finger,
+   back  = cream paper heart with a thin gold heart line and the mindset message in Nanum Myeongjo. */
+.mindset-chapter .chapter-photo { margin-bottom: 46px; }
+.flip-scene {
+  position: relative;
+  perspective: 1300px;
+  -webkit-perspective: 1300px;
+  container-type: inline-size;
+  --heart-clip: polygon(50.0% 100.0%, 47.0% 97.1%, 42.3% 93.3%, 36.4% 88.5%, 29.6% 82.8%, 22.6% 76.2%, 15.8% 69.0%, 9.6% 61.0%, 4.6% 52.3%, 1.2% 43.1%, 0.0% 33.3%, 0.4% 27.5%, 1.6% 22.2%, 3.4% 17.3%, 6.0% 13.0%, 9.0% 9.2%, 12.6% 6.0%, 16.7% 3.4%, 21.1% 1.5%, 25.9% 0.4%, 30.9% 0.0%, 33.7% 0.2%, 36.3% 0.7%, 38.8% 1.5%, 41.1% 2.6%, 43.2% 4.0%, 45.1% 5.8%, 46.7% 7.8%, 48.1% 10.1%, 49.2% 12.7%, 50.0% 15.6%, 50.8% 12.7%, 51.9% 10.1%, 53.3% 7.8%, 54.9% 5.8%, 56.8% 4.0%, 58.9% 2.6%, 61.2% 1.5%, 63.7% 0.7%, 66.3% 0.2%, 69.1% 0.0%, 74.1% 0.4%, 78.9% 1.5%, 83.3% 3.4%, 87.4% 6.0%, 91.0% 9.2%, 94.0% 13.0%, 96.6% 17.3%, 98.4% 22.2%, 99.6% 27.5%, 100.0% 33.3%, 98.8% 43.1%, 95.4% 52.3%, 90.4% 61.0%, 84.2% 69.0%, 77.4% 76.2%, 70.4% 82.8%, 63.6% 88.5%, 57.7% 93.3%, 53.0% 97.1%, 50.0% 100.0%);
+}
+/* soft heart-shaped shadow resting under the card */
+.flip-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: var(--heart-clip);
+  -webkit-clip-path: var(--heart-clip);
+  background: rgba(92, 46, 51, 0.16);
+  transform: translateY(2.4%) scale(1.015);
+  pointer-events: none;
+}
+.flip-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 100 / 106;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.25, 1);
+  background: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-scene.revealed .flip-card { cursor: pointer; }
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: var(--heart-clip);
+  -webkit-clip-path: var(--heart-clip);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flip-front { background: #EFE4D2; }
+.flip-front .mindset-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.scratch-foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.7s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-scene.revealed .scratch-foil { opacity: 0; pointer-events: none; }
+.scratch-all {
+  position: absolute;
+  left: 50%;
+  bottom: 19%;
+  transform: translateX(-50%);
+  z-index: 3;
+  min-height: 30px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 252, 246, 0.85);
+  background: rgba(58, 24, 28, 0.46);
+  color: #FFF8EE;
+  font-family: 'Pretendard', 'Hahmlet', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.35s ease;
+  white-space: nowrap;
+}
+.flip-scene.revealed .scratch-all { opacity: 0; pointer-events: none; }
+/* "카드를 눌러 뒤집어 보세요" pill, sitting just under the heart once the foil is gone */
+.flip-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%) translateY(-4px);
+  z-index: 2;
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(58, 18, 24, 0.66);
+  color: #FFF6E8;
+  font-family: 'Hahmlet', serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+  pointer-events: none;
+}
+.flip-scene.revealed .flip-hint { opacity: 1; transform: translateX(-50%) translateY(0); }
+.flip-scene.revealed.flipped .flip-hint { opacity: 0; transition-delay: 0s; }
+/* the flipped back: heart-shaped cream bookmark — thin gold heart line + Nanum Myeongjo message */
+.flip-back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(160deg, rgba(255, 252, 244, 0.55), rgba(244, 232, 212, 0.6)),
+    url('paper-tex.jpg') center / cover no-repeat,
+    #F7EFE0;
+}
+.bookmark-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 19% 11% 20%;
+  text-align: center;
+  gap: 1.4cqw;
+}
+.bookmark-heart-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bookmark-heart-line .hl-outer {
+  fill: none;
+  stroke: #B8944E;
+  stroke-width: 0.6;
+  stroke-opacity: 0.9;
+  stroke-linejoin: round;
+}
+.bookmark-heart-line .hl-inner {
+  fill: none;
+  stroke: #C8A262;
+  stroke-width: 0.26;
+  stroke-opacity: 0.6;
+  stroke-linejoin: round;
+}
+.bookmark-top {
+  color: #B08A47;
+  font-size: 3.4cqw;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+}
+.bookmark-line {
+  margin: 0;
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'AppleMyungjo', 'Batang', serif;
+  font-size: clamp(8.8px, 3.85cqw, 13.5px);
+  font-weight: 700;
+  line-height: 1.68;
+  letter-spacing: -0.012em;
+  color: #3A1116;
+  white-space: nowrap;
+}
+.bookmark-line + .bookmark-line { color: #4A1820; }
+.bookmark-foot {
+  margin-top: 0.6cqw;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(8px, 3.4cqw, 12px);
+  letter-spacing: 0.16em;
+  color: #9C7B44;
+}
+/* the same message is only read by the PDF keepsake / print view, not shown twice on screen */
+.mindset-reading { display: none; }
+
+.letter-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 16px;
+  font-family: 'Hahmlet', serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--burgundy);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 12px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--burgundy);
+  color: #FFFDF8;
+  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22);
+}
+/* 'PDF로 소장하기' keepsake button: 수인님's own tartan pattern (tartan.jpg) behind a thin dark
+   burgundy tint, so the pink / olive / burgundy check still shows while the cream lettering stays
+   crisp and rich. Same height, radius and alignment as the '🏡 메인으로' button beside it. */
+#downloadPdfBtn {
+  background-color: var(--burgundy);
+  background-image:
+    linear-gradient(rgba(52, 16, 22, 0.42), rgba(52, 16, 22, 0.42)),
+    url('tartan.jpg');
+  background-size: cover, 42px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  color: #FAF3EA;
+  text-shadow: 0 1px 2px rgba(28, 8, 12, 0.6);
+  border: 1px solid rgba(82, 26, 32, 0.55);
+  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.22);
+  letter-spacing: 0.02em;
+}
+.btn-secondary {
+  background: rgba(255, 253, 249, 0.85);
+  color: var(--burgundy);
+  border: 1px solid rgba(110, 35, 43, 0.28);
+}
+
+/* 2027 안내 페이지(GitHub Pages)로 이어지는 CTA — 신청은 안내 페이지의 #apply 에서 */
+.actions + .actions { margin-top: 8px; }
+a.btn { text-decoration: none; }
+.btn-apply {
+  background: linear-gradient(180deg, #7C2B34 0%, #6E232B 100%);
+  color: #FFF9EF;
+  border: 1px solid rgba(58, 16, 22, 0.5);
+  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.24), inset 0 1px 0 rgba(255, 245, 230, 0.22);
+  letter-spacing: 0.02em;
+}
+.guide-back {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+.guide-back a {
+  color: rgba(110, 35, 43, 0.72);
+  text-decoration: underline;
+  text-decoration-color: rgba(180, 116, 109, 0.5);
+  text-underline-offset: 3px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  background: var(--burgundy);
+  color: #FFFDF8;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Printing / Save as PDF: the letter only, no stage or buttons; photo frames and text stay together ---------- */
+@media print {
+  @page { size: A4; margin: 9mm; }
+  html, body { background: #FFFFFF !important; }
+  body[data-view] { display: block; padding: 0 !important; background: #FFFFFF !important; }
+  .stage-frame, .toast, .actions, .guide-back { display: none !important; }
+  .letter-view { display: block !important; width: 100%; max-width: none; }
+  body .letter-view { animation: none !important; }
+  .letter-frame {
+    padding: 8mm;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: #E8DDCD !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .letter-paper {
+    padding: 9mm;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: #FBF8F3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .letter-chapter, .letter-head-clean, .letter-salutation,
+  .chapter-head, .photo-frame, .chapter-reading .month-title {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .letter-chapter { padding-top: 3mm; }
+  .letter-chapter:first-of-type { padding-top: 0; }
+  .photo-slot, .letter-salutation {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* 06 마인드셋: print the 9 of Cups photo plainly with the mindset message right under it
+     (no scratch foil, no flip — the bookmark back stays out of the paper) */
+  .mindset-card-wrap .flip-scene { perspective: none; -webkit-perspective: none; container-type: normal; }
+  .mindset-card-wrap .flip-card {
+    transform: none !important;
+    box-shadow: none;
+    aspect-ratio: auto;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mindset-card-wrap .flip-scene::before { display: none !important; }
+  .mindset-card-wrap .flip-face {
+    position: static;
+    transform: none !important;
+    clip-path: none;
+    -webkit-clip-path: none;
+    border-radius: 8px;
+    overflow: visible;
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+  }
+  .mindset-card-wrap .flip-front .mindset-photo {
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+    border-radius: 8px;
+  }
+  .mindset-card-wrap .flip-back,
+  .mindset-card-wrap .scratch-foil,
+  .mindset-card-wrap .scratch-all,
+  .mindset-card-wrap .flip-hint { display: none !important; }
+  .mindset-reading {
+    display: block !important;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain, .curtain img, .banner-wrap, .banner, .dove, .dove-bob, .table,
+  .envelope-btn, .envelope-btn img, .env-stage, .env-glow, .env-spark, .parcel, .curtain-bow,
+  .curtain-tag, .stage-hint, .sound-toggle, .flame-sway, .flame-glow {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+  .snow-col { display: none; }
+  .scene.open .banner-wrap {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+  .scene.open .dove { opacity: 1; }
+  .scene.open .dove-right { transform: none; }
+  .scene.open .dove-left { transform: none; }
+  .scene.open .dove .dove-bob { transform: none; }
+  .scene.open .envelope-btn img { animation: none; }
+  .scene.opening .env-seal { animation: none !important; opacity: 0; }
+  .scene.opening .env-flap {
+    transform: perspective(760px) rotate(-7.27deg) rotateX(-152deg) rotate(7.27deg);
+  }
+  .scene.opening .env-letter {
+    transform: rotate(-7.27deg) translateY(-26.5%);
+  }
+}
+</style>
+</head>
+<body data-view="stage">
+
+<!-- ==================== STAGE VIEW ==================== -->
+<main class="stage-frame" id="stageFrame">
+  <section class="scene" id="scene" aria-label="누지타로 2027 신년운세 종이무대">
+
+    <!-- stage backdrop is the CSS background of .scene -->
+
+    <!-- soft paper snow drifting outside, clipped to the arched window glass -->
+    <div class="snow-window" id="snowWindow" aria-hidden="true">
+      <span class="glass-sheen"></span>
+    </div>
+
+    <!-- warm evening wash shown only with the night backdrop -->
+    <div class="night-wash" aria-hidden="true"></div>
+
+    <!-- faint window-light halo on the white wall for dawn / morning / sunset -->
+    <div class="sky-wash" aria-hidden="true"></div>
+
+    <!-- warm champagne rose-gold foil star garland + indian-pink logo image across the white wall -->
+    <div class="banner-wrap" aria-hidden="true">
+      <div class="banner">
+        <img class="garland" src="banner.png" alt="">
+        <img class="title-logo" src="title-logo.png" alt="nooji tarot · 2027 New Year Fortune">
+        <!-- warm star-lights: one soft glow on each of banner.png's 28 stars, lit only at night -->
+        <div class="garland-lights" aria-hidden="true">
+        <i class="gl" style="--x:1.75%;--y:25.53%;--g:3.08;--o:0.35"></i>
+        <i class="gl" style="--x:4.82%;--y:50.15%;--g:9.54;--o:0.43"></i>
+        <i class="gl" style="--x:4.82%;--y:73.81%;--g:2.70;--o:0.38"></i>
+        <i class="gl" style="--x:8.58%;--y:79.63%;--g:4.51;--o:0.46"></i>
+        <i class="gl" style="--x:8.59%;--y:59.56%;--g:2.70;--o:0.42"></i>
+        <i class="gl" style="--x:8.60%;--y:36.15%;--g:2.70;--o:0.37"></i>
+        <i class="gl" style="--x:11.86%;--y:67.25%;--g:2.70;--o:0.45"></i>
+        <i class="gl" style="--x:11.88%;--y:50.73%;--g:5.03;--o:0.41"></i>
+        <i class="gl" style="--x:15.27%;--y:86.19%;--g:9.69;--o:0.36"></i>
+        <i class="gl" style="--x:18.71%;--y:50.00%;--g:3.01;--o:0.44"></i>
+        <i class="gl" style="--x:18.73%;--y:69.05%;--g:3.76;--o:0.39"></i>
+        <i class="gl" style="--x:23.91%;--y:87.55%;--g:2.70;--o:0.35"></i>
+        <i class="gl" style="--x:23.94%;--y:62.64%;--g:9.69;--o:0.43"></i>
+        <i class="gl" style="--x:27.99%;--y:45.68%;--g:3.38;--o:0.38"></i>
+        <i class="gl" style="--x:71.86%;--y:45.60%;--g:3.38;--o:0.46"></i>
+        <i class="gl" style="--x:75.90%;--y:62.49%;--g:9.69;--o:0.42"></i>
+        <i class="gl" style="--x:75.92%;--y:87.62%;--g:2.70;--o:0.37"></i>
+        <i class="gl" style="--x:81.10%;--y:50.04%;--g:3.08;--o:0.45"></i>
+        <i class="gl" style="--x:81.12%;--y:69.01%;--g:3.91;--o:0.41"></i>
+        <i class="gl" style="--x:84.58%;--y:86.19%;--g:9.54;--o:0.36"></i>
+        <i class="gl" style="--x:87.93%;--y:50.77%;--g:5.03;--o:0.44"></i>
+        <i class="gl" style="--x:87.98%;--y:67.29%;--g:2.70;--o:0.39"></i>
+        <i class="gl" style="--x:91.24%;--y:36.19%;--g:2.70;--o:0.35"></i>
+        <i class="gl" style="--x:91.25%;--y:59.49%;--g:2.70;--o:0.43"></i>
+        <i class="gl" style="--x:91.26%;--y:79.63%;--g:4.36;--o:0.38"></i>
+        <i class="gl" style="--x:95.00%;--y:50.04%;--g:9.69;--o:0.46"></i>
+        <i class="gl" style="--x:95.01%;--y:73.77%;--g:2.70;--o:0.42"></i>
+        <i class="gl" style="--x:98.08%;--y:25.49%;--g:3.08;--o:0.37"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- little winged lambs carrying wax-sealed letters -->
+    <div class="dove dove-left" aria-hidden="true">
+      <div class="dove-bob"><img src="dove.png" alt=""></div>
+    </div>
+    <div class="dove dove-right" aria-hidden="true">
+      <div class="dove-bob"><img src="dove.png" alt=""></div>
+    </div>
+
+    <!-- wall-hugging half-moon oak console table (clean, no shadow) -->
+    <div class="table" aria-hidden="true">
+      <img src="table.png" alt="">
+      <!-- lit candle flame above the brass candlestick's candle -->
+      <div class="candle-flame">
+        <span class="flame-glow"></span>
+        <span class="flame-sway">
+          <svg viewBox="0 0 40 80" focusable="false">
+            <defs>
+              <radialGradient id="flameOuterGrad" cx="50%" cy="68%" r="65%">
+                <stop offset="0%" stop-color="#FFE9A6"/>
+                <stop offset="45%" stop-color="#FFC24D"/>
+                <stop offset="78%" stop-color="#F58B2C"/>
+                <stop offset="100%" stop-color="#E0661B"/>
+              </radialGradient>
+              <radialGradient id="flameInnerGrad" cx="50%" cy="72%" r="60%">
+                <stop offset="0%" stop-color="#FFFDF2"/>
+                <stop offset="65%" stop-color="#FFF0B8"/>
+                <stop offset="100%" stop-color="#FFD97A"/>
+              </radialGradient>
+            </defs>
+            <path d="M20 3 C25 18 36 33 36 50 C36 66 29 78 20 78 C11 78 4 66 4 50 C4 33 15 18 20 3 Z" fill="url(#flameOuterGrad)"/>
+            <path d="M20 28 C23.5 38 29.5 46 29.5 56 C29.5 66 25.5 73 20 73 C14.5 73 10.5 66 10.5 56 C10.5 46 16.5 38 20 28 Z" fill="url(#flameInnerGrad)"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- wax-sealed envelope (tap to open the letter) -->
+    <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="봉투를 탭해서 2027 신년운세 편지 열기">
+      <span class="env-glow" aria-hidden="true"></span>
+      <span class="env-stage" aria-hidden="true">
+        <img class="env-shadow" src="envelope-shadow.png" alt="" draggable="false">
+        <img class="env-lining" src="envelope-lining.png" alt="" draggable="false">
+        <img class="env-letter" src="envelope-letter.png" alt="" draggable="false">
+        <img class="env-flap" src="envelope-flap.png" alt="" draggable="false">
+        <img class="env-body" src="envelope-body.png" alt="" draggable="false">
+        <img class="env-seal" src="envelope-seal.png" alt="" draggable="false">
+      </span>
+      <span class="env-spark s1" aria-hidden="true">✦</span>
+      <span class="env-spark s2" aria-hidden="true">✧</span>
+      <span class="env-spark s3" aria-hidden="true">✦</span>
+    </button>
+
+    <!-- bundle of vintage letters with the two gift boxes set in front of its lower front edge, on the floor at the right -->
+    <div class="parcel" aria-hidden="true"><img src="parcel.png" alt=""></div>
+
+    <!-- curtains (cover the stage while closed) -->
+    <div class="curtain-shadow" aria-hidden="true"></div>
+    <div class="curtain curtain-left" aria-hidden="true"><img src="curtain-left.png" alt=""></div>
+    <div class="curtain curtain-right" aria-hidden="true"><img src="curtain-right.png" alt=""></div>
+    <!-- one limp, slouchy, frayed ecru linen-gauze ribbon drooping from the centre seam of the closed curtain -->
+    <div class="curtain-bow" aria-hidden="true"><img src="curtain-bow.png" alt=""></div>
+
+    <!-- hint: slim pill tucked under the envelope, between the table's front legs (opens the letter too) -->
+    <button type="button" class="stage-hint" id="stageHint" aria-label="편지 열어보기 — 2027 신년운세 편지 열기">편지 열어보기</button>
+
+    <!-- little sound toggle -->
+    <button type="button" class="sound-toggle" id="soundToggle" aria-label="무대 소리 끄기" aria-pressed="false">
+      <span class="bubble" aria-hidden="true"><span class="sound-icon">🔊</span></span>
+    </button>
+
+    <!-- small oval lace doily tag: hand-stitched "knock, knock" + 탭하여 입장하기, tap to open the curtain -->
+    <button type="button" class="curtain-tag" id="curtainTag" aria-label="탭하여 입장하기">
+      <span class="tag-text">
+        <!-- "knock, knock" hand-stitched in burgundy thread: one crooked little tilt per letter, running-stitch dashes -->
+        <svg class="tag-knock" viewBox="-6 -6 464 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <g transform="translate(0 0) rotate(-6 20 56)"><path class="st" d="M 11 4 C 10 30 9 60 9 86"/><path class="st" d="M 37 26 L 13 58"/><path class="st" d="M 15 57 L 39 86"/></g>
+          <g transform="translate(42 2) rotate(3 20 56)"><path class="st" d="M 9 26 L 8 86"/><path class="st" d="M 8 52 C 10 28 36 24 37 48 L 37 86"/></g>
+          <g transform="translate(84 -2) rotate(-3 22 56)"><path class="st" d="M 22 26 C 5 27 3 85 22 86 C 41 85 39 27 22 26 Z"/></g>
+          <g transform="translate(127 1) rotate(4 20 56)"><path class="st" d="M 35 37 C 27 23 8 28 6 57 C 4 86 26 92 37 78"/></g>
+          <g transform="translate(168 0) rotate(-2 20 56)"><path class="st" d="M 11 4 C 10 30 9 60 9 86"/><path class="st" d="M 37 26 L 13 58"/><path class="st" d="M 15 57 L 39 86"/></g>
+          <g transform="translate(208 0) rotate(9 10 86)"><path class="st" d="M 15 84 C 16 96 10 106 4 111"/></g>
+          <g transform="translate(244 2) rotate(4 20 56)"><path class="st" d="M 11 4 C 10 30 9 60 9 86"/><path class="st" d="M 37 26 L 13 58"/><path class="st" d="M 15 57 L 39 86"/></g>
+          <g transform="translate(286 0) rotate(-3 20 56)"><path class="st" d="M 9 26 L 8 86"/><path class="st" d="M 8 52 C 10 28 36 24 37 48 L 37 86"/></g>
+          <g transform="translate(328 2) rotate(2 22 56)"><path class="st" d="M 22 26 C 5 27 3 85 22 86 C 41 85 39 27 22 26 Z"/></g>
+          <g transform="translate(371 0) rotate(-4 20 56)"><path class="st" d="M 35 37 C 27 23 8 28 6 57 C 4 86 26 92 37 78"/></g>
+          <g transform="translate(412 1) rotate(3 20 56)"><path class="st" d="M 11 4 C 10 30 9 60 9 86"/><path class="st" d="M 37 26 L 13 58"/><path class="st" d="M 15 57 L 39 86"/></g>
+        </svg>
+        <span class="tag-main">탭하여 입장하기</span>
+      </span>
+    </button>
+  </section>
+</main>
+
+<!-- ==================== LETTER VIEW ==================== -->
+<section class="letter-view" id="letterView" aria-hidden="true">
+  <div class="letter-frame">
+    <article class="letter-paper">
+      <header class="letter-head-clean">
+        <img class="letter-logo" src="letter-logo.png" alt="Happy New Year">
+      </header>
+
+      <p class="letter-salutation"><span id="guestName">누룽지</span> 님께<img class="salutation-clover" src="clover.png" alt="" aria-hidden="true"></p>
+
+      <div class="dot-rule" aria-hidden="true"></div>
+
+      <p class="intro-note">
+        안녕하세요, 누지입니다. <span class="guest-name" id="guestNameIntro">누룽지</span>님의 2027 정미년을 응원하며 차분히 타로 카드를 펼쳐보았어요. 새해의 흐름과 더불어 한 해를 보내는 데 도움이 될 만한 중요한 메시지들을 담아보았으니 앞으로의 시간을 준비하는 작은 길잡이가 되었으면 좋겠습니다.
+      </p>
+
+      <!-- Chapter 01 · 2027년 전반 운세 -->
+      <section class="letter-chapter">
+        <div class="chapter-head">
+          <span class="chapter-index" aria-hidden="true">01</span>
+          <div>
+            <h2 class="chapter-title">2027년 전반 운세</h2>
+          </div>
+        </div>
+        <p class="chapter-summary">내 기준을 지키며 새로운 영역에서 결실을 맺는 해</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-01.webp" alt="2027년 전반 운세 타로 카드 8장" width="1200" height="886">
+          </div>
+        </figure>
+        <div class="chapter-reading">
+          <p>지난해에는 사람들과의 관계 속에서 한결 홀가분한 마음을 느꼈을 것 같아요. 이전보다 주변이 편안해졌거나 내 곁에 정말 필요한 사람들만 남았다는 생각이 들었을 수도 있겠어요. 사람들과의 교류도 원만했고 협업이나 사회적 활동에서도 좋은 흐름을 경험했을 것으로 보여요.</p>
+          <p>2027년에는 지금까지 해보지 않았던 새로운 일에 도전하거나 관심은 있었지만 선뜻 시작하지 못했던 분야에 발을 들이게 될 수 있어요. 처음에는 낯설더라도 그 안에서 마음이 잘 맞는 사람을 만나게 되고 시간이 지날수록 스스로에 대한 확신도 커질 것 같아요. 특히 이번 해는 새로운 가능성을 발견하는 데 그치지 않고 실질적인 성과와 경제적인 여유까지 만들어갈 수 있는 풍요로운 한 해가 될 것으로 보여요.</p>
+          <p>2027년에 시작한 일은 다음 해인 2028년에도 이어질 가능성이 높아요. 점차 애정과 열정을 갖고 더 깊이 파고들면서 전문성과 나만의 영역을 다져가게 되네요. 새로운 기회가 또 새로운 기회를 낳는 모습으로 연결되어요.</p>
+          <p>다만 올 해 한 가지 주의할 점은 불필요한 경쟁에 휘말리지 않는 거예요. 다른 사람과 비교하거나 누군가를 이기기 위해 애쓰기보다는 내가 잘할 수 있는 것에 집중하는 편이 훨씬 유리해요. 사람들과 의견이 부딪히는 상황이 생기더라도 감정적으로 대응하기보다 충분히 대화하면서 서로의 입장을 조율해 나가는 것이 필요하고요.</p>
+          <p>새로운 일을 시작할 때는 현실적인 계획을 세우는 것도 중요해요. 하고 싶은 마음이 앞서 무작정 일을 벌이기보다는 내가 감당할 수 있는 범위와 필요한 조건들을 꼼꼼하게 살펴보세요. 2027년은 서두른다고 더 빨리 도착하는 해가 아니에요. 조심스럽더라도 차근차근 기반을 다져가는 것이 결국 더 좋은 결과로 이어질 거예요.</p>
+          <p>무엇보다 이번 해에는 본인이 가진 분명한 기준과 주관을 잘 활용해 보세요. 다른 사람의 시선에 맞추느라 나의 방향을 바꾸기보다는 스스로 옳다고 생각하는 것을 꾸준히 밀고 나가는 것이 이로워요. 나만의 기준을 지키면서 새로운 가능성을 넓혀가는 한 해가 되길 바라요.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 02 · 2027년 연애운 -->
+      <section class="letter-chapter">
+        <div class="chapter-head">
+          <span class="chapter-index" aria-hidden="true">02</span>
+          <div>
+            <h2 class="chapter-title">2027년 연애운</h2>
+          </div>
+        </div>
+        <p class="chapter-summary">무거운 고민을 내려놓고 3~6월 새로운 인연을 맞는 해</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-02.webp" alt="2027년 연애운 타로 카드 4장" width="1200" height="948">
+          </div>
+        </figure>
+        <div class="chapter-reading">
+          <p>최근까지도 지금 만나고 있는 사람과의 관계를 두고 고민이 많았을 것 같아요. 연애를 시작한 지 꽤 시간이 흘렀음에도 불구하고 마음 한편에는 이 사람과 계속 만나는 것이 맞는지 의문이 남아 있었을 수 있겠네요. 특히 지금은 연애 자체가 조금 버겁게 느껴지는 모습이에요. 현실적으로 해결해야 할 문제도 많고 각자 해야 할 일에 집중하다 보니 서로에게 충분한 여유를 내어주기도 어려웠을 것 같아요.</p>
+          <p>앞으로는 이 관계를 이어갈수록 오히려 서로가 평생 함께할 짝이라는 확신보다는 관계에 대한 고민이 더 커질 수 있어요. 반면 새로운 인연을 만나고 싶은 마음은 점차 강해지는 것으로 보여요. 그동안 무겁게 느껴졌던 마음도 조금씩 정리되고, 감정에 휘둘리기보다는 내가 앞으로 어떤 선택을 해야 할지 현실적으로 판단하게 될 확률이 높아요. 무엇보다 이번에는 아쉬움이나 미련 때문에 결정을 미루지 않게 되는 모습이에요. 생각보다 마음이 잘 정리될 수 있으니 너무 걱정하지 않으셔도 좋겠어요. 상대방 역시 시간이 지나면서 이러한 변화를 덤덤하게 받아들이게 될 것으로 보여요.</p>
+          <p>새로운 인연운은 2027년 3월부터 조금씩 열리기 시작하고 특히 5~6월 사이에는 소개를 받거나 새로운 사람을 만날 기회가 들어와 있어요. 이전과는 다른 분위기의 사람에게 마음이 움직일 수도 있겠네요.</p>
+          <p>앞으로 잘 맞는 상대는 나만큼 섬세한 감수성을 가지고 있으면서도 마음은 바다처럼 넓은 사람이에요. 자기 일에 대한 열정과 목표가 분명하고 연애에 지나치게 얽매이기보다는 자신의 삶도 충실하게 살아가는 사람이 나와 잘 맞아요. 서로를 좋아하더라도 각자의 시간과 생활을 존중할 수 있는 관계가 중요해요. 늘 함께 있어야 안심하는 관계보다는 각자의 자리에서 잘 지내다가도 자연스럽게 서로에게 기댈 수 있는 관계가 더 큰 행복을 가져다줄 것 같아요.</p>
+          <p>그러니 <span id="guestNameLove">누룽지</span>님께서 새로운 인연을 만날 때는 나를 얼마나 좋아하는지만 보기보다는 서로의 삶을 얼마나 존중해 줄 수 있는 사람인지도 꼭 살펴보시길 바라요.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 03 · 2027년 금전운 -->
+      <section class="letter-chapter">
+        <div class="chapter-head">
+          <span class="chapter-index" aria-hidden="true">03</span>
+          <div>
+            <h2 class="chapter-title">2027년 금전운</h2>
+          </div>
+        </div>
+        <p class="chapter-summary">상반기에 다진 기반이 하반기 정기적인 수입으로 자리 잡는 해</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-03.webp" alt="2027년 금전운 타로 카드 4장" width="1200" height="877">
+          </div>
+        </figure>
+        <div class="chapter-reading">
+          <p>2026년에는 금전 부분이 마음처럼 쉽지 않았을 수 있어요. 돈을 벌기 위해 여러 가지 방법을 고민하기도 하고 노력하는 것에 비해 아직 만족스러운 결과가 돌아오지 않는다고 느꼈을 수도 있어요. 하지만 그 과정에서 쌓아온 경험과 내공이 분명히 있어요. 2027년에는 이전과는 조금 다른 방식으로 수입을 만들어가게 되고 돈을 버는 방법이나 일에 접근하는 태도에도 변화가 생길 것으로 보여요.</p>
+          <p>다만 금전운이 좋아진다고 해서 처음부터 모든 것이 여유롭게 풀리는 것은 아니에요. 상반기까지는 여전히 지출이나 투자할 곳이 많고, 수입이 들어오더라도 다시 일에 투자해야 하는 상황이 생길 수 있어요. 본인이 더 알려지고 활동 영역도 넓어지면서 금전적인 가능성은 커지지만 그만큼 새로운 일을 벌이거나 재투자하고 싶은 마음도 커지는 듯 보여요. 그래서 이번 해에는 욕심을 조금 조절하는 것이 중요해요. 두 마리 토끼를 한꺼번에 잡으려다 오히려 둘 다 놓칠 수 있거나 너무 부담이 될 수 있으니 하나씩 키워나가심이 좋아요.</p>
+          <p>주변 사람들의 시선으로 볼 때도 2027년에 상당히 좋은 성과를 만들어가는 모습이에요. 금전적인 벌이는 물론, 점차 자신의 영역에서 자리를 잡아가는 사람으로 비칠 수 있겠네요. 그런데 정작 본인은 내가 지금 잘하고 있는 게 맞는지, 이 방향으로 계속 가도 괜찮을지 끊임없이 의심할 수 있어요. 다른 사람에게는 충분히 잘하고 있는 것처럼 보이는데 스스로만 자신의 성과를 낮게 평가하는 모습이에요. 그러니 너무 위축되지 않으셨으면 좋겠어요. 지금까지 쌓아온 경험과 실력을 믿고 본인이 만들어가고 있는 흐름을 조금 더 신뢰해 보세요.</p>
+          <p>특히 5월부터는 새로운 제안이나 기회가 들어올 수 있고 6~7월 사이에는 금전적으로 주목할 만한 기회가 기다리고 있어요. 이때 찾아오는 제안은 가볍게 넘기지 말고 충분히 검토해 보심이 이로워요. 7월 전후로는 해외와 연결된 수익이나 새로운 수입원이 생길 가능성도 보여요. 이러한 기회들을 계기로 하반기부터는 금전적인 균형이 조금씩 맞춰지고 안정감을 느끼게 될 것 같아요.</p>
+          <p>무엇보다 2027년은 수입의 흐름에 규칙이 생기는 해라는 점이 포인트에요. 한 번에 큰돈을 버는 것보다 정기적으로 들어오는 수입이 만들어지고 꾸준히 이어갈 수 있는 금전적인 기반이 마련될 확률이 높아요. 처음부터 큰 변화를 기대하기보다는 상반기에는 기반을 다지고, 하반기에는 그 결실을 차근히 보게된다고 생각하시면 좋아요.</p>
+          <p>마지막으로 기억하셨으면 하는 조언은 과유불급이에요. 기회가 많아진다고 해서 모든 것을 다 잡으려고 하지 마세요. 나에게 정말 필요한 일인지, 현실적으로 감당할 수 있는지 충분히 살펴보고 결정하세요. 결국 <span id="guestNameMoney">누룽지</span>님만의 2027년의 풍요로움이 완성될 거에요.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 04 · 2027년 월별 운세 -->
+      <section class="letter-chapter">
+        <div class="chapter-head">
+          <span class="chapter-index" aria-hidden="true">04</span>
+          <div>
+            <h2 class="chapter-title">2027년 월별 운세</h2>
+          </div>
+        </div>
+        <p class="chapter-summary">새해 키트 실물 우편 수령 시에만 함께 제공되는 12달 흐름 리딩이에요 📮</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-04.webp" alt="2027년 월별 운세 타로 카드 12장" width="1200" height="900">
+          </div>
+        </figure>
+        <div class="chapter-reading month-reading">
+          <h3 class="month-title">1월</h3>
+          <p>초반부터 일이 생각처럼 풀리지 않아 답답함을 느낄 수 있어요. 사람들과의 관계나 주어진 상황 안에서도 좋고 싫은 마음이 교차하고, 무언가 꼬여가는 듯한 기분이 들 수도 있겠네요. 하지만 너무 걱정하지 않으셔도 괜찮아요. 아직은 흐름이 정리되는 과정이니 성급하게 결론을 내리지 않는 것이 좋아요.</p>
+          <h3 class="month-title">2월</h3>
+          <p>조금씩 안정을 되찾는 시기에요. 복잡했던 상황도 차분하게 정리되고, 마음에도 여유가 생길 것 같아요. 서두르지 않아도 괜찮으니 지금 주어진 일들을 하나씩 살펴보세요.</p>
+          <h3 class="month-title">3월</h3>
+          <p>전반적으로 무탈하고 편안한 한 달이에요. 마음이 한결 가벼워지고 일상에서도 안정감을 느끼게 될 것 같아요. 큰 걱정 없이 나에게 주어진 시간을 보내기 좋은 시기에요.</p>
+          <h3 class="month-title">4월</h3>
+          <p>활동량이 크게 늘어나는 달이에요. 외부로 이동하거나 여러 장소를 오가는 일이 많아질 수 있고, 새로운 사람이나 환경을 접할 기회도 생기겠네요. 가만히 있기보다는 적극적으로 움직이게 되는 시기에요.</p>
+          <h3 class="month-title">5월</h3>
+          <p>기존의 것을 정리하고 새로운 출발을 맞이하는 큰 변화가 예상돼요. 이전과는 다른 방향으로 나아가거나, 오래 이어오던 일을 마무리하고 새로운 선택을 하게 될 수도 있어요. 변화의 폭이 큰 만큼 마음을 단단히 먹고 다음 단계를 준비해 보세요.</p>
+          <h3 class="month-title">6월</h3>
+          <p>새롭게 시작한 일들이 조금씩 자리를 잡아가는 시기에요. 처음에는 조심스럽게 하나씩 진행하더라도 생각보다 빠르게 안정감을 찾아갈 수 있어요. 무리하게 속도를 내기보다는 지금의 흐름을 차근차근 다져가는 것이 좋아요.</p>
+          <h3 class="month-title">7월</h3>
+          <p>새로운 일에 익숙해지면서 또 다른 가능성에 눈길이 갈 수 있어요. 기존에 하던 일과 새로운 일을 병행하거나, 추가로 무언가를 시작해 보고 싶은 마음도 생기겠네요. 다만 여러 가지를 동시에 진행하기보다는 내가 감당할 수 있는 범위를 잘 살펴보세요.</p>
+          <h3 class="month-title">8월</h3>
+          <p>다시 한번 새로운 출발을 맞이하는 달이에요. 새로운 도전을 시작하거나 활동 영역을 넓히는 등 또 다른 변화가 찾아올 수 있어요. 익숙한 것에 머무르기보다는 새로운 가능성을 향해 움직여 보기 좋은 시기에요.</p>
+          <h3 class="month-title">9월</h3>
+          <p>상당히 바쁘고 분주한 한 달이 될 것 같아요. 해야 할 일도 많아지고 여러 가지 상황에 대응하느라 체력적으로 버거울 수 있겠네요. 모든 일을 완벽하게 해내려고 하기보다는 우선순위를 정하고, 중간중간 충분히 쉬어가는 것도 잊지 마세요.</p>
+          <h3 class="month-title">10월</h3>
+          <p>그동안 쌓인 피로가 느껴질 수 있어요. 무언가를 새롭게 벌이기보다는 조금 차분하게 지나가는 편이 좋겠어요. 속도를 늦추고 체력과 마음을 회복하면서 다음 단계를 준비해 보세요.</p>
+          <h3 class="month-title">11월</h3>
+          <p>앞으로의 방향이나 결과를 두고 약간의 불안감이 생길 수 있어요. 아직 확실하게 손에 잡히지 않는 부분이 있더라도 너무 조급해하지 마세요. 지금까지 해온 일들을 믿고 차분하게 마무리해 나가는 것이 중요해요.</p>
+          <h3 class="month-title">12월</h3>
+          <p>한 해의 마지막은 상당히 좋은 성과로 마무리될 것 같아요. 그동안 노력해 온 일들이 눈에 보이는 결과로 돌아오고, 스스로도 한 해를 잘 보내왔다는 뿌듯함을 느낄 수 있겠네요. 새로운 시작과 변화가 많았던 만큼 연말에는 그 결실을 기분 좋게 누리셨으면 좋겠어요.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 05 · 히든 메시지 -->
+      <section class="letter-chapter">
+        <div class="chapter-head">
+          <span class="chapter-index" aria-hidden="true">05</span>
+          <div>
+            <h2 class="chapter-title">히든 메시지</h2>
+          </div>
+        </div>
+        <p class="chapter-summary">새해 소원에 맞춰 펼쳐본 비밀 메시지예요</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-05.webp" alt="히든 메시지 타로 카드 · 1 Earth Magic" width="1200" height="1600">
+          </div>
+        </figure>
+        <div class="chapter-reading">
+          <p><span id="guestNameHidden1">누룽지</span>님의 소원을 현실로 끌어당기기 위한 히든 메시지예요.</p>
+          <p>이미 내 안에 그 소원을 이뤄낼 힘이 충분히 있으니, 다가올 미래도 그리고 나 자신도 온전히 믿어주세요. 땅속 깊이 심어진 씨앗이 아직 싹을 틔우지 않았다고 해서 아무것도 없는 건 절대 아니거든요. 조급해하지 마세요.</p>
+          <p>나 자신을 중심에 두고 따뜻한 하루하루를 보내며 차분한 일상을 가꿔 나가는 것, 그것이 바로 <span id="guestNameHidden2">누룽지</span>님의 소원을 이루기 위한 가장 좋은 개운법입니다.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 06 · 2027을 대하는 나의 마인드셋: silver heart scratch foil -> 9 of Cups -> tap to flip the bookmark -->
+      <section class="letter-chapter mindset-chapter" id="mindsetChapter">
+        <div class="chapter-head">
+          <span class="chapter-index" aria-hidden="true">06</span>
+          <div>
+            <h2 class="chapter-title">2027을 대하는 나의 마인드셋</h2>
+          </div>
+        </div>
+        <p class="chapter-summary">네이버지도 결제 확정 후 후기를 남겨주신 분께 열어드리는 마인드셋 카드예요</p>
+        <figure class="chapter-photo mindset-card-wrap">
+          <div class="flip-scene" id="mindsetScene">
+            <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
+              <div class="flip-face flip-front">
+                <img class="mindset-photo" id="mindsetPhoto" src="photo-06.webp" alt="9 of Cups 타로 카드" width="1200" height="1600" draggable="false">
+                <canvas class="scratch-foil" id="scratchCanvas" aria-hidden="true"></canvas>
+                <button type="button" class="scratch-all" id="scratchAllBtn">전부 열기</button>
+              </div>
+              <div class="flip-face flip-back" aria-hidden="true">
+                <div class="bookmark-card">
+                  <svg class="bookmark-heart-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <polygon class="hl-outer" points="50.00,96.50 47.26,93.84 42.88,90.25 37.34,85.78 31.07,80.48 24.52,74.41 18.16,67.63 12.42,60.20 7.77,52.16 4.64,43.57 3.50,34.50 3.88,29.11 4.96,24.13 6.71,19.60 9.04,15.55 11.91,12.02 15.25,9.06 19.01,6.68 23.13,4.94 27.54,3.87 32.19,3.50 34.80,3.65 37.27,4.11 39.59,4.87 41.74,5.91 43.69,7.25 45.44,8.86 46.96,10.74 48.24,12.89 49.26,15.30 50.00,17.97 50.74,15.30 51.76,12.89 53.04,10.74 54.56,8.86 56.31,7.25 58.26,5.91 60.41,4.87 62.73,4.11 65.20,3.65 67.81,3.50 72.46,3.87 76.87,4.94 80.99,6.68 84.75,9.06 88.09,12.02 90.96,15.55 93.29,19.60 95.04,24.13 96.12,29.11 96.50,34.50 95.36,43.57 92.23,52.16 87.58,60.20 81.84,67.63 75.48,74.41 68.93,80.48 62.66,85.78 57.12,90.25 52.74,93.84 50.00,96.50"/>
+                    <polygon class="hl-inner" points="50.00,94.75 47.36,92.19 43.15,88.74 37.81,84.43 31.78,79.33 25.48,73.49 19.36,66.97 13.84,59.81 9.36,52.08 6.35,43.82 5.25,35.08 5.61,29.90 6.66,25.11 8.33,20.75 10.58,16.85 13.34,13.45 16.56,10.60 20.18,8.31 24.14,6.63 28.39,5.60 32.86,5.25 35.37,5.40 37.75,5.84 39.98,6.57 42.05,7.57 43.93,8.85 45.61,10.41 47.08,12.22 48.31,14.29 49.29,16.61 50.00,19.17 50.71,16.61 51.69,14.29 52.92,12.22 54.39,10.41 56.07,8.85 57.95,7.57 60.02,6.57 62.25,5.84 64.63,5.40 67.14,5.25 71.61,5.60 75.86,6.63 79.82,8.31 83.44,10.60 86.66,13.45 89.42,16.85 91.67,20.75 93.34,25.11 94.39,29.90 94.75,35.08 93.65,43.82 90.64,52.08 86.16,59.81 80.64,66.97 74.52,73.49 68.22,79.33 62.19,84.43 56.85,88.74 52.64,92.19 50.00,94.75"/>
+                  </svg>
+                  <span class="bookmark-top" aria-hidden="true">✦</span>
+                  <p class="bookmark-line">새해에는 지금까지 잘 해왔고,<br>앞으로도 잘 해낼 거라는 마음으로<br>스스로를 믿는 것이 가장 중요해요.</p>
+                  <p class="bookmark-line">나만의 기준과 높은 눈을<br>애써 낮추지 마세요.<br>당당한 자긍심으로 나를 대할 때,<br>2027년은 반드시<br>당신 편이 될 거예요.</p>
+                  <span class="bookmark-foot" aria-hidden="true">9 of Cups · 2027</span>
+                </div>
+              </div>
+            </div>
+            <p class="flip-hint" id="flipHint">카드를 눌러 뒤집어 보세요 ✦</p>
+          </div>
+        </figure>
+        <!-- PDF keepsake / print: the mindset message is printed right under the 9 of Cups photo -->
+        <div class="chapter-reading mindset-reading" id="mindsetReading">
+          <p>새해에는 지금까지 잘 해왔고, 앞으로도 잘 해낼 거라는 마음으로 스스로를 믿는 것이 가장 중요해요.</p>
+          <p>나만의 기준과 높은 눈을 애써 낮추지 마세요. 당당한 자긍심으로 나를 대할 때, 2027년은 반드시 당신 편이 될 거예요.</p>
+        </div>
+      </section>
+
+      <div class="letter-sign">
+        <span>사랑과 감사를 담아 누지타로 드림</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-apply" id="applyCta" href="../#apply">📮 나만의 2027 레터 신청하기</a>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="downloadPdfBtn">📄 PDF로 소장하기</button>
+        <button type="button" class="btn btn-secondary" id="backStageBtn">🏡 메인으로</button>
+      </div>
+      <p class="guide-back" id="guideBack"><a href="../">← 2027 신년종합운세 안내 페이지로</a></p>
+    </article>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="curtainSound" src="curtain-open.mp3" preload="auto"></audio>
+<audio id="paperSound" src="paper-open.mp3" preload="auto"></audio>
+<audio id="bellSound" src="bell-chime.mp3" preload="auto"></audio>
+
+<script>
+(function () {
+  /* ---------- Guest name: the one value to change per guest ----------
+     It fills the letter salutation ("○○ 님께"), the intro sentence ("○○ 님을 위해"),
+     and the PDF header/footer. */
+  var GUEST_NAME = '누룽지';
+  (function applyGuestName() {
+    var g1el = document.getElementById('guestName');
+    if (g1el) g1el.textContent = GUEST_NAME;
+    var g2el = document.getElementById('guestNameIntro');
+    if (g2el) g2el.textContent = GUEST_NAME;
+    var g3el = document.getElementById('guestNameLove');
+    if (g3el) g3el.textContent = GUEST_NAME;
+    var g4el = document.getElementById('guestNameMoney');
+    if (g4el) g4el.textContent = GUEST_NAME;
+    var g5el = document.getElementById('guestNameHidden1');
+    if (g5el) g5el.textContent = GUEST_NAME;
+    var g6el = document.getElementById('guestNameHidden2');
+    if (g6el) g6el.textContent = GUEST_NAME;
+  })();
+
+  /* build a fuller paper snowfall inside the arched window glass: 60 flakes, 2-6 px, spread across the pane */
+  (function initSnow() {
+    var win = document.getElementById('snowWindow');
+    if (!win) return;
+    var count = 60;
+    for (var i = 0; i < count; i++) {
+      var isStar = (i % 6 === 0);
+      var col = document.createElement('span');
+      col.className = 'snow-col';
+      var dur = 8 + Math.random() * 7;
+      /* spread only across the arched glass pane (x 31.1%..68.8% of the stage) so every one of the 60 flakes falls inside the window */
+      col.style.left = (31.4 + ((i + Math.random()) / count) * 37.2).toFixed(2) + '%';
+      col.style.setProperty('--dur', dur.toFixed(2) + 's');
+      col.style.setProperty('--delay', (-Math.random() * dur).toFixed(2) + 's');
+      var flake = document.createElement('span');
+      flake.className = 'snow' + (isStar ? ' star' : '');
+      var sz = isStar ? (6.2 + Math.random() * 1.8) : (2.0 + Math.random() * 4.0);
+      flake.style.setProperty('--sz', sz.toFixed(1) + 'px');
+      flake.style.setProperty('--sway', (4 + Math.random() * 10).toFixed(1) + 'px');
+      flake.style.setProperty('--sway-dur', (2.4 + Math.random() * 2.2).toFixed(2) + 's');
+      flake.style.setProperty('--sway-delay', (-Math.random() * 3).toFixed(2) + 's');
+      flake.style.opacity = (isStar ? 0.92 : (0.84 + Math.random() * 0.16)).toFixed(2);
+      col.appendChild(flake);
+      win.appendChild(col);
+    }
+  })();
+
+  var scene = document.getElementById('scene');
+  var curtainTag = document.getElementById('curtainTag');
+  var envelopeBtn = document.getElementById('envelopeBtn');
+  var stageHint = document.getElementById('stageHint');
+  var backStageBtn = document.getElementById('backStageBtn');
+  var downloadPdfBtn = document.getElementById('downloadPdfBtn');
+  var letterView = document.getElementById('letterView');
+  var toastEl = document.getElementById('toast');
+  var curtainSound = document.getElementById('curtainSound');
+  var paperSound = document.getElementById('paperSound');
+  var bellSound = document.getElementById('bellSound');
+  var soundToggle = document.getElementById('soundToggle');
+  var opening = false;
+  var leaving = false;
+  var soundOff = false;
+  try { soundOff = sessionStorage.getItem('nooji-stage-sound-off') === '1'; } catch (e) {}
+
+  function updateSoundUI() {
+    if (!soundToggle) return;
+    soundToggle.setAttribute('aria-pressed', soundOff ? 'true' : 'false');
+    soundToggle.setAttribute('aria-label', soundOff ? '무대 소리 켜기' : '무대 소리 끄기');
+    var icon = soundToggle.querySelector('.sound-icon');
+    if (icon) icon.textContent = soundOff ? '🔇' : '🔊';
+  }
+  updateSoundUI();
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  var bellTimer = null;
+
+  /* light linen curtain drawn softly aside (curtain-open.mp3, 1.10s, CC0 curtain recording, low end trimmed below 180 Hz, quiet 0.23) */
+  function playCurtain() {
+    if (!curtainSound || soundOff) return;
+    try {
+      curtainSound.volume = 0.23;
+      curtainSound.currentTime = 0;
+      var p = curtainSound.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  /* papery "슥삭" swish when the envelope is opened (paper-open.mp3, 1.0s — the original sound, restored) */
+  function playPaper() {
+    if (!paperSound || soundOff) return;
+    try {
+      paperSound.volume = 0.3;
+      paperSound.playbackRate = 1.08;
+      paperSound.currentTime = 0;
+      var p = paperSound.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  /* soft little hand-bell "ding-a-ling" chime (bell-chime.mp3, ~1.16s, CC0/PD recording) */
+  function playBell() {
+    if (!bellSound || soundOff) return;
+    try {
+      bellSound.volume = 0.6;
+      bellSound.currentTime = 0;
+      var p = bellSound.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  if (soundToggle) {
+    soundToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      soundOff = !soundOff;
+      try { sessionStorage.setItem('nooji-stage-sound-off', soundOff ? '1' : '0'); } catch (err) {}
+      updateSoundUI();
+      if (soundOff) {
+        if (bellTimer) { clearTimeout(bellTimer); bellTimer = null; }
+        try { if (curtainSound) curtainSound.pause(); if (paperSound) paperSound.pause(); if (bellSound) bellSound.pause(); } catch (err) {}
+      } else {
+        playBell();
+      }
+    });
+  }
+
+  /* 1) tap the curtain / tag -> the thick cloth curtain swishes open with a soft little bell chime */
+  function openCurtain() {
+    if (opening || scene.classList.contains('open')) return;
+    opening = true;
+    playCurtain();
+    if (bellTimer) clearTimeout(bellTimer);
+    bellTimer = setTimeout(function () { bellTimer = null; if (!soundOff) playBell(); }, 140);
+    scene.classList.add('open');
+  }
+
+  curtainTag.addEventListener('click', function (e) {
+    e.stopPropagation();
+    openCurtain();
+  });
+  scene.addEventListener('click', function (e) {
+    if (!scene.classList.contains('open') && !e.target.closest('.curtain-tag')) {
+      openCurtain();
+    }
+  });
+
+  /* 2) tap the sealed envelope -> paper "슥삭" swish, the wax seal peels off, the flap flips up, the letter rises
+        out of the pocket (about 0.9 s), then the letter view opens */
+  var openTimers = [];
+  function clearOpenTimers() {
+    for (var i = 0; i < openTimers.length; i++) clearTimeout(openTimers[i]);
+    openTimers = [];
+  }
+  function openLetter() {
+    if (!scene.classList.contains('open') || leaving) return;
+    leaving = true;
+    playPaper();
+    scene.classList.add('opening');
+    clearOpenTimers();
+    openTimers.push(setTimeout(function () { scene.classList.add('flap-passed'); }, 420));
+    openTimers.push(setTimeout(function () { scene.classList.add('leaving'); }, 900));
+    openTimers.push(setTimeout(function () {
+      document.body.setAttribute('data-view', 'letter');
+      letterView.setAttribute('aria-hidden', 'false');
+      window.scrollTo(0, 0);
+      /* the 06 마인드셋 scratch canvas can only measure its size once the letter is on screen */
+      try { window.dispatchEvent(new Event('nooji-letter-open')); } catch (err) {}
+    }, 1320));
+  }
+  envelopeBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    openLetter();
+  });
+  if (stageHint) {
+    stageHint.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openLetter();
+    });
+  }
+
+  /* 3) back to the stage (curtains stay open, no replayed transitions) */
+  backStageBtn.addEventListener('click', function () {
+    toastEl.classList.remove('show');
+    clearOpenTimers();
+    scene.classList.add('instant');
+    scene.classList.remove('opening', 'flap-passed', 'leaving');
+    document.body.setAttribute('data-view', 'stage');
+    letterView.setAttribute('aria-hidden', 'true');
+    leaving = false;
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        scene.classList.remove('instant');
+      });
+    });
+  });
+
+  /* ---------- 06 2027을 대하는 나의 마인드셋: one big heart-shaped card ----------
+     The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (9 of Cups) under a
+     <canvas> silver foil that fills the heart. Dragging (touch / mouse / pen) rubs the foil away with
+     destination-out; once ~42% of the heart area is cleared (or the small '전부 열기' button is tapped)
+     the leftover foil fades out, the photo shows and the card can be tapped to flip to the cream heart
+     bookmark back (Nanum Myeongjo). Tap again to return to the photo. */
+  (function initMindsetCard() {
+    var sceneEl = document.getElementById('mindsetScene');
+    var cardEl = document.getElementById('mindsetCard');
+    var canvas = document.getElementById('scratchCanvas');
+    var photoEl = document.getElementById('mindsetPhoto');
+    var allBtn = document.getElementById('scratchAllBtn');
+    if (!sceneEl || !cardEl || !canvas || !photoEl) return;
+    var ctx = canvas.getContext('2d');
+    var revealed = false, flipped = false, revealedAt = 0;
+    var W = 0, H = 0, DPR = 1;
+    var heart = null;
+    var probe = document.createElement('canvas');
+    var pctx = probe.getContext('2d', { willReadFrequently: true });
+    var maskData = null, maskTotal = 0;
+    var last = null, drawing = false, lastCheck = 0;
+    var suppressFlipClick = false;       /* swallows the click that ends the scratching gesture */
+    var REVEAL_AT = 0.42;                 /* 42% of the heart area rubbed off -> the rest fades away */
+
+    function sparkle(c, x, y, r) {
+      c.beginPath();
+      c.moveTo(x, y - r);
+      c.quadraticCurveTo(x + r * 0.16, y - r * 0.16, x + r, y);
+      c.quadraticCurveTo(x + r * 0.16, y + r * 0.16, x, y + r);
+      c.quadraticCurveTo(x - r * 0.16, y + r * 0.16, x - r, y);
+      c.quadraticCurveTo(x - r * 0.16, y - r * 0.16, x, y - r);
+      c.closePath();
+    }
+
+    /* The heart-shaped card is clipped to this same polygon in CSS (--heart-clip, 0..100 on both axes),
+       so the foil, the photo and the bookmark all share the one big heart silhouette. */
+    var HEART_PTS = [[50.0,100.0],[47.0,97.1],[42.3,93.3],[36.4,88.5],[29.6,82.8],[22.6,76.2],[15.8,69.0],[9.6,61.0],[4.6,52.3],[1.2,43.1],[0.0,33.3],[0.4,27.5],[1.6,22.2],[3.4,17.3],[6.0,13.0],[9.0,9.2],[12.6,6.0],[16.7,3.4],[21.1,1.5],[25.9,0.4],[30.9,0.0],[33.7,0.2],[36.3,0.7],[38.8,1.5],[41.1,2.6],[43.2,4.0],[45.1,5.8],[46.7,7.8],[48.1,10.1],[49.2,12.7],[50.0,15.6],[50.8,12.7],[51.9,10.1],[53.3,7.8],[54.9,5.8],[56.8,4.0],[58.9,2.6],[61.2,1.5],[63.7,0.7],[66.3,0.2],[69.1,0.0],[74.1,0.4],[78.9,1.5],[83.3,3.4],[87.4,6.0],[91.0,9.2],[94.0,13.0],[96.6,17.3],[98.4,22.2],[99.6,27.5],[100.0,33.3],[98.8,43.1],[95.4,52.3],[90.4,61.0],[84.2,69.0],[77.4,76.2],[70.4,82.8],[63.6,88.5],[57.7,93.3],[53.0,97.1],[50.0,100.0]];
+
+    function heartPoly(c, x, y, w, h) {
+      c.beginPath();
+      for (var i = 0; i < HEART_PTS.length; i++) {
+        var px = x + HEART_PTS[i][0] / 100 * w, py = y + HEART_PTS[i][1] / 100 * h;
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.closePath();
+    }
+
+    function insideHeart(fx, fy) {
+      var inside = false;
+      for (var i = 0, j = HEART_PTS.length - 1; i < HEART_PTS.length; j = i++) {
+        var xi = HEART_PTS[i][0], yi = HEART_PTS[i][1], xj = HEART_PTS[j][0], yj = HEART_PTS[j][1];
+        if (((yi > fy) !== (yj > fy)) && (fx < (xj - xi) * (fy - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    /* brushed silver foil over the whole heart (CSS clips it into the heart shape) + guide lettering */
+    function drawFoil() {
+      var w = W, h = H;
+      ctx.clearRect(0, 0, w, h);
+
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#fbfbfd');
+      g.addColorStop(0.16, '#c3c7cf');
+      g.addColorStop(0.32, '#eef0f4');
+      g.addColorStop(0.48, '#a9aeb9');
+      g.addColorStop(0.62, '#e7e9ee');
+      g.addColorStop(0.78, '#b4b8c2');
+      g.addColorStop(1, '#f5f6f9');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      /* diagonal brushed-silver sheen bands */
+      for (var i = 0; i < 6; i++) {
+        var bandX = -h * 0.3 + i * w * 0.26;
+        var bg = ctx.createLinearGradient(bandX, 0, bandX + w * 0.22, h);
+        bg.addColorStop(0, 'rgba(255,255,255,0)');
+        bg.addColorStop(0.5, 'rgba(255,255,255,0.75)');
+        bg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save();
+        ctx.globalAlpha = 0.5;
+        ctx.translate(bandX, h / 2); ctx.rotate(-0.5); ctx.translate(-bandX, -h / 2);
+        ctx.fillStyle = bg;
+        ctx.fillRect(bandX, h * 0.1, w * 0.3, h * 0.9);
+        ctx.restore();
+      }
+
+      /* little sparkle stars on the foil */
+      var stars = [[0.20, 0.30, 0.038], [0.80, 0.29, 0.036], [0.90, 0.50, 0.026], [0.10, 0.49, 0.026], [0.27, 0.73, 0.026], [0.73, 0.72, 0.026], [0.50, 0.885, 0.022]];
+      for (var k = 0; k < stars.length; k++) {
+        sparkle(ctx, stars[k][0] * w, stars[k][1] * h, stars[k][2] * w);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.fill();
+      }
+
+      /* glitter dust, only where the heart is */
+      var unit = Math.max(1, w / 300);
+      for (var d2 = 0; d2 < 140; d2++) {
+        var dx = Math.sin(d2 * 12.9898) * 0.5 + 0.5;
+        var dy = Math.sin(d2 * 78.233 + 1.3) * 0.5 + 0.5;
+        if (!insideHeart(dx * 100, dy * 100)) continue;
+        ctx.beginPath();
+        ctx.arc(dx * w, dy * h, (d2 % 3 === 0 ? 1.6 : 0.9) * unit, 0, Math.PI * 2);
+        ctx.fillStyle = d2 % 2 ? 'rgba(255,255,255,0.9)' : 'rgba(116,122,134,0.3)';
+        ctx.fill();
+      }
+
+      /* engraved guide lettering inside the heart */
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#636873';
+      ctx.font = '600 ' + Math.max(12, w * 0.052) + 'px Pretendard, Hahmlet, sans-serif';
+      ctx.fillText('은색 하트를', w * 0.5, h * 0.465);
+      ctx.fillText('문질러 보세요', w * 0.5, h * 0.565);
+      ctx.fillStyle = '#7a7f8a';
+      ctx.font = '500 ' + Math.max(11, w * 0.046) + 'px Hahmlet, serif';
+      ctx.fillText('✦', w * 0.5, h * 0.355);
+
+      /* clean silver rim following the heart outline */
+      heartPoly(ctx, 0, 0, w, h);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(108,114,126,0.55)';
+      ctx.stroke();
+    }
+
+    /* a tiny probe-sized copy of the heart mask, used to measure how much foil is gone */
+    function buildMask() {
+      var pw = 120, ph = Math.max(40, Math.round(pw * H / Math.max(W, 1)));
+      probe.width = pw; probe.height = ph;
+      pctx.setTransform(1, 0, 0, 1, 0, 0);
+      pctx.clearRect(0, 0, pw, ph);
+      pctx.save();
+      pctx.scale(pw / W, ph / H);
+      heartPoly(pctx, 0, 0, W, H);
+      pctx.fillStyle = '#fff';
+      pctx.fill();
+      pctx.restore();
+      var data = pctx.getImageData(0, 0, pw, ph).data;
+      maskData = new Uint8Array(pw * ph);
+      maskTotal = 0;
+      for (var i = 0; i < pw * ph; i++) {
+        if (data[i * 4 + 3] > 128) { maskData[i] = 1; maskTotal++; }
+      }
+    }
+
+    function scratchedRatio() {
+      if (!maskTotal) return 0;
+      pctx.setTransform(1, 0, 0, 1, 0, 0);
+      pctx.clearRect(0, 0, probe.width, probe.height);
+      pctx.drawImage(canvas, 0, 0, probe.width, probe.height);
+      var data = pctx.getImageData(0, 0, probe.width, probe.height).data;
+      var gone = 0;
+      for (var i = 0; i < maskData.length; i++) {
+        if (maskData[i] && data[i * 4 + 3] < 48) gone++;
+      }
+      return gone / maskTotal;
+    }
+
+    function layout() {
+      if (revealed) return;
+      var r = sceneEl.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) return;
+      var cw = Math.round(r.width), ch = Math.round(r.height);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      if (cw === W && ch === H && canvas.width === Math.round(cw * dpr)) return;
+      W = cw; H = ch; DPR = dpr;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      heart = { w: W, h: H };
+      buildMask();
+      drawFoil();
+    }
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      revealedAt = Date.now();
+      suppressFlipClick = true;
+      setTimeout(function () { suppressFlipClick = false; }, 950);
+      sceneEl.classList.add('revealed');
+      canvas.style.pointerEvents = 'none';
+      if (allBtn) allBtn.setAttribute('aria-hidden', 'true');
+    }
+
+    function pos(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function scratchAt(p) {
+      var rad = Math.max(15, Math.min(W, H) * 0.085);
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (last) {
+        ctx.globalAlpha = 0.5; ctx.lineWidth = rad * 2.1;
+        ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.lineWidth = rad * 1.45;
+        ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      } else {
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.05, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rad * 0.72, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      last = p;
+    }
+
+    function down(e) {
+      if (revealed) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drawing = true; last = null;
+      try { if (e.pointerId !== undefined) canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      scratchAt(pos(e));
+      if (e.preventDefault) e.preventDefault();
+    }
+    function move(e) {
+      if (!drawing || revealed) return;
+      scratchAt(pos(e));
+      var now = Date.now();
+      if (now - lastCheck > 90) {
+        lastCheck = now;
+        if (scratchedRatio() >= REVEAL_AT) { reveal(); }
+      }
+      if (e.preventDefault) e.preventDefault();
+    }
+    function up() {
+      if (!drawing) return;
+      drawing = false; last = null;
+      /* the browser fires a click right after this pointerup; it belongs to the scratching, not a flip */
+      suppressFlipClick = true;
+      setTimeout(function () { suppressFlipClick = false; }, 450);
+      if (!revealed && scratchedRatio() >= REVEAL_AT) reveal();
+    }
+
+    if (window.PointerEvent) {
+      canvas.addEventListener('pointerdown', down);
+      canvas.addEventListener('pointermove', move);
+      canvas.addEventListener('pointerup', up);
+      canvas.addEventListener('pointercancel', up);
+    } else {
+      canvas.addEventListener('touchstart', function (e) { if (e.touches[0]) down({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, pointerType: 'touch', preventDefault: function () { e.preventDefault(); } }); }, { passive: false });
+      canvas.addEventListener('touchmove', function (e) { if (e.touches[0]) move({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, preventDefault: function () { e.preventDefault(); } }); }, { passive: false });
+      canvas.addEventListener('touchend', up, { passive: false });
+      canvas.addEventListener('mousedown', down);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', up);
+    }
+
+    function toggleFlip() {
+      if (!revealed) return;
+      if (suppressFlipClick) return;                 /* ignore the tail of the scratching gesture */
+      if (Date.now() - revealedAt < 450) return;
+      flipped = !flipped;
+      cardEl.classList.toggle('flipped', flipped);
+      sceneEl.classList.toggle('flipped', flipped);
+      cardEl.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      var back = cardEl.querySelector('.flip-back');
+      if (back) back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+    }
+    cardEl.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#scratchAllBtn')) return;
+      if (!revealed) { try { showToast('은색 하트를 문질러 보세요'); } catch (err) {} return; }
+      toggleFlip();
+    });
+    cardEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+    });
+    if (allBtn) {
+      allBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (e.preventDefault) e.preventDefault();
+        reveal();
+      });
+    }
+
+    window.addEventListener('resize', function () { layout(); });
+    window.addEventListener('nooji-letter-open', function () {
+      layout();
+      setTimeout(layout, 120);
+      setTimeout(layout, 420);
+    });
+    layout();
+    setTimeout(layout, 500);
+  })();
+
+  /* ---------- PDF keepsake: auto-paginated A4 pages, same letter content as the page ----------
+     Everything is read from the letter DOM (intro, chapters with their photos & paragraphs, closing)
+     and flowed onto as many pages as it needs. A paragraph splits line by line across pages, photos
+     and headings move whole to the next page, so nothing is ever cut at the bottom edge. Each page
+     carries the cream border, the gold rule and a footer "GUEST_NAME 님께 · page / total". */
+  function wrapText(ctx, text, maxWidth) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    var lines = [], line = '';
+    function addWord(w) {
+      if (!w) return;
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxWidth) { line = test; return; }
+      if (line) { lines.push(line); line = ''; }
+      if (ctx.measureText(w).width <= maxWidth) { line = w; return; }
+      /* a single token longer than the line: break it character by character */
+      var chunk = '';
+      for (var i = 0; i < w.length; i++) {
+        var t = chunk + w[i];
+        if (!chunk || ctx.measureText(t).width <= maxWidth) chunk = t;
+        else { lines.push(chunk); chunk = w[i]; }
+      }
+      line = chunk;
+    }
+    for (var k = 0; k < words.length; k++) addWord(words[k]);
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function jpegBytesToPdfBlob(pagesJpeg, imgW, imgH) {
+    var pageW = 595, pageH = 842;
+    var enc = new TextEncoder();
+    var chunks = [], offsets = [0];
+    var len = 0;
+    function pushStr(s) { var b = enc.encode(s); chunks.push(b); len += b.length; }
+    function pushBytes(b) { chunks.push(b); len += b.length; }
+    function startObj(n) { offsets[n] = len; pushStr(n + ' 0 obj\n'); }
+
+    var n = pagesJpeg.length;
+    var total = 2 + n * 3;
+    pushStr('%PDF-1.4\n');
+    startObj(1); pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    var kids = [];
+    for (var k = 0; k < n; k++) kids.push((3 + k * 3) + ' 0 R');
+    startObj(2); pushStr('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+    for (var k2 = 0; k2 < n; k2++) {
+      var pageId = 3 + k2 * 3, imgId = 4 + k2 * 3, contId = 5 + k2 * 3;
+      startObj(pageId); pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH + '] /Resources << /XObject << /Im0 ' + imgId + ' 0 R >> >> /Contents ' + contId + ' 0 R >>\nendobj\n');
+      startObj(imgId); pushStr('<< /Type /XObject /Subtype /Image /Width ' + imgW + ' /Height ' + imgH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pagesJpeg[k2].length + ' >>\nstream\n');
+      pushBytes(pagesJpeg[k2]); pushStr('\nendstream\nendobj\n');
+      var content = 'q\n' + pageW + ' 0 0 ' + pageH + ' 0 0 cm\n/Im0 Do\nQ\n';
+      startObj(contId); pushStr('<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
+    }
+
+    var xrefStart = len;
+    pushStr('xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n');
+    for (var i = 1; i <= total; i++) pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+    pushStr('trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF');
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  function pdfPageBase(ctx, W, H) {
+    ctx.fillStyle = '#E8DDCD';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#FBF8F3';
+    ctx.fillRect(40, 40, W - 80, H - 80);
+    ctx.strokeStyle = 'rgba(200, 162, 98, 0.65)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(60, 60, W - 120, H - 120);
+  }
+
+  function pdfFooter(ctx, W, H, pageNo, total) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#755558';
+    ctx.font = '24px sans-serif';
+    ctx.fillText('nooji tarot · Fortune Friendly 2027', W / 2, H - 104);
+    ctx.font = '20px sans-serif';
+    ctx.fillText(GUEST_NAME + ' 님께 · ' + pageNo + ' / ' + total, W / 2, H - 72);
+  }
+
+  function canvasToJpegBytes(canvas) {
+    var dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+    var bin = atob(dataUrl.split(',')[1]);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  /* Dotted rule for the PDF canvases, matching the page's soft blush dots */
+  function drawDottedRule(ctx, x1, x2, y) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(184, 107, 116, 0.45)';
+    for (var dx = x1 + 6; dx <= x2 - 6; dx += 16) {
+      ctx.beginPath();
+      ctx.arc(dx, y, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function loadPdfImage(src) {
+    return new Promise(function (resolve) {
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { resolve(null); };
+      im.src = src;
+    });
+  }
+
+  function normText(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+  /* Read the letter exactly as it is shown on screen, so the PDF always follows the page edits. */
+  function collectLetterContent() {
+    var q = function (sel, root) { return (root || document).querySelector(sel); };
+    var qa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+    var introEl = q('.intro-note');
+    var chapters = qa('.letter-chapter').map(function (sec) {
+      var imgEl = q('.chapter-photo img', sec);
+      var slot = q('.photo-slot', sec);
+      var paras = qa('.chapter-reading p', sec).map(function (p) { return normText(p.textContent); }).filter(function (t) { return !!t; });
+      /* month sub-headings (04 월별 운세) + paragraphs, kept in their reading order */
+      var blocks = qa('.chapter-reading p, .chapter-reading .month-title', sec).map(function (el) {
+        return { kind: el.classList.contains('month-title') ? 'head' : 'para', text: normText(el.textContent) };
+      }).filter(function (b) { return !!b.text; });
+      var slotData = null;
+      if (slot) {
+        var spans = qa('span', slot);
+        var noteEl = spans.length ? spans[spans.length - 1] : null;
+        slotData = {
+          mark: normText((q('.photo-mark', slot) || {}).textContent || ''),
+          strong: normText((q('strong', slot) || {}).textContent || ''),
+          note: noteEl ? normText(noteEl.textContent) : ''
+        };
+      }
+      return {
+        no: normText((q('.chapter-index', sec) || {}).textContent || ''),
+        title: normText((q('.chapter-title', sec) || {}).textContent || ''),
+        summary: normText((q('.chapter-summary', sec) || {}).textContent || ''),
+        imgSrc: imgEl ? imgEl.getAttribute('src') : null,
+        slot: slotData,
+        paras: paras,
+        blocks: blocks
+      };
+    });
+    var signEl = q('.letter-sign span');
+    return {
+      intro: introEl ? normText(introEl.textContent) : '',
+      chapters: chapters,
+      sign: signEl ? normText(signEl.textContent) : ''
+    };
+  }
+
+  function renderLetterPdf(content, images, cloverImg) {
+    var W = 1240, H = 1754;
+    var MX = 110, MT = 112, MB = 170;        /* content box: leaves room for the footer lines */
+    var CW = W - MX * 2, BOTTOM = H - MB;
+    var pages = [], ctx = null, y = MT;
+
+    function newPage() {
+      var c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      var g = c.getContext('2d');
+      pdfPageBase(g, W, H);
+      pages.push(c);
+      ctx = g;
+      y = MT;
+      return g;
+    }
+    function room() { return BOTTOM - y; }
+
+    /* ---- page 1 header: Happy New Year + salutation + dotted rule ---- */
+    newPage();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#B8626C';
+    ctx.font = 'italic 70px Georgia, serif';
+    ctx.fillText('Happy New Year', W / 2, y + 76);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#6E232B';
+    ctx.font = '38px Hahmlet, "Noto Serif CJK KR", Georgia, serif';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '2.2px';
+    ctx.fillText(GUEST_NAME + ' 님께', MX, y + 142);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    drawDottedRule(ctx, MX, W - MX, y + 166);
+    if (cloverImg) {
+      var clH = 72, clW = Math.round(clH * cloverImg.naturalWidth / cloverImg.naturalHeight);
+      ctx.drawImage(cloverImg, W - MX - clW - 2, y + 180 - clH, clW, clH);
+    }
+    y += 208;
+
+    var BODY_FONT = '27px sans-serif', BODY_LINE = 44, BODY_COLOR = '#3D2124';
+    var PARA_GAP = 24;
+
+    /* Flow one paragraph: wraps to the content width and splits across pages line by line
+       (never leaving a single orphan/widow line behind). */
+    function drawParagraph(text, opt) {
+      opt = opt || {};
+      var font = opt.font || BODY_FONT, lineH = opt.lineH || BODY_LINE, color = opt.color || BODY_COLOR;
+      ctx.textAlign = 'left';
+      ctx.font = font;
+      ctx.fillStyle = color;
+      var lines = wrapText(ctx, text, CW);
+      if (opt.gapBefore) {
+        if (room() < opt.gapBefore + lineH * 2) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; }
+        else y += opt.gapBefore;
+      }
+      var i = 0;
+      while (i < lines.length) {
+        var fit = Math.floor(room() / lineH);
+        var left = lines.length - i;
+        if (fit <= 0) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; continue; }
+        if (fit < left) {
+          if (fit < 2) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; continue; }
+          if (left - fit === 1) fit -= 1;   /* do not strand one line alone on the next page */
+          if (fit < 2) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; continue; }
+        } else {
+          fit = left;
+        }
+        for (var k = 0; k < fit; k++) {
+          ctx.fillText(lines[i + k], MX, y + lineH * 0.78);
+          y += lineH;
+        }
+        i += fit;
+        if (i < lines.length) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; }
+      }
+    }
+
+    /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as at least
+       two lines of its paragraph so a month heading never sits alone at the bottom edge. */
+    function drawMonthHeading(text) {
+      var MH_H = 42;
+      if (y > MT + 4) {
+        if (room() < 18 + MH_H + BODY_LINE * 2) newPage();
+        else y += 18;
+      }
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 27px "Hahmlet", sans-serif';
+      ctx.fillStyle = '#6E232B';
+      ctx.fillText(text, MX, y + 26);
+      y += MH_H;
+    }
+
+    /* ---- intro note ---- */
+    if (content.intro) drawParagraph(content.intro, { gapBefore: 0 });
+    y += 30;
+
+    /* ---- chapters: heading + photo + paragraphs ---- */
+    var pad = 12, innerW = CW - pad * 2, PLACEHOLDER_H = 390;
+    var firstChapter = true;
+    content.chapters.forEach(function (ch, ci) {
+      var photo = images && images[ci] ? images[ci] : null;
+      var phH = photo ? Math.round(innerW * photo.naturalHeight / photo.naturalWidth) : PLACEHOLDER_H;
+      var frameH = phH + pad * 2;
+      var sumLines = [];
+      if (ch.summary) {
+        ctx.font = '500 23px "Hahmlet", sans-serif';
+        sumLines = wrapText(ctx, ch.summary, CW - 90);
+      }
+      var sumLineH = 34;
+      var headH = sumLines.length ? (62 + sumLines.length * sumLineH) : 54;
+
+      if (!firstChapter) {
+        y += 14;
+        if (room() < headH + 40 + frameH * 0.55) newPage();
+      }
+      /* keep the chapter heading together with its photo: if the photo cannot follow, start a page */
+      if (room() < headH + frameH + 26) newPage();
+      if (!firstChapter && y > MT + 24) drawDottedRule(ctx, MX, W - MX, y - 6);
+
+      /* heading */
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#B4746D';
+      ctx.font = 'italic 40px Georgia, serif';
+      ctx.fillText(ch.no, MX, y + 44);
+      ctx.fillStyle = '#6E232B';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText(ch.title, MX + 74, y + 40);
+      if (sumLines.length) {
+        ctx.fillStyle = '#B4746D';
+        ctx.font = '500 23px "Hahmlet", sans-serif';
+        sumLines.forEach(function (ln, li) {
+          ctx.fillText(ln, MX + 76, y + 76 + li * sumLineH);
+        });
+      }
+      y += headH;
+
+      /* photo (or dashed placeholder) in a soft white frame */
+      ctx.fillStyle = '#FFFDF9';
+      roundRectPath(ctx, MX, y, CW, frameH, 18);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(180, 116, 109, 0.45)';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, MX, y, CW, frameH, 18);
+      ctx.stroke();
+      if (photo) {
+        ctx.save();
+        roundRectPath(ctx, MX + pad, y + pad, innerW, phH, 12);
+        ctx.clip();
+        ctx.drawImage(photo, MX + pad, y + pad, innerW, phH);
+        ctx.restore();
+      } else {
+        var fw = Math.min(innerW, 560), fh = PLACEHOLDER_H;
+        var px = MX + (CW - fw) / 2, py = y + pad + (phH - fh) / 2;
+        ctx.fillStyle = '#F1E9DD';
+        roundRectPath(ctx, px, py, fw, fh, 10);
+        ctx.fill();
+        ctx.save();
+        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = 'rgba(140, 96, 72, 0.5)';
+        ctx.lineWidth = 2;
+        roundRectPath(ctx, px, py, fw, fh, 10);
+        ctx.stroke();
+        ctx.restore();
+        var slot = ch.slot || {};
+        var cxm = px + fw / 2;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#B4746D';
+        ctx.font = 'italic 22px Georgia, serif';
+        ctx.fillText(slot.mark || ('PHOTO ' + ch.no), cxm, py + fh / 2 - 44);
+        ctx.fillStyle = '#6E232B';
+        ctx.font = 'bold 24px sans-serif';
+        wrapText(ctx, slot.strong || (ch.title + ' 카드 사진 자리'), fw - 60).forEach(function (ln, li) {
+          ctx.fillText(ln, cxm, py + fh / 2 - 4 + li * 32);
+        });
+        ctx.fillStyle = '#755558';
+        ctx.font = '19px sans-serif';
+        wrapText(ctx, slot.note || '', fw - 60).forEach(function (ln, li) {
+          ctx.fillText(ln, cxm, py + fh / 2 + 62 + li * 27);
+        });
+      }
+      y += frameH + 30;
+
+      var blocks = (ch.blocks && ch.blocks.length) ? ch.blocks : ch.paras.map(function (t) { return { kind: 'para', text: t }; });
+      var started = false, prevHead = false;
+      blocks.forEach(function (b) {
+        if (b.kind === 'head') {
+          drawMonthHeading(b.text);
+          started = true; prevHead = true;
+        } else {
+          drawParagraph(b.text, { gapBefore: !started ? 0 : (prevHead ? 6 : PARA_GAP) });
+          started = true; prevHead = false;
+        }
+      });
+      y += 24;
+      firstChapter = false;
+    });
+
+    /* ---- sign line only: the letter body ends with 06 2027을 대하는 나의 마인드셋 ---- */
+    if (content.sign) {
+      if (room() < 70) newPage();
+      y += 18;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#6E232B';
+      ctx.font = '26px "Hahmlet", "Noto Serif CJK KR", Georgia, serif';
+      ctx.fillText(content.sign, W / 2, y + 24);
+      y += 40;
+    }
+
+    /* ---- footers with the real page count, then the multi-page PDF ---- */
+    var total = pages.length;
+    for (var pi = 0; pi < total; pi++) {
+      pdfFooter(pages[pi].getContext('2d'), W, H, pi + 1, total);
+    }
+    var jpegs = pages.map(canvasToJpegBytes);
+    var pdfBlob = jpegBytesToPdfBlob(jpegs, W, H);
+    var url = URL.createObjectURL(pdfBlob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '누지타로_2027_신년운세_종이무대.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    return pages.length;
+  }
+
+  function drawPdfFromLetter() {
+    var content = collectLetterContent();
+    var loads = content.chapters.map(function (ch) {
+      return ch.imgSrc ? loadPdfImage(ch.imgSrc) : Promise.resolve(null);
+    });
+    loads.push(loadPdfImage('clover.png'));
+    Promise.all(loads).then(function (all) {
+      var clover = all.pop() || null;
+      renderLetterPdf(content, all, clover);
+    }).catch(function () {
+      renderLetterPdf(content, [], null);
+    });
+  }
+
+  downloadPdfBtn.addEventListener('click', function () {
+    showToast('PDF 파일을 만들고 있어요…');
+    drawPdfFromLetter();
+  });
+})();
+</script>
+</body>
+</html>
