@@ -22,6 +22,9 @@
    nooji tarot · 2027 신년종합운세 안내 페이지
    Tone: the paper-stage room — cream linen, botanical green (#4C7D5B),
    indian / rose pink (#B4746D), warm wood-brown ink.
+   2027 정미년은 불의 해 — every title (h1/h2/h3, FAQ questions, closing line)
+   is warm wine (#7D2E3B / #8A3340); green stays only as a supporting accent
+   (patchwork band, embroidery patches, buttons, borders).
    Type: Pretendard for everything that is read; Hahmlet only on the big
    decorative title and the closing line.
    ------------------------------------------------------------------ */
@@ -34,6 +37,10 @@
   --green-deep: #38654C;
   --green-ink: #2C5440;
   --green-soft: #EDF3EA;
+  --wine: #8A3340;
+  --wine-deep: #7D2E3B;
+  --wine-ink: #7D2E3B;
+  --wine-soft: #9E4250;
   --rose: #B4746D;
   --rose-soft: #C98A88;
   --rose-ink: #96534D;
@@ -93,7 +100,7 @@ body {
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--green-deep);
+  color: var(--rose-ink);
 }
 .logo {
   display: block;
@@ -108,11 +115,11 @@ h1.hero-title {
   font-size: clamp(26px, 7.6vw, 33px);
   line-height: 1.44;
   letter-spacing: -0.015em;
-  color: var(--green-ink);
+  color: var(--wine);
 }
 h1.hero-title em {
   font-style: normal;
-  color: var(--rose);
+  color: var(--wine-soft);
 }
 .story {
   text-align: left;
@@ -149,7 +156,7 @@ h1.hero-title em {
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: -0.015em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
 }
 .values p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink-soft); }
 
@@ -260,7 +267,7 @@ section { margin-top: 46px; }
   font-weight: 800;
   line-height: 1.4;
   letter-spacing: -0.025em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
 }
 
 /* ---------- price ---------- */
@@ -318,7 +325,7 @@ section { margin-top: 46px; }
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
 }
 .plan-sub { margin: 3px 0 0; font-size: 13.5px; color: var(--ink-soft); }
 .price {
@@ -462,7 +469,7 @@ section { margin-top: 46px; }
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--green-deep);
+  color: var(--rose-ink);
   text-align: center;
 }
 .note-event h2 {
@@ -471,7 +478,7 @@ section { margin-top: 46px; }
   font-weight: 800;
   line-height: 1.4;
   letter-spacing: -0.02em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
   text-align: center;
 }
 .note-event em { font-style: normal; font-weight: 700; color: var(--rose-ink); }
@@ -547,7 +554,7 @@ section { margin-top: 46px; }
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
 }
 .steps p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--ink-soft); }
 
@@ -557,7 +564,7 @@ section { margin-top: 46px; }
   font-size: 16.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
   text-align: center;
 }
 .pay { display: grid; gap: 10px; }
@@ -661,7 +668,7 @@ section { margin-top: 46px; }
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.015em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -697,7 +704,7 @@ section { margin-top: 46px; }
   font-weight: 500;
   line-height: 1.62;
   letter-spacing: -0.005em;
-  color: var(--green-ink);
+  color: var(--wine-ink);
 }
 .final .btn + .btn { margin-top: 9px; }
 footer {

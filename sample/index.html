@@ -86,7 +86,17 @@
   font-display: swap;
 }
 /* Bookmark back of the 06 mindset heart card: Nanum Myeongjo (Bold / ExtraBold, SIL Open Font License).
-   Shipped as local files so the card reads the same in the mini-app (no network) and on the web. */
+   Shipped as local files so the card reads the same in the mini-app (no network) and on the web.
+   IMPORTANT (iOS): AppleMyungjo only ships a 400 face — asking it for 700 makes iOS fall back to
+   AppleSDGothicNeo (gothic). So our own loaded 700/800 faces come FIRST in the stack, and the
+   400 face is mapped to the same Bold woff so no weight request can ever land on a gothic font. */
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('NanumMyeongjo-700.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Nanum Myeongjo';
   src: url('NanumMyeongjo-700.woff') format('woff');
@@ -1341,7 +1351,7 @@ body[data-view="letter"] .letter-view {
 /* ---------- 06 2027을 대하는 나의 마인드셋: one big HEART-shaped card ----------
    The whole card is a single heart (clip-path polygon shared by both faces):
    front = 9 of Cups photo under a silver foil you rub off with a finger,
-   back  = cream paper heart with a thin gold heart line and the mindset message in Nanum Myeongjo. */
+   back  = clean rose-burgundy paper heart (no inner line) with the mindset message in Nanum Myeongjo. */
 .mindset-chapter .chapter-photo { margin-bottom: 46px; }
 .mindset-card-wrap {
   --heart-clip: polygon(50.0% 100.0%, 47.0% 97.1%, 42.3% 93.3%, 36.4% 88.5%, 29.6% 82.8%, 22.6% 76.2%, 15.8% 69.0%, 9.6% 61.0%, 4.6% 52.3%, 1.2% 43.1%, 0.0% 33.3%, 0.4% 27.5%, 1.6% 22.2%, 3.4% 17.3%, 6.0% 13.0%, 9.0% 9.2%, 12.6% 6.0%, 16.7% 3.4%, 21.1% 1.5%, 25.9% 0.4%, 30.9% 0.0%, 33.7% 0.2%, 36.3% 0.7%, 38.8% 1.5%, 41.1% 2.6%, 43.2% 4.0%, 45.1% 5.8%, 46.7% 7.8%, 48.1% 10.1%, 49.2% 12.7%, 50.0% 15.6%, 50.8% 12.7%, 51.9% 10.1%, 53.3% 7.8%, 54.9% 5.8%, 56.8% 4.0%, 58.9% 2.6%, 61.2% 1.5%, 63.7% 0.7%, 66.3% 0.2%, 69.1% 0.0%, 74.1% 0.4%, 78.9% 1.5%, 83.3% 3.4%, 87.4% 6.0%, 91.0% 9.2%, 94.0% 13.0%, 96.6% 17.3%, 98.4% 22.2%, 99.6% 27.5%, 100.0% 33.3%, 98.8% 43.1%, 95.4% 52.3%, 90.4% 61.0%, 84.2% 69.0%, 77.4% 76.2%, 70.4% 82.8%, 63.6% 88.5%, 57.7% 93.3%, 53.0% 97.1%, 50.0% 100.0%);;
@@ -1483,7 +1493,7 @@ body[data-view="letter"] .letter-view {
 .flip-scene.revealed .flip-hint { opacity: 1; transform: translateX(-50%) translateY(0); }
 .flip-scene.revealed.flipped .flip-hint { opacity: 0; transition-delay: 0s; }
 /* the flipped back: a warm vintage rose-burgundy heart bookmark (a touch clearer than deep wine so it
-   sits in the same light tone as the cream room & tartan) — ONE hairline heart, cream Myeongjo message */
+   sits in the same light tone as the cream room & tartan) — a clean single-colour heart, cream Myeongjo message */
 .flip-back {
   transform: rotateY(180deg);
   background:
@@ -1502,21 +1512,6 @@ body[data-view="letter"] .letter-view {
   text-align: center;
   gap: 2.5px;
   gap: 1.2cqw;
-}
-.bookmark-heart-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-/* one single hairline heart, exactly the card's own shape at 0.92 scale, barely-there gold */
-.bookmark-heart-line .hl-line {
-  fill: none;
-  stroke: #E6C58C;
-  stroke-width: 0.45;
-  stroke-opacity: 0.5;
-  stroke-linejoin: round;
 }
 .bookmark-top {
   color: #E9CD99;
@@ -2148,7 +2143,7 @@ a.btn { text-decoration: none; }
             <h2 class="chapter-title">2027을 대하는 나의 마인드셋</h2>
           </div>
         </div>
-        <p class="chapter-summary">네이버지도 결제 확정 후 후기를 남겨주신 분께 열어드리는 마인드셋 카드예요</p>
+        <p class="chapter-summary summary-green">네이버지도 결제 확정 후 후기를 남겨주신 분께 열어드리는 마인드셋 카드예요</p>
         <figure class="chapter-photo mindset-card-wrap">
           <div class="flip-scene" id="mindsetScene">
             <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
@@ -2159,9 +2154,6 @@ a.btn { text-decoration: none; }
               </div>
               <div class="flip-face flip-back" aria-hidden="true">
                 <div class="bookmark-card">
-                  <svg class="bookmark-heart-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <polygon class="hl-line" points="50.00,96.00 47.24,93.33 42.92,89.84 37.49,85.42 31.23,80.18 24.79,74.10 18.54,67.48 12.83,60.12 8.23,52.12 5.10,43.65 4.00,34.64 4.37,29.30 5.47,24.42 7.13,19.92 9.52,15.96 12.28,12.46 15.59,9.52 19.36,7.13 23.41,5.38 27.83,4.37 32.43,4.00 35.00,4.18 37.40,4.64 39.70,5.38 41.81,6.39 43.74,7.68 45.49,9.34 46.96,11.18 48.25,13.29 49.26,15.68 50.00,18.35 50.74,15.68 51.75,13.29 53.04,11.18 54.51,9.34 56.26,7.68 58.19,6.39 60.30,5.38 62.60,4.64 65.00,4.18 67.57,4.00 72.17,4.37 76.59,5.38 80.64,7.13 84.41,9.52 87.72,12.46 90.48,15.96 92.87,19.92 94.53,24.42 95.63,29.30 96.00,34.64 94.90,43.65 91.77,52.12 87.17,60.12 81.46,67.48 75.21,74.10 68.77,80.18 62.51,85.42 57.08,89.84 52.76,93.33 50.00,96.00"/>
-                  </svg>
                   <span class="bookmark-top" aria-hidden="true">✦</span>
                   <p class="bookmark-line">새해에는 지금까지 잘 해왔고,<br>앞으로도 잘 해낼 거라는 마음으로<br>스스로를 믿는 것이 가장 중요해요.</p>
                   <p class="bookmark-line">나만의 기준과 높은 눈을<br>애써 낮추지 마세요.<br>당당한 자긍심으로 나를 대할 때,<br>2027년은 반드시<br>당신 편이 될 거예요.</p>
@@ -2433,7 +2425,7 @@ a.btn { text-decoration: none; }
   /* ---------- 06 2027을 대하는 나의 마인드셋: one big heart-shaped card ----------
      The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (9 of Cups) under a
      <canvas> silver foil that fills the heart. Dragging (touch / mouse / pen) rubs the foil away with
-     destination-out; once ~42% of the heart area is cleared (or the small '전부 열기' button is tapped)
+     destination-out; once ~34% of the heart area is cleared (or the small '한 번에 긁기' button is tapped)
      the leftover foil fades out, the photo shows and the card can be tapped to flip to the cream heart
      bookmark back (Nanum Myeongjo). Tap again to return to the photo. */
   (function initMindsetCard() {
@@ -2468,7 +2460,7 @@ a.btn { text-decoration: none; }
     var maskData = null, maskTotal = 0;
     var last = null, drawing = false, lastCheck = 0;
     var suppressFlipClick = false;       /* swallows the click that ends the scratching gesture */
-    var REVEAL_AT = 0.42;                 /* 42% of the heart area rubbed off -> the rest fades away */
+    var REVEAL_AT = 0.336;                /* 33.6% of the heart area rubbed off (20% lower than the old 42%) -> the rest fades away */
 
     function sparkle(c, x, y, r) {
       c.beginPath();
