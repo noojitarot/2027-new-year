@@ -413,25 +413,18 @@ section { margin-top: 46px; }
 }
 
 .note-event {
-  border-color: rgba(180, 116, 109, 0.5);
-  outline-color: rgba(180, 116, 109, 0.36);
+  padding: 22px 18px 18px;
+  border: 0;
+  outline: 0;
   background:
     linear-gradient(180deg, rgba(255, 250, 247, 0.95), rgba(249, 238, 236, 0.95)),
     url('assets/paper-tex.webp') center / cover no-repeat;
 }
-.note-event .note-patch { width: 46px; height: 46px; margin-left: -23px; transform: rotate(6deg); }
 .note-event .kicker {
-  margin: 0 0 4px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--rose-ink);
-  text-align: center;
-}
-.note-event h2 {
   margin: 0 0 12px;
+  font-family: var(--serif);
   font-size: clamp(19px, 5vw, 21px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.02em;
   color: var(--wine-ink);
@@ -761,7 +754,7 @@ footer {
       <li>
         <span class="v-no" aria-hidden="true">01</span>
         <div>
-          <h2>누지타로가 직접 뽑은 카드 사진</h2>
+          <h2>누지타로가 직접 뽑은 카드</h2>
           <p>궁금한 분야에 대해 직접 카드를 뽑고<br>핵심 카드 사진과 함께 자세하게 풀어드려요.</p>
         </div>
       </li>
@@ -832,7 +825,7 @@ footer {
       <figure class="kit-photo">
         <img src="assets/kit-cutout.webp" alt="새해 키트 실물 구성 — 인쇄된 신년운세 편지, 손편지, 만다라트 엽서, 오라 스티커, 네잎클로버 코팅지, 플레이리스트 QR코드" loading="lazy" width="820" height="741">
       </figure>
-      <p>인쇄된 신년운세 편지(가독성을 고려한 줄글 본)와 만다라트 엽서를 포함한 소소한 선물들이 담겨 있어요.</p>
+      <p>인쇄된 신년운세 편지(가독성을 고려한 줄글 본)와 만다라트 엽서를 포함한 소소한 선물이 담겨 있어요.</p>
       <p class="kit-card-line">카드 사진은 전용 링크에서만 보실 수 있어요.</p>
     </div>
   </section>
@@ -842,14 +835,10 @@ footer {
   <!-- ================= REVIEW EVENT ================= -->
   <section id="review">
     <div class="note note-event">
-      <img class="note-patch" src="assets/patch-clover.webp" alt="" width="108" height="108" aria-hidden="true">
       <p class="kicker">후기 이벤트</p>
-      <h2>새해에 필요한 마인드셋</h2>
-      <p>은색 하트 스크래치 카드는 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 타로 카드가 나오고 뒤집으면 책갈피처럼 쓴 마인드셋 문장이 나타나요.</p>
+      <p>은색 하트 스크래치 카드는 편지를 읽으신 뒤 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅</a>으로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 새해에 필요한 마음가짐 문장이 나타나니 놓치지 마세요.</p>
       <ol class="review-steps">
         <li>
-          <strong>마인드셋 카드 여는 방법</strong>
-          <p>결제 수단 상관없이 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 솔직한 소감을 보내주시면 누지가 확인 즉시 마인드셋 카드를&nbsp;열어드려요.</p>
           <a class="chat-btn" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 바로가기 →</a>
           <p class="review-share">보내주신 소감은 성함·닉네임 등 개인정보를 가린 뒤<br class="m-br">소개페이지 후기로 함께 소개될 수 있어요.</p>
         </li>
@@ -931,7 +920,7 @@ footer {
     </div>
     <ol class="gift-flow">
       <li><span class="gift-no" aria-hidden="true">1</span><p>선물하실 분이 <strong>먼저 결제</strong>해 주세요.</p></li>
-      <li><span class="gift-no" aria-hidden="true">2</span><p>오픈채팅 <strong>'누지타로 4번 채널'</strong>로 알려주시면</p></li>
+      <li><span class="gift-no" aria-hidden="true">2</span><p><strong>오픈채팅</strong>으로 알려주시면</p></li>
       <li><span class="gift-no" aria-hidden="true">3</span><p>받으실 분께 <strong>사연을 직접 적으실 수 있는 신청서&nbsp;링크</strong>를 바로 전달해 드립니다!</p></li>
     </ol>
   </section>
@@ -946,7 +935,7 @@ footer {
     <div class="faq">
       <details open>
         <summary>편지는 언제, 어떻게 받나요?</summary>
-        <p>결제와 신청서 확인 후 3~5일 이내에 <strong>전용 링크</strong>를 우선&nbsp;보내드리고, 같은 편지를 <strong>PDF</strong>로도 영구&nbsp;소장하실&nbsp;수&nbsp;있어요. 새해 키트 실물 우편은 우편&nbsp;영업일&nbsp;기준 5일&nbsp;내에 발송되고 15분 상담권은 오픈채팅 '누지타로&nbsp;4번&nbsp;채널'로&nbsp;예약해요.</p>
+        <p>결제와 신청서 확인 후 3~5일 이내에 <strong>전용 링크</strong>를 우선&nbsp;보내드리고, 같은 편지를 <strong>PDF</strong>로도 영구&nbsp;소장하실&nbsp;수&nbsp;있어요. 새해 키트 실물 우편은 우편&nbsp;영업일&nbsp;기준 5일&nbsp;내에 발송되고 15분 상담권은 오픈채팅 또는 네이버 톡톡으로 문의해&nbsp;주세요.</p>
       </details>
       <details>
         <summary>환불되나요?</summary>
@@ -954,7 +943,7 @@ footer {
       </details>
       <details>
         <summary>문의는 어디로 하나요?</summary>
-        <p>오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 편하게&nbsp;남겨주세요.</p>
+        <p><a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅</a>으로 편하게&nbsp;남겨주세요.</p>
       </details>
     </div>
   </section>
