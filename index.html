@@ -249,6 +249,9 @@ section { margin-top: 46px; }
   border-top: 1.5px dashed var(--line-green);
 }
 .sec-head { text-align: center; margin-bottom: 18px; }
+/* price section: only the small kicker above the promo banner (no h2) */
+.sec-head-kicker { margin-bottom: 12px; }
+.sec-head-kicker .sec-kicker { margin-bottom: 0; }
 .sec-kicker {
   margin: 0 0 6px;
   font-size: 12px;
@@ -1100,9 +1103,8 @@ footer {
 
   <!-- ================= PRICE ================= -->
   <section id="price">
-    <div class="sec-head">
+    <div class="sec-head sec-head-kicker">
       <p class="sec-kicker">2027 신년종합운세</p>
-      <h2 class="sec-title">레터의 종류와 가격</h2>
     </div>
 
     <p class="promo">~ 12/31 연말 오픈 특별가 (5,000원 혜택)<br>1/1부터 정가 적용</p>
