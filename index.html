@@ -195,18 +195,19 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
 }
 /* tartan-check CTA — sample letter button, same look as the sample letter's 'PDF로 소장하기'
    keepsake button (sample/index.html #downloadPdfBtn): 수인님's own tartan pattern (tartan.jpg)
-   behind a light wine-rose tint, cream lettering, 12px radius, 14px/600, compact centred width */
+   behind a very light wine-rose tint, cream lettering, 12px radius, 14px/600, compact centred width,
+   with a barely-there outline so the tartan check stays bright and soft-edged */
 .btn-indi {
   width: fit-content;
   min-height: 46px;
   margin-left: auto;
   margin-right: auto;
   padding: 0 22px;
-  border: 1px solid rgba(82, 26, 32, 0.5);
+  border: 1px solid rgba(120, 52, 60, 0.14);
   border-radius: 12px;
   background-color: #8A3742;
   background-image:
-    linear-gradient(rgba(105, 38, 46, 0.24), rgba(105, 38, 46, 0.24)),
+    linear-gradient(rgba(125, 52, 62, 0.12), rgba(125, 52, 62, 0.12)),
     url('sample/tartan.jpg');
   background-size: cover, 42px auto;
   background-position: center, center;
@@ -216,7 +217,7 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   font-weight: 600;
   letter-spacing: 0.02em;
   text-shadow: 0 1px 2px rgba(28, 8, 12, 0.6);
-  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.22);
+  box-shadow: 0 5px 12px rgba(110, 35, 43, 0.14), inset 0 1px 0 rgba(255, 245, 230, 0.16);
 }
 .btn-indi:active {
   transform: scale(0.97);
@@ -242,9 +243,6 @@ section { margin-top: 46px; }
   border-top: 1.5px dashed var(--line-green);
 }
 .sec-head { text-align: center; margin-bottom: 18px; }
-/* price section: only the small kicker above the promo banner (no h2) */
-.sec-head-kicker { margin-bottom: 12px; }
-.sec-head-kicker .sec-kicker { margin-bottom: 0; }
 .sec-kicker {
   margin: 0 0 6px;
   font-size: 12px;
@@ -262,17 +260,16 @@ section { margin-top: 46px; }
 }
 
 /* ---------- price ---------- */
-.promo {
-  margin: 0 0 4px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(180, 116, 109, 0.13);
-  border: 1.5px dashed rgba(180, 116, 109, 0.6);
-  font-size: 13.5px;
-  font-weight: 700;
+/* promo line under the section title: a light one-liner, no box, no dashed border */
+.price-promo {
+  margin: 7px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
   letter-spacing: -0.005em;
-  color: #7E423C;
+  color: var(--rose-ink);
   text-align: center;
+  text-wrap: balance;
 }
 .plan {
   position: relative;
@@ -1095,11 +1092,10 @@ footer {
 
   <!-- ================= PRICE ================= -->
   <section id="price">
-    <div class="sec-head sec-head-kicker">
-      <p class="sec-kicker">2027 신년종합운세</p>
+    <div class="sec-head">
+      <h2 class="sec-title">2027 신년종합운세</h2>
+      <p class="price-promo">~ 12/31 연말 오픈 특별가 (5,000원 혜택) · 1/1부터 정가 적용</p>
     </div>
-
-    <p class="promo">~ 12/31 연말 오픈 특별가 (5,000원 혜택)<br>1/1부터 정가 적용</p>
 
     <article class="plan">
       <h3>모바일 레터</h3>

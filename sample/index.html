@@ -1661,21 +1661,22 @@ body[data-view="letter"] .letter-view {
   color: #FFFDF8;
   box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22);
 }
-/* 'PDF로 소장하기' keepsake button: 수인님's own tartan pattern (tartan.jpg) behind a light
+/* 'PDF로 소장하기' keepsake button: 수인님's own tartan pattern (tartan.jpg) behind a very light
    wine-rose tint, so the pink / olive / burgundy check stays bright and lively while the cream
-   lettering keeps its contrast. Same height, radius and alignment as the '🏡 메인으로' button beside it. */
+   lettering keeps its contrast. The outline is barely-there and the shadow soft, so no dark rim
+   shows around the check. Same height, radius and alignment as the '🏡 메인으로' button beside it. */
 #downloadPdfBtn {
   background-color: #8A3742;
   background-image:
-    linear-gradient(rgba(105, 38, 46, 0.24), rgba(105, 38, 46, 0.24)),
+    linear-gradient(rgba(125, 52, 62, 0.12), rgba(125, 52, 62, 0.12)),
     url('tartan.jpg');
   background-size: cover, 42px auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
   color: #FAF3EA;
   text-shadow: 0 1px 2px rgba(28, 8, 12, 0.6);
-  border: 1px solid rgba(82, 26, 32, 0.5);
-  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.22);
+  border: 1px solid rgba(120, 52, 60, 0.14);
+  box-shadow: 0 5px 12px rgba(110, 35, 43, 0.14), inset 0 1px 0 rgba(255, 245, 230, 0.16);
   letter-spacing: 0.02em;
 }
 .btn-secondary {
