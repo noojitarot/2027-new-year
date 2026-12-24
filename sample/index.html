@@ -1608,6 +1608,15 @@ body[data-view="letter"] .letter-view {
   border-bottom: 1px solid rgba(76, 125, 91, 0.55);
 }
 .locked-link:active { opacity: 0.7; }
+.locked-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  margin-top: 6px;
+}
+.locked-links .locked-link { margin-top: 4px; }
+.locked-link-kakao { color: #96534D; border-bottom-color: rgba(150, 83, 77, 0.55); font-weight: 700; }
 /* the same message is only read by the PDF keepsake / print view, not shown twice on screen */
 .mindset-reading { display: none; }
 .mindset-locked-note { display: none; }
@@ -2144,7 +2153,10 @@ body[data-view="letter"] .letter-view {
             </div>
             <div class="locked-guide">
               <p class="locked-lead">누지 확인 후 바로 열어드려요.</p>
-              <a class="locked-link" href="https://noojitarot.github.io/2027-new-year/#review" target="_blank" rel="noopener">오픈채팅 참여 안내 보기</a>
+              <div class="locked-links">
+                <a class="locked-link" href="https://noojitarot.github.io/2027-new-year/#review" target="_blank" rel="noopener">오픈채팅 참여 안내 보기</a>
+                <a class="locked-link locked-link-kakao" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">누지타로 4번 채널 바로가기 →</a>
+              </div>
             </div>
           </div>
         </figure>

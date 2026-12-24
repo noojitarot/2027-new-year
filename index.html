@@ -188,11 +188,43 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   border-color: rgba(140, 70, 80, 0.5);
   box-shadow: 0 10px 22px rgba(168, 93, 102, 0.26), inset 0 1px 0 rgba(255, 244, 246, 0.3);
 }
-.btn-outline {
-  background: rgba(255, 252, 246, 0.94);
-  color: var(--green-deep);
-  border-color: rgba(168, 93, 102, 0.45);
-  box-shadow: 0 5px 14px rgba(90, 70, 55, 0.08);
+/* handmade linen-patch label button — sample letter CTA (ivory linen, hand-stitched dashed border, MaruBuri) */
+.btn-patch {
+  position: relative;
+  border-radius: 15px 19px 14px 18px / 18px 14px 19px 15px;
+  border: 1px solid rgba(168, 93, 102, 0.34);
+  padding: 14px 14px;
+  background-color: #FBF3E4;
+  background-image:
+    linear-gradient(180deg, rgba(255, 251, 242, 0.7), rgba(246, 233, 211, 0.4)),
+    repeating-linear-gradient(0deg, rgba(146, 112, 78, 0.075) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(146, 112, 78, 0.06) 0 1px, transparent 1px 3px),
+    url('assets/paper-tex.webp');
+  background-size: auto, auto, auto, 320px auto;
+  color: var(--wine);
+  font-family: 'MaruBuri', serif;
+  font-size: clamp(15px, 3.85vw, 16.5px);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-shadow: 0 1px 0 rgba(255, 252, 244, 0.7);
+  box-shadow:
+    0 7px 16px rgba(118, 84, 62, 0.17),
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 -2px 0 rgba(168, 93, 102, 0.1) inset;
+}
+.btn-patch::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.8px dashed rgba(158, 60, 64, 0.7);
+  border-radius: 11px 15px 10px 14px / 14px 10px 15px 11px;
+  pointer-events: none;
+}
+.btn-patch:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    0 2px 5px rgba(118, 84, 62, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
 }
 
 /* ---------- sample CTA ---------- */
@@ -636,6 +668,54 @@ section { margin-top: 46px; }
   text-underline-offset: 3px;
 }
 
+/* ---------- open chat (누지타로 4번 채널) links ---------- */
+.chat-link {
+  color: var(--green-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: rgba(168, 93, 102, 0.62);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.chat-link:active { opacity: 0.7; }
+.chat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  margin-top: 11px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(168, 93, 102, 0.62);
+  background: rgba(255, 252, 246, 0.94);
+  box-shadow: 0 4px 10px rgba(90, 70, 55, 0.08);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--green-deep);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.chat-btn:active { transform: scale(0.985); background: rgba(247, 236, 236, 0.95); }
+.foot-contact { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; }
+.foot-contact a {
+  display: inline-block;
+  padding: 7px 8px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--green-deep);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: rgba(168, 93, 102, 0.55);
+  text-underline-offset: 3px;
+}
+.foot-contact a:active { opacity: 0.7; }
+
 /* ---------- gift ---------- */
 .gift-flow {
   list-style: none;
@@ -982,7 +1062,7 @@ footer {
 
   <!-- ================= HERO ================= -->
   <header class="hero">
-    <img class="logo" src="assets/title-logo.png" alt="nooji tarot — 2027 New Year Fortune" width="900" height="410">
+    <img class="logo" src="assets/title-logo.png" alt="nooji tarot — New Year Fortune" width="870" height="376">
     <h1 class="hero-title">2027 정미년,<br><em>한 해의 응원을 편지에 담아</em></h1>
 
     <div class="story">
@@ -999,12 +1079,12 @@ footer {
         </defs>
       </svg>
       <div class="rev-head">
-        <p class="rev-badge">2024 네이버 스마트스토어 실제 판매 상품 · 고민상담 타로편지</p>
-        <h2 class="rev-title" id="reviews-title">2024년, 실제로 받았던 후기</h2>
-        <p class="rev-sub">「고민상담 타로편지」를 받아보시고 남겨주신 <strong>실구매 후기 5건</strong>이에요.</p>
+        <p class="rev-badge">2024 네이버 스마트스토어 · 고민상담 타로편지</p>
+        <h2 class="rev-title" id="reviews-title">먼저 받아보신 분들의 이야기</h2>
+        <p class="rev-sub">「고민상담 타로편지」에 남겨주신 소중한 후기 중 일부예요.</p>
       </div>
 
-      <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="2024년 실제 구매자 후기 5건">
+      <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="2024년 고민상담 타로편지 후기">
         <div class="rev-track" id="revTrack" tabindex="0" aria-label="후기 카드 — 좌우로 넘겨 보세요">
           <article class="rev-card" aria-label="1 / 5 · jj**** 님 후기">
             <header class="rev-top">
@@ -1069,7 +1149,7 @@ footer {
           <button type="button" class="rev-arrow" id="revNext" aria-label="다음 후기 보기">›</button>
         </div>
       </div>
-      <p class="rev-note">스마트스토어 후기 원문에서 잘려 있던 마지막 미완성 문장만 덜어내고, 실제 적힌 내용 그대로 옮겼어요.</p>
+      <p class="rev-note">스마트스토어 후기 원문에서 잘려 있던 마지막 미완성 문장만 덜어내고, 적힌 내용 그대로 옮겼어요.</p>
     </section>
 
     <ul class="values">
@@ -1097,7 +1177,7 @@ footer {
     </ul>
 
     <div class="sample-cta">
-      <a class="btn btn-sample" href="./sample/">누룽지 님의 2027년 샘플 편지 먼저 열어보기 →</a>
+      <a class="btn btn-patch" href="./sample/">누룽지 님의 2027년 샘플 편지 먼저 열어보기 →</a>
     </div>
   </header>
 
@@ -1128,7 +1208,7 @@ footer {
     <article class="plan plan-full">
       <span class="plan-tag">+ 12달의 흐름 · 실물 우편 · 15분 상담</span>
       <h3>새해 풀키트</h3>
-      <p class="plan-sub">디지털 레터에 12달의 흐름과 실물 키트, 1:1 상담까지</p>
+      <p class="plan-sub">디지털 레터에 12달의 흐름과 새해 키트 실물 우편, 1:1 상담까지</p>
       <p class="price"><span class="price-now">50,000원</span><span class="price-old">정가 55,000원</span></p>
       <span class="price-tag">연말 오픈가</span>
       <ul class="plan-list">
@@ -1150,7 +1230,7 @@ footer {
     </div>
     <div class="note note-kit">
       <img class="note-patch" src="assets/patch-lamb.webp" alt="" width="96" height="96" aria-hidden="true">
-      <p>실물 키트 사진은 촬영 후 업데이트 예정이에요. 그 전에, 키트에 들어가는 것을 솔직하게 먼저 적어둘게요.</p>
+      <p>새해 키트 실물 우편 사진은 촬영 후 업데이트 예정이에요. 그 전에, 키트에 들어가는 것을 솔직하게 먼저 적어둘게요.</p>
       <ul class="kit-list">
         <li>
           <strong>인쇄된 신년운세 편지</strong>
@@ -1197,12 +1277,13 @@ footer {
       <img class="note-patch" src="assets/patch-clover.webp" alt="" width="108" height="108" aria-hidden="true">
       <p class="kicker">후기 이벤트</p>
       <h2>2027 내가 장착해야 할 마인드셋</h2>
-      <p><strong>은색 하트 스크래치 카드</strong>는 편지를 읽으신 뒤 오픈채팅 <strong>'누지타로 4번 채널'</strong>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 <em>타로 카드</em>가 나오고, 뒤집으면 책갈피처럼 쓴 마인드셋 문장이 나타나요.</p>
+      <p><strong>은색 하트 스크래치 카드</strong>는 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 <em>타로 카드</em>가 나오고, 뒤집으면 책갈피처럼 쓴 마인드셋 문장이 나타나요.</p>
       <ol class="review-steps">
         <li>
           <strong>마인드셋 카드 여는 방법</strong>
-          <p>결제 수단 상관없이 편지를 읽으신 뒤 오픈채팅 <b>'누지타로 4번 채널'</b>로 솔직한 소감을 보내주시면, 누지가 확인 즉시 마인드셋 카드를 열어드려요.</p>
-          <p class="review-share">보내주신 소감은 성함·닉네임 등 개인정보를 가린 뒤 소개페이지 후기로 함께 소개될 수 있어요. 2024년 실제 후기와 나란히, 마인드셋 카드 이벤트에 참여해 보내주신 소감도 후기로 올라갈 수 있어요.</p>
+          <p>결제 수단 상관없이 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 솔직한 소감을 보내주시면, 누지가 확인 즉시 마인드셋 카드를 열어드려요.</p>
+          <a class="chat-btn" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 '누지타로 4번 채널' 바로가기 →</a>
+          <p class="review-share">보내주신 소감은 성함·닉네임 등 개인정보를 가린 뒤 소개페이지 후기로 함께 소개될 수 있어요. 2024년 타로편지 후기와 나란히, 마인드셋 카드 이벤트에 참여해 보내주신 소감도 후기로 올라갈 수 있어요.</p>
         </li>
       </ol>
       <p class="review-thanks"><span class="rt-pin" aria-hidden="true">📍</span><span><b>네이버지도 예약</b>(카드결제·네이버페이)으로 이용하신 분들은 <b>네이버지도에도 솔직한 후기</b>를 남겨주시면 큰 힘이 돼요.</span></p>
@@ -1239,7 +1320,7 @@ footer {
         <span class="step-no" aria-hidden="true">3</span>
         <div>
           <h3>확인 후 3~5일 이내 전용 링크</h3>
-          <p>전용 링크로 편지가 도착해요. 실물 키트는 우편 영업일 5일 내 발송되고, 15분 상담권은 오픈채팅 '누지타로 4번 채널'로 예약해요.</p>
+          <p>전용 링크로 편지가 도착해요. 새해 키트 실물 우편은 우편 영업일 기준 5일 내 발송되고, 15분 상담권은 오픈채팅 '누지타로 4번 채널'로 예약해요.</p>
         </div>
       </li>
     </ol>
@@ -1307,7 +1388,7 @@ footer {
       </details>
       <details>
         <summary>얼마나 걸리나요?</summary>
-        <p>결제와 신청서 확인 후 3~5일 이내에 전용 링크를 보내드려요. 새해 풀키트의 실물 키트는 우편 영업일 기준 5일 내 발송되고, 15분 상담권은 오픈채팅 '누지타로 4번 채널'로 예약해요.</p>
+        <p>결제와 신청서 확인 후 3~5일 이내에 전용 링크를 우선 보내드리고, 새해 키트 실물 우편은 우편 영업일 기준 5일 내에 발송돼요. 15분 상담권은 오픈채팅 '누지타로 4번 채널'로 예약해요.</p>
       </details>
       <details>
         <summary>환불되나요?</summary>
@@ -1315,7 +1396,7 @@ footer {
       </details>
       <details>
         <summary>문의는 어디로 하나요?</summary>
-        <p>오픈채팅 <strong>'누지타로 4번 채널'</strong>로 편하게 남겨주세요.</p>
+        <p>오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 편하게 남겨주세요.</p>
       </details>
     </div>
   </section>
@@ -1325,12 +1406,13 @@ footer {
   <!-- ================= FINAL ================= -->
   <section class="final">
     <p class="final-line">한 해의 첫 편지를,<br>누지타로가 준비해 두었어요.</p>
-    <a class="btn btn-outline" href="./sample/">샘플 편지 먼저 열어보기 →</a>
+    <a class="btn btn-patch" href="./sample/">샘플 편지 먼저 열어보기 →</a>
     <a class="btn btn-sample" href="https://naver.me/5ajYfvNT" target="_blank" rel="noopener">📮 신청서 작성하기</a>
   </section>
 
   <footer>
     <p class="foot-brand">nooji tarot · 2027 정미년 신년종합운세 디테일 레터</p>
+    <p class="foot-contact"><a href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">문의 · 오픈채팅 누지타로 4번 채널 →</a></p>
   </footer>
 
 </main>
