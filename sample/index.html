@@ -89,15 +89,12 @@
   font-style: italic;
   font-display: swap;
 }
-/* Bookmark back of the 06 mindset heart card, and the locked-heart title.
-   In the iOS mini-app only the app's built-in font names (Hahmlet / Pretendard …) render;
-   local Hangul font files (woff / woff2 / ttf) do not load there, so Nanum Myeongjo was
-   falling back to the system gothic. Both selectors therefore ask for 'Hahmlet' first —
-   the serif the rest of this letter already renders in inside the mini-app.
-   On the open web (GitHub Pages, Safari / Chrome) 'Hahmlet' is not installed, so the next
-   family, Nanum Myeongjo (SIL Open Font License, shipped as the Google Fonts TTF below),
-   takes over and the card keeps its Myeongjo look there. Keep font-weight 400-500: the
-   400 / 700 faces below both point at the Bold TTF. */
+/* Nanum Myeongjo (SIL Open Font License, shipped as the Google Fonts TTF below) is no longer
+   asked for by the bookmark back or the locked-heart title: both now use the letter's one title
+   serif stack 'MaruBuri', 'Hahmlet', serif (MaruBuri loads from the bundled woff2 / woff;
+   Hahmlet is the mini-app's built-in fallback). The two faces stay declared below so older
+   copies of this page keep their look. Keep font-weight 400-500: the 400 / 700 faces below
+   both point at the Bold TTF. */
 @font-face {
   font-family: 'Nanum Myeongjo';
   src: url('NanumMyeongjo-Bold.ttf') format('truetype');
@@ -112,12 +109,13 @@
   font-style: normal;
   font-display: swap;
 }
-/* Serif lettering on the open web (GitHub Pages / iPhone Safari): the letter's font stacks
-   ask for 'Hahmlet' first — that is the serif the iOS mini-app renders natively (a built-in
-   there, not a file). Out on the web there is no system Hahmlet, so the next family, NAVER's
-   MaruBuri (the same font set as the intro page, assets/fonts/, SIL Open Font License),
-   takes over. The font files are bundled right beside this page (same-origin, no CDN), so
-   the letter never falls back to the device's gothic serif.
+/* Title / subtitle serif lettering (salutation "누룽지 님께", 01~06 chapter titles, one-line
+   summaries, month sub-headings, bookmark back, locked-heart title, signature): these stacks
+   ask for 'MaruBuri' first — NAVER's MaruBuri (the same font set as the intro page, SIL Open
+   Font License), bundled right beside this page (same-origin, no CDN). 'Hahmlet' is the next
+   family: the serif the iOS mini-app renders natively if the bundled file is ever missing.
+   The letter's body, intro, notices and UI labels are Pretendard (see html, body below) —
+   they never use this serif.
    - .woff2 is what the web loads (smallest, 430–470 KB each).
    - .woff is the same three faces for the iOS mini-app bundle, which only carries
      css/gif/jpg/js/m4a/mp3/png/svg/ttf/webp/woff and skips .woff2.
@@ -146,8 +144,8 @@
   font-style: normal;
   font-display: swap;
 }
-/* Letter salutation ("누룽지 님께"): plain text in Hahmlet (mini-app built-in) / MaruBuri (bundled
-   woff2·woff), 17px, burgundy #6E232B with a gentle 0.06em tracking — no image. */
+/* Letter salutation ("누룽지 님께"): a title line — MaruBuri (bundled woff2·woff) with Hahmlet
+   fallback, 17px, burgundy #6E232B with a gentle 0.06em tracking — no image. */
 
 :root {
   --table-top: #EBD3CF;
@@ -175,7 +173,9 @@ html, body {
   min-height: 100%;
   background: var(--stage-dark);
   color: var(--ink);
-  font-family: 'Hahmlet', 'MaruBuri', 'Pretendard', serif;
+  /* Everything that is read (intro, 01~05 readings, monthly paragraphs, notices, UI labels,
+     buttons) is Pretendard; only the titles and subtitles switch to MaruBuri / Hahmlet. */
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
 }
 
@@ -489,8 +489,9 @@ html[data-tod="sunset"] .sky-wash {
    - "knock, knock": an inline SVG hand-stitched in burgundy thread (#6E232B) — a running
      stitch (round thread ends, 16/13 dashes), one crooked little tilt and wobble per letter,
      so it reads as slow hand embroidery and stays razor sharp at every size (no font needed).
-   - "탭하여 입장하기": live HTML lettering in soft dusty-pink (#B56571) Hahmlet centred under it
-     (the button's aria-label also names it). */
+   - "탭하여 입장하기": live HTML lettering in soft dusty-pink (#B56571) Pretendard centred under
+     it (the button's aria-label also names it). It is a UI label, so Pretendard — not the
+     title serif. */
 .curtain-tag {
   position: absolute;
   left: 51.85%;
@@ -504,7 +505,7 @@ html[data-tod="sunset"] .sky-wash {
   border: 0;
   box-shadow: none;
   color: var(--burgundy);
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
@@ -548,7 +549,7 @@ html[data-tod="sunset"] .sky-wash {
 .curtain-tag .tag-main {
   margin-top: 1.5cqw;
   transform: translateX(0.25cqw);
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   font-size: 5.9cqw;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1059,7 +1060,7 @@ html[data-time="night"] .flame-sway {
 }
 
 /* ---------- Hint after the stage opens: quiet "편지 열어보기" — no pill, no shadow: transparent
-   background, calm Hahmlet serif lettering in deep rose-brown and only a thin soft underline,
+   background, calm Pretendard lettering in deep rose-brown and only a thin soft underline,
    tucked right under the envelope between the table's front legs.
    Positioned at top 73.5% of the stage: the envelope's lower edge is at ≈71.9% and the table
    apron's underside at ≈72.8% (table.png 753x733: y 378 → 57.96% + 378/733 × 28.69%), so the
@@ -1080,7 +1081,7 @@ html[data-time="night"] .flame-sway {
   background: transparent;
   box-shadow: none;
   color: #5C2B30;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   font-size: clamp(11px, 3.3cqw, 14px);
   font-weight: 500;
   line-height: 1.25;
@@ -1239,13 +1240,13 @@ body[data-view="letter"] .letter-view {
   background-position: 0 center;
 }
 
-/* Letter salutation: a quiet, neat serif line — Hahmlet 15.5px, burgundy #6E232B, gentle tracking.
-   Sits left under the Happy New Year script, with the blush dotted rule of the letter paper
-   continuing underneath. */
+/* Letter salutation: a quiet, neat title line — MaruBuri (Hahmlet fallback) 15.5px, burgundy
+   #6E232B, gentle tracking. Sits left under the Happy New Year script, with the blush dotted
+   rule of the letter paper continuing underneath. */
 .letter-salutation {
   position: relative;
   margin: 8px 4px 0;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.5;
@@ -1268,6 +1269,7 @@ body[data-view="letter"] .letter-view {
 
 .intro-note {
   margin: 18px 2px 22px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13.8px;
   line-height: 1.85;
   word-break: keep-all;
@@ -1301,7 +1303,7 @@ body[data-view="letter"] .letter-view {
 }
 .chapter-title {
   margin: 0;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.32;
@@ -1311,7 +1313,7 @@ body[data-view="letter"] .letter-view {
 /* one-line summary of the chapter, right under the heading block (aligns with the title text) */
 .chapter-summary {
   margin: -5px 2px 15px 37px;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.6;
@@ -1377,6 +1379,7 @@ body[data-view="letter"] .letter-view {
 }
 .chapter-reading {
   margin: 0 2px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13.8px;
   line-height: 1.85;
   word-break: keep-all;
@@ -1391,7 +1394,7 @@ body[data-view="letter"] .letter-view {
 /* 04 2027년 월별 운세: each month's sub-heading + its paragraph */
 .chapter-reading .month-title {
   margin: 1.15em 0 0.25em;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
@@ -1416,7 +1419,7 @@ body[data-view="letter"] .letter-view {
 /* ---------- 06 새해에 필요한 마인드셋: one big HEART-shaped card ----------
    The whole card is a single heart (clip-path polygon shared by both faces):
    front = 9 of Cups photo under a silver foil you rub off with a finger,
-   back  = clean rose-burgundy paper heart (no inner line) with the mindset message in Nanum Myeongjo. */
+   back  = clean rose-burgundy paper heart (no inner line) with the mindset message in MaruBuri. */
 .mindset-chapter .chapter-photo { margin-bottom: 46px; }
 .mindset-card-wrap {
   --heart-clip: polygon(50.0% 100.0%, 47.0% 97.1%, 42.3% 93.3%, 36.4% 88.5%, 29.6% 82.8%, 22.6% 76.2%, 15.8% 69.0%, 9.6% 61.0%, 4.6% 52.3%, 1.2% 43.1%, 0.0% 33.3%, 0.4% 27.5%, 1.6% 22.2%, 3.4% 17.3%, 6.0% 13.0%, 9.0% 9.2%, 12.6% 6.0%, 16.7% 3.4%, 21.1% 1.5%, 25.9% 0.4%, 30.9% 0.0%, 33.7% 0.2%, 36.3% 0.7%, 38.8% 1.5%, 41.1% 2.6%, 43.2% 4.0%, 45.1% 5.8%, 46.7% 7.8%, 48.1% 10.1%, 49.2% 12.7%, 50.0% 15.6%, 50.8% 12.7%, 51.9% 10.1%, 53.3% 7.8%, 54.9% 5.8%, 56.8% 4.0%, 58.9% 2.6%, 61.2% 1.5%, 63.7% 0.7%, 66.3% 0.2%, 69.1% 0.0%, 74.1% 0.4%, 78.9% 1.5%, 83.3% 3.4%, 87.4% 6.0%, 91.0% 9.2%, 94.0% 13.0%, 96.6% 17.3%, 98.4% 22.2%, 99.6% 27.5%, 100.0% 33.3%, 98.8% 43.1%, 95.4% 52.3%, 90.4% 61.0%, 84.2% 69.0%, 77.4% 76.2%, 70.4% 82.8%, 63.6% 88.5%, 57.7% 93.3%, 53.0% 97.1%, 50.0% 100.0%);;
@@ -1475,7 +1478,7 @@ body[data-view="letter"] .letter-view {
   -webkit-tap-highlight-color: transparent;
 }
 .flip-scene.revealed .scratch-foil { opacity: 0; pointer-events: none; }
-/* "한 번에 긁기" — plain serif text with a hairline underline (no pill), like '편지 열어보기' */
+/* "한 번에 긁기" — plain Pretendard text with a hairline underline (no pill), like '편지 열어보기' */
 .scratch-all {
   position: absolute;
   left: 50%;
@@ -1489,7 +1492,7 @@ body[data-view="letter"] .letter-view {
   background: transparent;
   box-shadow: none;
   color: #4A2A30;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   font-size: 12px;
   font-size: clamp(11px, 3.5cqw, 13.5px);
   font-weight: 500;
@@ -1526,7 +1529,7 @@ body[data-view="letter"] .letter-view {
 }
 .flip-scene.revealed .scratch-all { opacity: 0; pointer-events: none; }
 /* "카드를 눌러 뒤집어 보세요" pill, sitting just under the heart once the foil is gone */
-/* "눌러서 뒤집기" — plain serif text link under the heart (no pill) */
+/* "눌러서 뒤집기" — plain Pretendard text link under the heart (no pill) */
 .flip-hint {
   position: absolute;
   left: 50%;
@@ -1538,7 +1541,7 @@ body[data-view="letter"] .letter-view {
   border-radius: 0;
   background: transparent;
   color: #5C2B30;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.07em;
@@ -1589,7 +1592,7 @@ body[data-view="letter"] .letter-view {
 .bookmark-line {
   margin: 0;
   max-width: 100%;
-  font-family: 'Hahmlet', 'MaruBuri', 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Batang', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 10.9px;
   font-size: clamp(8.4px, 3.62cqw, 12.8px);
   font-weight: 500;
@@ -1644,7 +1647,7 @@ body[data-view="letter"] .letter-view {
 .lock-icon { width: 24px; width: clamp(24px, 8.4cqw, 34px); height: auto; color: #8C7A66; margin-bottom: 2px; }
 .locked-title {
   margin: 0;
-  font-family: 'Hahmlet', 'MaruBuri', 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Batang', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 11px;
   font-size: clamp(10px, 3.5cqw, 13.5px);
   font-weight: 500;
@@ -1663,7 +1666,7 @@ body[data-view="letter"] .letter-view {
 }
 .locked-lead {
   margin: 0 0 10px;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   font-size: 12.5px;
   font-weight: 400;
   line-height: 1.65;
@@ -1681,7 +1684,7 @@ body[data-view="letter"] .letter-view {
   min-height: 40px;
   padding: 8px 10px;
   border-radius: 11px;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'Pretendard', sans-serif;
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.35;
@@ -1718,7 +1721,7 @@ body[data-view="letter"] .letter-view {
   /* generous air beneath the signature line (수인님 IMG_1242: the gap to the buttons read as
      too tight) — 18px above from the 06 heart card, 42px below before the button row. */
   margin: 18px 0 42px;
-  font-family: 'Hahmlet', 'MaruBuri', serif;
+  font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -2493,7 +2496,7 @@ body[data-view="letter"] .letter-view {
      <canvas> silver foil that fills the heart. Dragging (touch / mouse / pen) rubs the foil away with
      destination-out; once ~34% of the heart area is cleared (or the small '한 번에 긁기' button is tapped)
      the leftover foil fades out, the photo shows and the card can be tapped to flip to the cream heart
-     bookmark back (Nanum Myeongjo). Tap again to return to the photo. */
+     bookmark back (MaruBuri). Tap again to return to the photo. */
   (function initMindsetCard() {
     var sceneEl = document.getElementById('mindsetScene');
     var cardEl = document.getElementById('mindsetCard');
