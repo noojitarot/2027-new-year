@@ -188,23 +188,26 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   border-color: rgba(140, 70, 80, 0.5);
   box-shadow: 0 10px 22px rgba(168, 93, 102, 0.26), inset 0 1px 0 rgba(255, 244, 246, 0.3);
 }
-/* clean indie-pink CTA — sample letter button (soft warm indie pink, crisp white Pretendard 700) */
+/* white doily-paper CTA — sample letter button (compact scalloped lace paper label, indi-pink Pretendard 700) */
 .btn-indi {
-  background: linear-gradient(180deg, #CC8791 0%, #BC7480 100%);
-  color: #FFFFFF;
-  border-color: rgba(170, 96, 110, 0.42);
+  width: fit-content;
+  min-height: 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 19px 42px;
+  border: 0;
+  border-radius: 999px;
+  background: url('assets/doily-paper.svg') center / 100% 100% no-repeat;
+  color: #BC7480;
   font-weight: 700;
   letter-spacing: -0.005em;
-  text-shadow: 0 1px 1px rgba(125, 60, 72, 0.22);
-  box-shadow:
-    0 9px 20px rgba(188, 116, 128, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  text-shadow: none;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 8px rgba(120, 90, 70, 0.16));
 }
 .btn-indi:active {
   transform: translateY(1px) scale(0.985);
-  box-shadow:
-    0 3px 8px rgba(188, 116, 128, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  filter: drop-shadow(0 2px 4px rgba(120, 90, 70, 0.18));
 }
 
 /* ---------- sample CTA ---------- */
@@ -782,7 +785,7 @@ section { margin-top: 46px; }
   letter-spacing: -0.005em;
   color: var(--wine-ink);
 }
-.final .btn + .btn { margin-top: 9px; }
+.final .btn + .btn { margin-top: 12px; }
 footer {
   margin-top: 46px;
   padding-top: 18px;
@@ -1056,15 +1059,15 @@ footer {
       <li>
         <span class="v-no" aria-hidden="true">01</span>
         <div>
-          <h2>직접 펼치고 찍은 카드 사진</h2>
-          <p>지금의 나에게 필요한 카드를 직접 뽑고, 사진으로 담아<br>한&nbsp;장씩 진심을 다해 풀어드려요.</p>
+          <h2>누지타로가 직접 뽑은 카드 사진</h2>
+          <p>지금의 나에게 필요한 카드를 직접 뽑고<br>가장 핵심 카드 사진과 함께 진심을 담아 풀어드려요.</p>
         </div>
       </li>
       <li>
         <span class="v-no" aria-hidden="true">02</span>
         <div>
-          <h2>커튼을 열고 들어가는 나만의 웹 무대</h2>
-          <p>편지는 나만의 링크에서 커튼을 열고 봉투를 여는 '종이무대'로 도착해요. 같은 편지를 PDF로도 영구&nbsp;소장할&nbsp;수&nbsp;있어요.</p>
+          <h2>커튼을 열고 들어가는 나만의 작은 방</h2>
+          <p>전용 링크 속 커튼을 열고 봉투를 열어보는<br class="m-br"> 나만의 작은 방으로 편지가 도착해요.<br class="m-br"> 같은 편지를 PDF로도 영구 소장할 수 있어요.</p>
         </div>
       </li>
       <li>
@@ -1106,14 +1109,14 @@ footer {
     </article>
 
     <article class="plan plan-full">
-      <span class="plan-tag">+ 12달의 흐름 · 실물 우편 · 15분 상담</span>
-      <h3>새해 풀키트</h3>
-      <p class="plan-sub">모바일 레터에 12달의 흐름과 새해 키트 실물 우편, 1:1&nbsp;상담까지</p>
+      <span class="plan-tag">+ 열두 달의 흐름 · 실물 우편 · 15분 상담</span>
+      <h3>새해 키트</h3>
+      <p class="plan-sub">모바일 레터에 열두 달의 흐름과 새해 키트 실물 우편, 1:1&nbsp;상담까지</p>
       <p class="price"><span class="price-now">50,000원</span><span class="price-old">정가 55,000원</span></p>
       <span class="price-tag">연말 오픈가</span>
       <ul class="plan-list">
         <li>모바일 레터 기본 구성</li>
-        <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 12개월 월별 흐름</li>
+        <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 열두 달 월별 흐름</li>
         <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 새해 키트 실물 우편</li>
         <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 15분 1:1 개인 상담권</li>
       </ul>
@@ -1125,7 +1128,7 @@ footer {
   <!-- ================= KIT ================= -->
   <section id="kit">
     <div class="sec-head">
-      <p class="sec-kicker">새해 풀키트 · 실물 우편</p>
+      <p class="sec-kicker">새해 키트 · 실물 우편</p>
       <h2 class="sec-title">새해 키트 솔직하게<br>미리 보여드려요</h2>
     </div>
     <div class="note note-kit">
