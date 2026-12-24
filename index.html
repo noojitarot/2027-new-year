@@ -124,8 +124,7 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   text-align: center;
   padding: 2px 2px 0;
 }
-.story p { margin: 0 0 9px; font-size: 12.8px; line-height: 1.76; color: var(--ink); }
-.story p:last-child { margin-bottom: 0; }
+.story p { margin: 0; font-size: 12.8px; line-height: 1.76; color: var(--ink); }
 .story strong { font-weight: 700; color: var(--green-deep); }
 
 .values {
@@ -163,6 +162,8 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   color: var(--wine-ink);
 }
 .values p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink-soft); }
+/* 02·03 짧아진 문장은 줄 길이를 고르게 나눠 마지막 한 줄이 외따로 남지 않게 */
+.values li:nth-child(2) p, .values li:nth-child(3) p { text-wrap: balance; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -289,6 +290,20 @@ section { margin-top: 46px; }
   border-color: rgba(168, 93, 102, 0.46);
   outline-color: rgba(168, 93, 102, 0.38);
 }
+/* real kit cutout tucked into the empty bottom-right corner of the 새해 키트 card */
+.plan-cut {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  width: 34%;
+  max-width: 128px;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  filter: drop-shadow(0 5px 8px rgba(90, 70, 55, 0.2));
+  transform: rotate(-3deg);
+}
 .plan h3 {
   margin: 0;
   font-size: 20px;
@@ -394,48 +409,20 @@ section { margin-top: 46px; }
 .note-kit .note-patch { transform: rotate(-5deg); }
 .note > p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: var(--ink); }
 .note > p:last-child { margin-bottom: 0; }
-.kit-list {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
+.kit-photo {
+  margin: 2px 0 14px;
 }
-.kit-list li { display: grid; gap: 2px; }
-.kit-list strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--green-deep);
-  letter-spacing: -0.01em;
-}
-.kit-list span { font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
-.kit-photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
-}
-.kit-photos figure { margin: 0; }
-.kit-photos img {
+.kit-photo img {
   display: block;
   width: 100%;
+  max-width: 300px;
   height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  border-radius: 12px;
-  border: 1px solid rgba(180, 116, 109, 0.36);
-  background: #F4ECDC;
+  margin: 0 auto;
+  filter: drop-shadow(0 10px 16px rgba(90, 70, 55, 0.16));
 }
-.kit-photos figcaption {
-  margin-top: 6px;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--ink-soft);
-}
-.fine {
-  margin: 12px 0 0;
+.note-kit .kit-card-line {
+  margin-top: 4px;
   font-size: 13px;
-  line-height: 1.65;
   color: var(--ink-soft);
 }
 
@@ -1052,14 +1039,14 @@ footer {
         <span class="v-no" aria-hidden="true">02</span>
         <div>
           <h2>커튼을 열고 들어가는 나만의 작은 방</h2>
-          <p>전용 링크 속 커튼을 열고 봉투를 열어보는<br class="m-br"> 나만의 작은 방으로 편지가 도착해요.<br class="m-br"> 같은 편지를 PDF로도 영구 소장할 수 있어요.</p>
+          <p>전용 링크를 통해 나만의 방에 입장하면 편지가 도착해 있어요.<br class="m-br"> PDF로 영구 소장도 가능합니다.</p>
         </div>
       </li>
       <li>
         <span class="v-no" aria-hidden="true">03</span>
         <div>
-          <h2>소원에 답하는 히든 메시지</h2>
-          <p>신청서에 적어주신 소원에 맞춰 펼쳐본 비밀 메시지가 편지 속에 함께 찾아가요.</p>
+          <h2>히든 메시지</h2>
+          <p>소원에 맞춰 펼쳐본 비밀 메시지가 편지 속에 함께 찾아가요.</p>
         </div>
       </li>
     </ul>
@@ -1102,6 +1089,7 @@ footer {
         <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 새해 키트 실물 우편</li>
         <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 15분 1:1 개인 상담권</li>
       </ul>
+      <img class="plan-cut" src="assets/kit-cutout.webp" alt="새해 키트 실물 구성" width="820" height="741" loading="lazy">
     </article>
   </section>
 
@@ -1114,44 +1102,11 @@ footer {
     </div>
     <div class="note note-kit">
       <img class="note-patch" src="assets/patch-lamb.webp" alt="" width="96" height="96" aria-hidden="true">
-      <p>새해 키트 실물 우편 사진은 촬영 후 업데이트<br class="m-br">예정이에요. 그 전에 키트에 들어가는 것을<br class="m-br">솔직하게 먼저 적어둘게요.</p>
-      <ul class="kit-list">
-        <li>
-          <strong>인쇄된 신년운세 편지</strong>
-          <span>한 권의 작은 책처럼 오롯이 글에 집중해 읽으실&nbsp;수&nbsp;있도록 종이 위에는 가독성 좋은 줄글&nbsp;텍스트만 정갈하게 담았어요. 카드 사진은 전용&nbsp;링크에서 함께&nbsp;보실&nbsp;수&nbsp;있어요.</span>
-        </li>
-        <li>
-          <strong>손편지</strong>
-          <span>누지가 직접 손으로 쓴 편지가 함께 들어가요.</span>
-        </li>
-        <li>
-          <strong>2027 만다라트 활동 엽서</strong>
-          <span>가운데에 한 해의 소원을 적고 이뤄가기 위한 행동을 하나씩 채워가는 만다라트 엽서예요.</span>
-        </li>
-        <li>
-          <strong>오라 스티커</strong>
-          <span>컬러별 오라 스티커를 붙여가며 나만의&nbsp;2027을&nbsp;꾸며보세요.</span>
-        </li>
-        <li>
-          <strong>네잎클로버 코팅지</strong>
-          <span>행운을 담아 네잎클로버를 코팅한 작은 지류예요.</span>
-        </li>
-        <li>
-          <strong>누지의 1월 플레이리스트 QR코드</strong>
-          <span>새해를 누지가 고른 플레이리스트와 함께 시작할&nbsp;수&nbsp;있도록 QR코드를 함께 넣어드려요.</span>
-        </li>
-      </ul>
-      <div class="kit-photos">
-        <figure>
-          <img src="assets/kit-mandalart.webp" alt="2027 만다라트 활동 엽서" loading="lazy" width="900" height="1349">
-          <figcaption>2027 만다라트 활동 엽서</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/kit-aura-sticker.webp" alt="오라 스티커" loading="lazy" width="900" height="698">
-          <figcaption>오라 스티커</figcaption>
-        </figure>
-      </div>
-      <p class="fine">지금 보이는 사진은 구성 일부를 미리 보여드리는<br class="m-br">임시 사진이에요. 전체 구성 사진은<br class="m-br">촬영 후 업데이트할게요.</p>
+      <figure class="kit-photo">
+        <img src="assets/kit-cutout.webp" alt="새해 키트 실물 구성 — 인쇄된 신년운세 편지, 손편지, 만다라트 엽서, 오라 스티커, 네잎클로버 코팅지, 플레이리스트 QR코드" loading="lazy" width="820" height="741">
+      </figure>
+      <p>인쇄된 신년운세 편지(가독성 좋은 줄글 본)와 누지의 손편지, 그리고 새해를 함께 열어갈 소소한 지류 선물들이 담겨 있어요.</p>
+      <p class="kit-card-line">카드 사진은 전용 링크에서 함께 보실 수 있어요.</p>
     </div>
   </section>
 
