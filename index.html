@@ -17,11 +17,14 @@
 <style>
 /* ------------------------------------------------------------------
    nooji tarot · 2027 신년종합운세 안내 페이지
-   Tone: the paper-stage room — cream linen, botanical green (#4C7D5B),
+   Tone: the paper-stage room — cream linen, dusty rose accent (#A85D66,
+   indi pink; swapped from the earlier botanical green #4C7D5B/#38654C),
    indian / rose pink (#B4746D), warm wood-brown ink.
    2027 정미년은 불의 해 — every title (h1/h2/h3, FAQ questions, closing line)
-   is warm wine (#7D2E3B / #8A3340); green stays only as a supporting accent
-   (patchwork band, embroidery patches, buttons, borders).
+   is warm wine (#7D2E3B / #8A3340); dusty rose stays only as a supporting
+   accent (patchwork band, embroidery patches, buttons, borders).
+   (CSS variable names --green / --green-deep / --green-ink / --green-soft /
+   --line-green are kept; their values are now the dusty rose palette.)
    Type: Pretendard for everything that is read; MaruBuri (NAVER, local
    woff2 in assets/fonts/) on titles (h1-h4, FAQ questions) and closing line.
    ------------------------------------------------------------------ */
@@ -35,10 +38,10 @@
   --paper: #FFFCF6;
   --ink: #3E2F28;
   --ink-soft: #6A574C;
-  --green: #4C7D5B;
-  --green-deep: #38654C;
-  --green-ink: #2C5440;
-  --green-soft: #EDF3EA;
+  --green: #B06872;
+  --green-deep: #A85D66;
+  --green-ink: #8C4650;
+  --green-soft: #F7ECEC;
   --wine: #8A3340;
   --wine-deep: #7D2E3B;
   --wine-ink: #7D2E3B;
@@ -48,7 +51,7 @@
   --rose-ink: #96534D;
   --gold: #C09A58;
   --line-rose: rgba(180, 116, 109, 0.4);
-  --line-green: rgba(76, 125, 91, 0.42);
+  --line-green: rgba(168, 93, 102, 0.42);
   --shadow: 0 10px 24px rgba(90, 70, 55, 0.1);
 }
 
@@ -187,15 +190,15 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
 }
 .btn:active { transform: scale(0.985); }
 .btn-sample {
-  background: linear-gradient(180deg, #558E6A 0%, #4C7D5B 100%);
+  background: linear-gradient(180deg, #A85D66 0%, #8F4C56 100%);
   color: #FCFAF2;
-  border-color: rgba(44, 84, 64, 0.5);
-  box-shadow: 0 10px 22px rgba(76, 125, 91, 0.26), inset 0 1px 0 rgba(248, 255, 242, 0.3);
+  border-color: rgba(140, 70, 80, 0.5);
+  box-shadow: 0 10px 22px rgba(168, 93, 102, 0.26), inset 0 1px 0 rgba(255, 244, 246, 0.3);
 }
 .btn-outline {
   background: rgba(255, 252, 246, 0.94);
   color: var(--green-deep);
-  border-color: rgba(76, 125, 91, 0.45);
+  border-color: rgba(168, 93, 102, 0.45);
   box-shadow: 0 5px 14px rgba(90, 70, 55, 0.08);
 }
 
@@ -301,8 +304,8 @@ section { margin-top: 46px; }
   overflow: hidden;
 }
 .plan-full {
-  border-color: rgba(76, 125, 91, 0.46);
-  outline-color: rgba(76, 125, 91, 0.38);
+  border-color: rgba(168, 93, 102, 0.46);
+  outline-color: rgba(168, 93, 102, 0.38);
 }
 .plan-full::before {
   content: '';
@@ -317,8 +320,8 @@ section { margin-top: 46px; }
   margin: 0 0 8px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(76, 125, 91, 0.14);
-  color: var(--green-deep);
+  background: rgba(168, 93, 102, 0.14);
+  color: var(--green-ink);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -391,8 +394,8 @@ section { margin-top: 46px; }
   margin-top: 32px;
   padding: 28px 18px 20px;
   border-radius: 18px;
-  border: 1px solid rgba(76, 125, 91, 0.46);
-  outline: 1.5px dashed rgba(76, 125, 91, 0.34);
+  border: 1px solid rgba(168, 93, 102, 0.46);
+  outline: 1.5px dashed rgba(168, 93, 102, 0.34);
   outline-offset: -7px;
   background:
     linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(249, 246, 236, 0.95)),
@@ -463,7 +466,7 @@ section { margin-top: 46px; }
   border-color: rgba(180, 116, 109, 0.5);
   outline-color: rgba(180, 116, 109, 0.36);
   background:
-    linear-gradient(180deg, rgba(250, 252, 246, 0.95), rgba(240, 246, 236, 0.95)),
+    linear-gradient(180deg, rgba(255, 250, 247, 0.95), rgba(249, 238, 236, 0.95)),
     url('assets/paper-tex.webp') center / cover no-repeat;
 }
 .note-event .note-patch { width: 46px; height: 46px; margin-left: -23px; transform: rotate(6deg); }
@@ -496,7 +499,7 @@ section { margin-top: 46px; }
   padding: 12px 13px 12px 14px;
   border-radius: 13px;
   background: rgba(255, 253, 247, 0.88);
-  border: 1px solid rgba(76, 125, 91, 0.3);
+  border: 1px solid rgba(168, 93, 102, 0.3);
 }
 .review-steps strong {
   display: block;
@@ -513,7 +516,7 @@ section { margin-top: 46px; }
   margin: 0;
   padding: 16px 16px 15px;
   border-radius: 16px;
-  border: 1.5px dashed rgba(76, 125, 91, 0.55);
+  border: 1.5px dashed rgba(168, 93, 102, 0.55);
   background: rgba(255, 253, 247, 0.78);
   font-size: 15.5px;
   font-weight: 600;
@@ -537,7 +540,7 @@ section { margin-top: 46px; }
   padding: 14px 14px;
   border-radius: 14px;
   background: rgba(255, 253, 248, 0.85);
-  border: 1px solid rgba(76, 125, 91, 0.3);
+  border: 1px solid rgba(168, 93, 102, 0.3);
 }
 .step-no {
   flex: 0 0 auto;
@@ -546,11 +549,11 @@ section { margin-top: 46px; }
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1.5px solid rgba(76, 125, 91, 0.55);
+  border: 1.5px solid rgba(168, 93, 102, 0.55);
   font-size: 14px;
   font-weight: 800;
-  color: var(--green-deep);
-  background: rgba(237, 243, 234, 0.9);
+  color: var(--green-ink);
+  background: rgba(247, 236, 236, 0.9);
 }
 .steps h3 {
   margin: 2px 0 2px;
@@ -598,7 +601,7 @@ section { margin-top: 46px; }
   min-height: 36px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(76, 125, 91, 0.45);
+  border: 1px solid rgba(168, 93, 102, 0.45);
   background: rgba(255, 252, 246, 0.92);
   font-family: 'Pretendard', sans-serif;
   font-size: 13px;
@@ -608,8 +611,8 @@ section { margin-top: 46px; }
   -webkit-tap-highlight-color: transparent;
 }
 .copy-btn.copied {
-  background: var(--green);
-  border-color: var(--green-deep);
+  background: var(--green-deep);
+  border-color: var(--green-ink);
   color: #FBF8EF;
 }
 .pay-link {
@@ -660,7 +663,7 @@ section { margin-top: 46px; }
 .faq details {
   border-radius: 14px;
   background: rgba(255, 253, 248, 0.88);
-  border: 1px solid rgba(76, 125, 91, 0.32);
+  border: 1px solid rgba(168, 93, 102, 0.32);
   overflow: hidden;
 }
 .faq summary {
@@ -746,13 +749,13 @@ footer {
   margin: 0 0 10px;
   padding: 5px 12px 5px 23px;
   border-radius: 12px;
-  background: rgba(76, 125, 91, 0.12);
-  border: 1px solid rgba(76, 125, 91, 0.4);
+  background: rgba(168, 93, 102, 0.12);
+  border: 1px solid rgba(168, 93, 102, 0.4);
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.55;
   letter-spacing: 0.005em;
-  color: var(--green-deep);
+  color: var(--green-ink);
   text-align: left;
   text-wrap: balance;
 }
@@ -799,7 +802,7 @@ footer {
   outline: none;
 }
 .rev-track::-webkit-scrollbar { display: none; }
-.rev-track:focus-visible { outline: 2px solid rgba(76, 125, 91, 0.5); outline-offset: 1px; border-radius: 16px; }
+.rev-track:focus-visible { outline: 2px solid rgba(168, 93, 102, 0.5); outline-offset: 1px; border-radius: 16px; }
 
 .rev-card {
   flex: 0 0 calc(100% - 22px);
@@ -876,7 +879,7 @@ footer {
   place-items: center;
   padding: 0 0 3px;
   border-radius: 50%;
-  border: 1px solid rgba(76, 125, 91, 0.45);
+  border: 1px solid rgba(168, 93, 102, 0.45);
   background: rgba(255, 252, 246, 0.94);
   color: var(--green-deep);
   font-family: 'Pretendard', -apple-system, sans-serif;
@@ -887,7 +890,7 @@ footer {
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s ease, opacity 0.15s ease;
 }
-.rev-arrow:active:not(:disabled) { background: rgba(237, 243, 234, 0.95); }
+.rev-arrow:active:not(:disabled) { background: rgba(247, 236, 236, 0.95); }
 .rev-arrow:disabled { opacity: 0.32; cursor: default; }
 .rev-dots { display: flex; align-items: center; }
 .rev-dot {
