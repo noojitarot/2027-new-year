@@ -2112,7 +2112,7 @@ body[data-view="letter"] .letter-view {
             <h2 class="chapter-title">2027을 대하는 나의 마인드셋</h2>
           </div>
         </div>
-        <p class="chapter-summary summary-green">네이버지도 결제 확정 후 후기를 남겨주신 분께 열어드리는 마인드셋 카드예요</p>
+        <p class="chapter-summary summary-green">오픈채팅 '누지타로 4번 채널'에 소감을 남겨주신 분께 열어드리는 마인드셋 카드예요</p>
         <figure class="chapter-photo mindset-card-wrap">
           <div class="flip-scene" id="mindsetScene">
             <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
@@ -2140,19 +2140,15 @@ body[data-view="letter"] .letter-view {
                 <rect x="4.8" y="10.3" width="14.4" height="10" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
                 <circle cx="12" cy="15.2" r="1.5" fill="currentColor"/>
               </svg>
-              <p class="locked-title">후기 작성 후 열리는<br>나만의 마인드셋 카드</p>
+              <p class="locked-title">오픈채팅 '누지타로 4번 채널'에<br>소감을 남겨주시면</p>
             </div>
             <div class="locked-guide">
-              <p class="locked-lead">네이버지도 결제 확정 후 후기를 남겨주시면, 확인 즉시 이 카드를 열어드려요.</p>
-              <ul class="locked-steps">
-                <li><strong>네이버지도 예약으로 결제하신 분</strong><span>예약 확정 후 바로 네이버지도 리뷰를 남겨주세요.</span></li>
-                <li><strong>계좌이체·투네이션으로 결제하신 분</strong><span>네이버지도 '누지타로'에서 <b>'별도 문의'</b> 탭을 누르고 확정되면 리뷰를 남겨주세요.</span></li>
-              </ul>
-              <a class="locked-link" href="https://naver.me/FfsTJorb" target="_blank" rel="noopener">네이버지도 후기 남기러 가기 →</a>
+              <p class="locked-lead">누지 확인 후 바로 열어드려요.</p>
+              <a class="locked-link" href="https://noojitarot.github.io/2027-new-year/#review" target="_blank" rel="noopener">오픈채팅 참여 안내 보기</a>
             </div>
           </div>
         </figure>
-        <p class="mindset-locked-note">후기 작성 후 열리는 카드예요. 네이버지도에 후기를 남겨주시면 확인 즉시 열어드려요.</p>
+        <p class="mindset-locked-note">오픈채팅 '누지타로 4번 채널'에 소감을 남겨주시면 열리는 카드예요. 누지 확인 후 바로 열어드려요.</p>
         <!-- PDF keepsake / print: the mindset message is printed right under the 9 of Cups photo -->
         <div class="chapter-reading mindset-reading" id="mindsetReading">
           <p>새해에는 지금까지 잘 해왔고, 앞으로도 잘 해낼 거라는 마음으로 스스로를 믿는 것이 가장 중요해요.</p>
@@ -2185,9 +2181,10 @@ body[data-view="letter"] .letter-view {
   var GUEST_NAME = '누룽지';
   /* ---------- Review lock for the 06 mindset card ----------
      Sample (누룽지 님): REVIEW_UNLOCKED = true → anyone can scratch / flip the heart card.
-     A real guest whose Naver review is not confirmed yet: set REVIEW_UNLOCKED = false
+     A real guest whose open-chat 소감 is not confirmed yet: set REVIEW_UNLOCKED = false
      (or add ?locked=1 to their link while testing) → the card shows the soft-locked heart,
-     how to leave the review, and the '네이버지도 후기 남기러 가기 →' link. */
+     how to send 소감 in the open chat, and the '오픈채팅 참여 안내 보기' link
+     (→ guide page #review section). */
   (function applyGuestName() {
     var g1el = document.getElementById('guestName');
     if (g1el) g1el.textContent = GUEST_NAME;
