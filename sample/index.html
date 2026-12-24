@@ -2886,10 +2886,8 @@ body[data-view="letter"] .letter-view {
   function pdfFooter(ctx, W, H, pageNo, total) {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#755558';
-    ctx.font = '24px sans-serif';
-    ctx.fillText('nooji tarot · Fortune Friendly 2027', W / 2, H - 104);
-    ctx.font = '20px sans-serif';
-    ctx.fillText(GUEST_NAME + ' 님께 · ' + pageNo + ' / ' + total, W / 2, H - 72);
+    ctx.font = '21px sans-serif';
+    ctx.fillText(GUEST_NAME + ' 님께 · ' + pageNo + ' / ' + total, W / 2, H - 82);
   }
 
   function canvasToJpegBytes(canvas) {
@@ -2980,7 +2978,7 @@ body[data-view="letter"] .letter-view {
     };
   }
 
-  function renderLetterPdf(content, images, cloverImg) {
+  function renderLetterPdf(content, images, cloverImg, logoImg) {
     var W = 1240, H = 1754;
     var MX = 110, MT = 112, MB = 170;        /* content box: leaves room for the footer lines */
     var CW = W - MX * 2, BOTTOM = H - MB;
@@ -3000,10 +2998,15 @@ body[data-view="letter"] .letter-view {
 
     /* ---- page 1 header: Happy New Year + salutation + dotted rule ---- */
     newPage();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#B8626C';
-    ctx.font = 'italic 70px Georgia, serif';
-    ctx.fillText('Happy New Year', W / 2, y + 76);
+    if (logoImg) {
+      var lw = 520, lh = Math.round(lw * logoImg.naturalHeight / logoImg.naturalWidth);
+      ctx.drawImage(logoImg, (W - lw) / 2, y - 10, lw, lh);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#B8626C';
+      ctx.font = 'italic 70px Georgia, serif';
+      ctx.fillText('Happy New Year', W / 2, y + 76);
+    }
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6E232B';
     ctx.font = '38px Hahmlet, "MaruBuri", "Noto Serif CJK KR", Georgia, serif';
@@ -3074,11 +3077,18 @@ body[data-view="letter"] .letter-view {
     y += 30;
 
     /* ---- chapters: heading + photo + paragraphs ---- */
-    var pad = 12, innerW = CW - pad * 2, PLACEHOLDER_H = 390;
+    var pad = 12, innerW = CW - pad * 2, PLACEHOLDER_H = 390, MAX_PHOTO_H = 540;
     var firstChapter = true;
     content.chapters.forEach(function (ch, ci) {
       var photo = images && images[ci] ? images[ci] : null;
+      var phW = innerW;
       var phH = photo ? Math.round(innerW * photo.naturalHeight / photo.naturalWidth) : PLACEHOLDER_H;
+      if (photo && phH > MAX_PHOTO_H) {
+        phH = MAX_PHOTO_H;
+        phW = Math.round(phH * photo.naturalWidth / photo.naturalHeight);
+      }
+      var frameW = phW + pad * 2;
+      var frameX = MX + Math.round((CW - frameW) / 2);
       var frameH = phH + pad * 2;
       var sumLines = [];
       if (ch.summary) {
@@ -3115,17 +3125,17 @@ body[data-view="letter"] .letter-view {
 
       /* photo (or dashed placeholder) in a soft white frame */
       ctx.fillStyle = '#FFFDF9';
-      roundRectPath(ctx, MX, y, CW, frameH, 18);
+      roundRectPath(ctx, frameX, y, frameW, frameH, 18);
       ctx.fill();
       ctx.strokeStyle = 'rgba(180, 116, 109, 0.45)';
       ctx.lineWidth = 2;
-      roundRectPath(ctx, MX, y, CW, frameH, 18);
+      roundRectPath(ctx, frameX, y, frameW, frameH, 18);
       ctx.stroke();
       if (photo) {
         ctx.save();
-        roundRectPath(ctx, MX + pad, y + pad, innerW, phH, 12);
+        roundRectPath(ctx, frameX + pad, y + pad, phW, phH, 12);
         ctx.clip();
-        ctx.drawImage(photo, MX + pad, y + pad, innerW, phH);
+        ctx.drawImage(photo, frameX + pad, y + pad, phW, phH);
         ctx.restore();
       } else {
         var fw = Math.min(innerW, 560), fh = PLACEHOLDER_H;
@@ -3209,11 +3219,13 @@ body[data-view="letter"] .letter-view {
       return ch.imgSrc ? loadPdfImage(ch.imgSrc) : Promise.resolve(null);
     });
     loads.push(loadPdfImage('clover.png'));
+    loads.push(loadPdfImage('letter-logo.png'));
     Promise.all(loads).then(function (all) {
+      var logo = all.pop() || null;
       var clover = all.pop() || null;
-      renderLetterPdf(content, all, clover);
+      renderLetterPdf(content, all, clover, logo);
     }).catch(function () {
-      renderLetterPdf(content, [], null);
+      renderLetterPdf(content, [], null, null);
     });
   }
 
