@@ -188,26 +188,33 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   border-color: rgba(140, 70, 80, 0.5);
   box-shadow: 0 10px 22px rgba(168, 93, 102, 0.26), inset 0 1px 0 rgba(255, 244, 246, 0.3);
 }
-/* white doily-paper CTA — sample letter button (compact scalloped lace paper label, indi-pink Pretendard 700) */
+/* tartan-check CTA — sample letter button, same look as the sample letter's 'PDF로 소장하기'
+   keepsake button (sample/index.html #downloadPdfBtn): 수인님's own tartan pattern (tartan.jpg)
+   behind a thin dark burgundy tint, cream lettering, 12px radius, 14px/600, compact centred width */
 .btn-indi {
   width: fit-content;
-  min-height: 0;
+  min-height: 46px;
   margin-left: auto;
   margin-right: auto;
-  padding: 19px 42px;
-  border: 0;
-  border-radius: 999px;
-  background: url('assets/doily-paper.svg') center / 100% 100% no-repeat;
-  color: #BC7480;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  text-shadow: none;
-  box-shadow: none;
-  filter: drop-shadow(0 5px 8px rgba(120, 90, 70, 0.16));
+  padding: 0 22px;
+  border: 1px solid rgba(82, 26, 32, 0.55);
+  border-radius: 12px;
+  background-color: #6E232B;
+  background-image:
+    linear-gradient(rgba(52, 16, 22, 0.42), rgba(52, 16, 22, 0.42)),
+    url('sample/tartan.jpg');
+  background-size: cover, 42px auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  color: #FAF3EA;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(28, 8, 12, 0.6);
+  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22), inset 0 1px 0 rgba(255, 245, 230, 0.22);
 }
 .btn-indi:active {
-  transform: translateY(1px) scale(0.985);
-  filter: drop-shadow(0 2px 4px rgba(120, 90, 70, 0.18));
+  transform: scale(0.97);
 }
 
 /* ---------- sample CTA ---------- */
