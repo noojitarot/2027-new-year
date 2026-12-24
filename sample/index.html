@@ -1310,16 +1310,20 @@ body[data-view="letter"] .letter-view {
   letter-spacing: 0.015em;
   color: var(--burgundy);
 }
-/* one-line summary of the chapter, right under the heading block (aligns with the title text) */
+/* one-line summary of the chapter, right under the heading block. It now sits flush with the
+   chapter index (2px, same as .chapter-head) and scales fluidly with the viewport so every
+   summary — the longest is 03 (30 chars) — stays on ONE line at 390px and 375px phones:
+   390px → ~9.65px, 375px → ~9.1px, capped at 13px once the 460px letter column is reached.
+   white-space: nowrap keeps it from ever breaking to a second line. */
 .chapter-summary {
-  margin: -5px 2px 15px 37px;
+  margin: -5px 2px 15px 2px;
   font-family: 'MaruBuri', 'Hahmlet', serif;
-  font-size: 13px;
+  font-size: clamp(6px, calc(3.45vw - 3.8px), 13px);
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.01em;
+  white-space: nowrap;
   word-break: keep-all;
-  text-wrap: balance;
   color: var(--dusty-rose);
 }
 /* 04 월별 운세: a special, kit-only chapter — its summary stands out in botanical green */
