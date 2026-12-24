@@ -785,7 +785,146 @@ footer {
 }
 .rev-sub strong { font-weight: 700; color: var(--green-deep); }
 
-.rev-carousel { margin-top: 14px; }
+/* 2024 real product summary bar (mimics the Naver SmartStore listing, white UI) */
+.rev-product {
+  margin: 14px 0 0;
+  padding: 0 12px 11px;
+  border-radius: 10px;
+  border: 1px solid #E7E7E7;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 3px 8px rgba(0, 0, 0, 0.04);
+  text-align: left;
+}
+.rp-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 -12px;
+  padding: 9px 12px 8px;
+  border-bottom: 1px solid #DFF3E6;
+}
+.rp-n {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #03C75A;
+  color: #FFFFFF;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+.rp-store {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #191919;
+}
+.rp-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 10px;
+}
+.rp-thumb {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 9px;
+  border: 1px solid #ECEAE3;
+  background: linear-gradient(155deg, #F2F0EB 0%, #F8F5EF 58%, #F2F5D8 100%);
+  color: #4F4A44;
+  font-family: 'MaruBuri', serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.rp-thumb .rp-year {
+  margin-bottom: 1px;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #77726B;
+}
+.rp-info { flex: 1 1 auto; min-width: 0; }
+.rp-name {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #1F5BC6;
+}
+.rp-price {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 3px 0 0;
+  line-height: 1.3;
+}
+.rp-price strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #191919;
+}
+.rp-ship {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9A9A9A;
+}
+.rp-ship svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #A6A6A6;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rp-pay {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: #8C8C8C;
+}
+.rp-npay {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px 1px 4px;
+  border-radius: 999px;
+  background: #03C75A;
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.rp-stats {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #7E7E7E;
+}
+
+.rev-carousel { margin-top: 12px; }
+.rev-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .rev-track {
   position: relative;
   display: flex;
@@ -804,63 +943,90 @@ footer {
 .rev-track::-webkit-scrollbar { display: none; }
 .rev-track:focus-visible { outline: 2px solid rgba(168, 93, 102, 0.5); outline-offset: 1px; border-radius: 16px; }
 
+/* review card — Naver SmartStore review style: plain white card, grey avatar, red stars */
 .rev-card {
   flex: 0 0 calc(100% - 22px);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  padding: 15px 15px 16px;
-  border-radius: 15px;
-  border: 1px solid rgba(180, 116, 109, 0.4);
-  background:
-    linear-gradient(180deg, rgba(255, 254, 250, 0.97), rgba(253, 249, 241, 0.97)),
-    url('assets/paper-tex.webp') center / cover no-repeat;
-  box-shadow: 0 5px 12px rgba(90, 70, 55, 0.1);
+  padding: 16px 16px 14px;
+  border-radius: 10px;
+  border: 1px solid #E9E9E9;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 10px rgba(0, 0, 0, 0.045);
 }
+.rev-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rev-avatar {
+  flex: 0 0 auto;
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #E3E3E3;
+}
+.rev-avatar svg { display: block; width: 100%; height: 100%; }
+.rev-meta { flex: 1 1 auto; min-width: 0; padding-top: 1px; }
 .rev-stars {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+  height: 16px;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.2;
-  color: var(--wine-soft);
+  line-height: 1;
 }
-.rev-stars .stars { letter-spacing: 1.6px; }
-.rev-stars .score { font-size: 13px; font-weight: 800; letter-spacing: 0; }
+.rev-star {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: #E0313A;
+}
+.rev-stars .score {
+  margin-left: 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #191919;
+}
 .rev-who {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 7px 0 0;
-  font-size: 13px;
+  gap: 4px;
+  margin: 5px 0 0;
+  font-size: 12px;
   line-height: 1.4;
-  color: var(--ink-soft);
+  color: #A0A0A0;
 }
-.rev-id { font-weight: 700; color: var(--ink); }
-.rev-sep { color: var(--rose); font-size: 11px; }
-.rev-date { font-size: 12.5px; }
+.rev-id { font-weight: 500; color: #9A9A9A; }
+.rev-sep { color: #C6C6C6; font-size: 10px; }
+.rev-date { font-size: 12px; color: #A0A0A0; }
 .rev-text {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: 15px;
-  line-height: 1.78;
+  line-height: 1.72;
   letter-spacing: -0.008em;
-  color: var(--ink);
+  color: #222222;
+  word-break: keep-all;
 }
 .rev-foot {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
   width: 100%;
   margin: 14px 0 0;
-  padding-top: 9px;
-  border-top: 1px dashed rgba(180, 116, 109, 0.42);
+  padding-top: 10px;
+  border-top: 1px solid #F0F0F0;
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.015em;
-  color: var(--ink-soft);
+  color: #ABABAB;
 }
 
 .rev-bar {
@@ -927,127 +1093,6 @@ footer {
   color: var(--ink-soft);
 }
 
-.rev-origin {
-  margin-top: 12px;
-  padding-top: 9px;
-  border-top: 1.5px dashed var(--line-green);
-}
-.rev-origin summary {
-  position: relative;
-  list-style: none;
-  padding: 5px 28px 5px 2px;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--green-deep);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.rev-origin summary::-webkit-details-marker { display: none; }
-.rev-origin summary::after {
-  content: '+';
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--rose-ink);
-  transition: transform 0.2s ease;
-}
-.rev-origin[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-.rev-origin-sub { margin-left: 5px; font-size: 11.5px; font-weight: 500; color: var(--ink-soft); }
-.rev-origin-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-top: 8px;
-}
-.rev-origin-item { margin: 0; }
-.rev-origin-item.product,
-.rev-origin-item.wide { grid-column: 1 / -1; }
-.cap-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 1px solid rgba(180, 116, 109, 0.36);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #F4ECDC;
-  cursor: zoom-in;
-  -webkit-tap-highlight-color: transparent;
-}
-.cap-btn img { display: block; width: 100%; height: auto; }
-.rev-origin-item.product .cap-btn,
-.rev-origin-item.wide .cap-btn { display: flex; justify-content: center; background: #FBF8F1; }
-.rev-origin-item.product .cap-btn img,
-.rev-origin-item.wide .cap-btn img { width: auto; max-width: 100%; max-height: 152px; }
-.rev-origin-item figcaption {
-  margin-top: 5px;
-  text-align: center;
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
-.cap-dialog {
-  width: min(94vw, 560px);
-  max-height: 94vh;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 16px;
-  background: transparent;
-  overflow: visible;
-}
-.cap-dialog::backdrop { background: rgba(40, 30, 24, 0.72); }
-.cap-dialog-inner {
-  position: relative;
-  padding: 12px 12px 10px;
-  border-radius: 16px;
-  background: var(--paper);
-  border: 1px solid rgba(180, 116, 109, 0.5);
-  box-shadow: 0 18px 40px rgba(30, 20, 15, 0.35);
-  text-align: center;
-}
-.cap-dialog figure { margin: 0; }
-.cap-dialog img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 74vh;
-  object-fit: contain;
-  border-radius: 8px;
-  background: #F4ECDC;
-}
-.cap-dialog figcaption {
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-.cap-close {
-  position: absolute;
-  top: -12px;
-  right: -8px;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(180, 116, 109, 0.5);
-  background: var(--paper);
-  color: var(--wine-ink);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(40, 30, 20, 0.25);
-  -webkit-tap-highlight-color: transparent;
-}
-
 @media (min-width: 480px) {
   .page { padding-left: 24px; padding-right: 24px; }
   .valance { padding-left: 24px; padding-right: 24px; }
@@ -1055,7 +1100,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rev-track { scroll-behavior: auto; }
-  .btn, .faq summary::after, .rev-arrow, .rev-dot::before, .rev-origin summary::after { transition: none; }
+  .btn, .faq summary::after, .rev-arrow, .rev-dot::before { transition: none; }
 }
 </style>
 </head>
@@ -1076,43 +1121,87 @@ footer {
 
     <!-- ===== 2024 real reviews carousel ===== -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <svg class="rev-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="revStar" viewBox="0 0 24 24"><path d="M12 2.1l2.99 6.05 6.67.98-4.83 4.7 1.14 6.65L12 17.35l-5.97 3.13 1.14-6.65-4.83-4.7 6.67-.98z"/></symbol>
+          <symbol id="revAvatar" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#E3E3E3"/><circle cx="20" cy="15.2" r="6.4" fill="#ADADAD"/><path d="M20 23.6c-7.8 0-13.6 5.6-14.4 13.4-.1.9-.1 3-.1 3h29s0-2.1-.1-3C33.6 29.2 27.8 23.6 20 23.6z" fill="#ADADAD"/></symbol>
+        </defs>
+      </svg>
       <div class="rev-head">
         <p class="rev-badge">2024 네이버 스마트스토어 실제 판매 상품 · 고민상담 타로편지</p>
         <h2 class="rev-title" id="reviews-title">2024년, 실제로 받았던 후기</h2>
         <p class="rev-sub">「고민상담 타로편지」를 받아보시고 남겨주신 <strong>실구매 후기 5건</strong>이에요.</p>
       </div>
 
+      <aside class="rev-product" aria-label="2024 네이버 스마트스토어 실제 판매 상품 요약">
+        <p class="rp-brand"><span class="rp-n" aria-hidden="true">N</span><span class="rp-store">누지타로</span></p>
+        <div class="rp-body">
+          <span class="rp-thumb" aria-hidden="true"><span class="rp-year">2024</span><span>고민상담</span><span>타로편지</span></span>
+          <div class="rp-info">
+            <p class="rp-name">2024 고민상담 타로편지</p>
+            <p class="rp-price"><strong>20,000원</strong><span class="rp-ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7z"/><circle cx="7" cy="17.3" r="1.9"/><circle cx="17.3" cy="17.3" r="1.9"/></svg>무료</span></p>
+            <p class="rp-pay"><span>누지타로</span><span class="rp-npay">N pay +</span></p>
+            <p class="rp-stats">리뷰 9 · 찜 13</p>
+          </div>
+        </div>
+      </aside>
+
       <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="2024년 실제 구매자 후기 5건">
         <div class="rev-track" id="revTrack" tabindex="0" aria-label="후기 카드 — 좌우로 넘겨 보세요">
           <article class="rev-card" aria-label="1 / 5 · jj**** 님 후기">
-            <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><span class="stars" aria-hidden="true">★★★★★</span><span class="score" aria-hidden="true">5</span></p>
-            <p class="rev-who"><span class="rev-id">jj****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-01-25">24.01.25.</time></p>
+            <header class="rev-top">
+              <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
+              <div class="rev-meta">
+                <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
+                <p class="rev-who"><span class="rev-id">jj****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-01-25">24.01.25.</time></p>
+              </div>
+            </header>
             <p class="rev-text">이건 2만원의 가격보다 훨씬 큰 가치가 있어요. 전 제 커리어를 주제로 봤구요. 누지타로님 유튜브의 제너럴 타로와 맥락이 똑같이 나와서 소름이었답니다👀 세부사항을 조목조목 이해하기 쉽게 설명해주시고 과정과 결과를 확실히 알려주셔서 좋았어요.</p>
-            <p class="rev-foot"><span>네이버 스마트스토어 후기</span><span>2024 · 고민상담 타로편지</span></p>
+            <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
           <article class="rev-card" aria-label="2 / 5 · guho**** 님 후기">
-            <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><span class="stars" aria-hidden="true">★★★★★</span><span class="score" aria-hidden="true">5</span></p>
-            <p class="rev-who"><span class="rev-id">guho****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-03">24.02.03.</time></p>
+            <header class="rev-top">
+              <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
+              <div class="rev-meta">
+                <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
+                <p class="rev-who"><span class="rev-id">guho****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-03">24.02.03.</time></p>
+              </div>
+            </header>
             <p class="rev-text">깔끔한 리딩과 남다른 이미지로 평소 눈팅을 해오던 구독자였어요. 새해도 되었고, 개인적인 이슈도 있어 문을 두드리게 되었어요. 분기별로 구분해서 1월 한 달 지난 시점의 현재와 잘 맞아떨어지는 것 같아서 더욱 믿음이 가는 타로리딩이었어요. 힘들 수 있는 시점과 타로 해석까지 꼼꼼하게 넣어서 그 시점을 다시 한번 보고 마음 대비를 미리 한 것 같아요.</p>
-            <p class="rev-foot"><span>네이버 스마트스토어 후기</span><span>2024 · 고민상담 타로편지</span></p>
+            <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
           <article class="rev-card" aria-label="3 / 5 · sh**** 님 후기">
-            <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><span class="stars" aria-hidden="true">★★★★★</span><span class="score" aria-hidden="true">5</span></p>
-            <p class="rev-who"><span class="rev-id">sh****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-05">24.02.05.</time></p>
+            <header class="rev-top">
+              <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
+              <div class="rev-meta">
+                <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
+                <p class="rev-who"><span class="rev-id">sh****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-05">24.02.05.</time></p>
+              </div>
+            </header>
             <p class="rev-text">누지님의 분위기와 따뜻한 글들이 편지로 담겨서 온다는 것이 참 예쁘고 아름답고 신비로워요. 시대의 변화에 따라 편지를 예전만큼 받지 못하는데 이렇게 편지가 주는 기다림과 설레임, 글을 읽을 때의 몽글거림, 남겨지고 기록되어 추억이 된다는 예쁜 이 마음들까지 받는 것 같아요. 직업운을 바탕으로 영적인 메세지까지 들을 수 있어서 더 좋았어요.</p>
-            <p class="rev-foot"><span>네이버 스마트스토어 후기</span><span>2024 · 고민상담 타로편지</span></p>
+            <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
           <article class="rev-card" aria-label="4 / 5 · solo***** 님 후기">
-            <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><span class="stars" aria-hidden="true">★★★★★</span><span class="score" aria-hidden="true">5</span></p>
-            <p class="rev-who"><span class="rev-id">solo*****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-06">24.02.06.</time></p>
+            <header class="rev-top">
+              <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
+              <div class="rev-meta">
+                <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
+                <p class="rev-who"><span class="rev-id">solo*****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-06">24.02.06.</time></p>
+              </div>
+            </header>
             <p class="rev-text">유튜브로 누지님 타로를 먼저 접하게 되었어요😘 차근차근 설명도 잘해주시고 귀에 쏙쏙 내용들이 잘 들어와서 더 유심히 누지님 영상을 보게 되다가, 이렇게 예쁜 누지님 정성이 담긴 편지로 정리해서 상담해주시는 링크를 딱!! 발견했죠🤭</p>
-            <p class="rev-foot"><span>네이버 스마트스토어 후기</span><span>2024 · 고민상담 타로편지</span></p>
+            <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
           <article class="rev-card" aria-label="5 / 5 · cool**** 님 후기">
-            <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><span class="stars" aria-hidden="true">★★★★★</span><span class="score" aria-hidden="true">5</span></p>
-            <p class="rev-who"><span class="rev-id">cool****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-14">24.02.14.</time></p>
+            <header class="rev-top">
+              <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
+              <div class="rev-meta">
+                <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
+                <p class="rev-who"><span class="rev-id">cool****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-14">24.02.14.</time></p>
+              </div>
+            </header>
             <p class="rev-text">안녕하세요. 누지타로님. 누지타로님의 제너럴 리딩을 듣다가 너무 제 이야기라서 이렇게 편지를 신청하게 되었고 또 하나의 길을 발견한 것 같아 기분이 좋습니다.</p>
-            <p class="rev-foot"><span>네이버 스마트스토어 후기</span><span>2024 · 고민상담 타로편지</span></p>
+            <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
         </div>
         <div class="rev-bar">
@@ -1123,59 +1212,7 @@ footer {
         </div>
       </div>
       <p class="rev-note">스마트스토어 후기 원문에서 잘려 있던 마지막 미완성 문장만 덜어내고, 실제 적힌 내용 그대로 옮겼어요.</p>
-
-      <details class="rev-origin">
-        <summary>2024 원본 캡처 보기<span class="rev-origin-sub">판매 상품 1 · 후기 캡처 5장</span></summary>
-        <div class="rev-origin-grid">
-          <figure class="rev-origin-item product">
-            <button type="button" class="cap-btn" data-cap="assets/review-2024-archive.webp" data-alt="2024년 네이버 스마트스토어 고민상담 타로편지 판매 상품 캡처" data-caption="2024 네이버 스마트스토어 「고민상담 타로편지」 판매 상품 캡처 · 20,000원 · 리뷰 9 · 찜 13">
-              <img src="assets/review-2024-archive.webp" alt="2024년 네이버 스마트스토어 「고민상담 타로편지」 판매 상품 캡처 — 20,000원, 리뷰 9, 찜 13" loading="lazy" width="330" height="240">
-            </button>
-            <figcaption>판매 상품 캡처 · 고민상담 타로편지</figcaption>
-          </figure>
-          <figure class="rev-origin-item">
-            <button type="button" class="cap-btn" data-cap="assets/review-2024-01-jj.webp" data-alt="jj**** 님이 24.01.25.에 남긴 리뷰 원본 캡처" data-caption="24.01.25. · jj**** 후기 원본 캡처">
-              <img src="assets/review-2024-01-jj.webp" alt="네이버 스마트스토어에 jj**** 님이 24.01.25.에 남긴 리뷰 원본 캡처" loading="lazy" width="485" height="346">
-            </button>
-            <figcaption>24.01.25. · jj****</figcaption>
-          </figure>
-          <figure class="rev-origin-item">
-            <button type="button" class="cap-btn" data-cap="assets/review-2024-02-guho.webp" data-alt="guho**** 님이 24.02.03.에 남긴 리뷰 원본 캡처" data-caption="24.02.03. · guho**** 후기 원본 캡처">
-              <img src="assets/review-2024-02-guho.webp" alt="네이버 스마트스토어에 guho**** 님이 24.02.03.에 남긴 리뷰 원본 캡처" loading="lazy" width="479" height="279">
-            </button>
-            <figcaption>24.02.03. · guho****</figcaption>
-          </figure>
-          <figure class="rev-origin-item">
-            <button type="button" class="cap-btn" data-cap="assets/review-2024-03-sh.webp" data-alt="sh**** 님이 24.02.05.에 남긴 리뷰 원본 캡처" data-caption="24.02.05. · sh**** 후기 원본 캡처">
-              <img src="assets/review-2024-03-sh.webp" alt="네이버 스마트스토어에 sh**** 님이 24.02.05.에 남긴 리뷰 원본 캡처" loading="lazy" width="461" height="338">
-            </button>
-            <figcaption>24.02.05. · sh****</figcaption>
-          </figure>
-          <figure class="rev-origin-item">
-            <button type="button" class="cap-btn" data-cap="assets/review-2024-04-solo.webp" data-alt="solo***** 님이 24.02.06.에 남긴 리뷰 원본 캡처" data-caption="24.02.06. · solo***** 후기 원본 캡처">
-              <img src="assets/review-2024-04-solo.webp" alt="네이버 스마트스토어에 solo***** 님이 24.02.06.에 남긴 리뷰 원본 캡처" loading="lazy" width="463" height="334">
-            </button>
-            <figcaption>24.02.06. · solo*****</figcaption>
-          </figure>
-          <figure class="rev-origin-item wide">
-            <button type="button" class="cap-btn" data-cap="assets/review-2024-05-cool.webp" data-alt="cool**** 님이 24.02.14.에 남긴 리뷰 원본 캡처" data-caption="24.02.14. · cool**** 후기 원본 캡처">
-              <img src="assets/review-2024-05-cool.webp" alt="네이버 스마트스토어에 cool**** 님이 24.02.14.에 남긴 리뷰 원본 캡처" loading="lazy" width="510" height="331">
-            </button>
-            <figcaption>24.02.14. · cool****</figcaption>
-          </figure>
-        </div>
-      </details>
     </section>
-
-    <dialog class="cap-dialog" id="capDialog" aria-label="2024 원본 캡처 크게 보기">
-      <div class="cap-dialog-inner">
-        <button type="button" class="cap-close" id="capClose" aria-label="닫기">✕</button>
-        <figure>
-          <img id="capDialogImg" src="assets/review-2024-archive.webp" alt="">
-          <figcaption id="capDialogCap"></figcaption>
-        </figure>
-      </div>
-    </dialog>
 
     <ul class="values">
       <li>
@@ -1573,23 +1610,6 @@ footer {
   setActive(0);
 })();
 
-(function () {
-  var dlg = document.getElementById('capDialog');
-  if (!dlg || typeof dlg.showModal !== 'function') return;
-  var img = document.getElementById('capDialogImg');
-  var cap = document.getElementById('capDialogCap');
-  var closeBtn = document.getElementById('capClose');
-  Array.prototype.forEach.call(document.querySelectorAll('.cap-btn'), function (btn) {
-    btn.addEventListener('click', function () {
-      img.src = btn.getAttribute('data-cap') || '';
-      img.alt = btn.getAttribute('data-alt') || '';
-      cap.textContent = btn.getAttribute('data-caption') || '';
-      dlg.showModal();
-    });
-  });
-  if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-})();
 </script>
 </body>
 </html>
