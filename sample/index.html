@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>누지타로 신년운세 종이무대</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <script>
 /* Time-of-day backdrop in five stages (by the visitor's device clock):
    dawn 04:00-05:59 · morning 06:00-09:59 · day 10:00-15:59 · sunset 16:00-17:59 · night 18:00-03:59.
@@ -87,29 +84,23 @@
 }
 /* Bookmark back of the 06 mindset heart card: Nanum Myeongjo (SIL Open Font License).
    Shipped as local files so the card reads the same in the mini-app (no network) and on the web.
+   The woff files did not load in the iOS mini-app webview, so the font is shipped as the Google
+   Fonts TTF (NanumMyeongjo-Bold.ttf, 3.07MB, same format('truetype') as Cormorant Garamond).
    IMPORTANT (iOS): AppleMyungjo only ships a 400 face — asking it for 700 makes iOS fall back to
-   AppleSDGothicNeo (gothic). And in the iOS mini-app webview the 1.1MB local woff may not load at
-   all, so .bookmark-line / .locked-title ask for font-weight 400: where the woff loads, the 400
-   face below maps to our Bold woff (still Nanum Myeongjo); where it does not, iOS lands on the
-   400 face of AppleMyungjo instead of gothic. Keep those two selectors at font-weight 400. */
+   AppleSDGothicNeo (gothic). Keep .bookmark-line / .locked-title at font-weight 400: the 400
+   face below maps to our Bold TTF (still Nanum Myeongjo); if the TTF ever fails to load, iOS
+   lands on the 400 face of AppleMyungjo instead of gothic. */
 @font-face {
   font-family: 'Nanum Myeongjo';
-  src: url('NanumMyeongjo-700.woff') format('woff');
+  src: url('NanumMyeongjo-Bold.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Nanum Myeongjo';
-  src: url('NanumMyeongjo-700.woff') format('woff');
+  src: url('NanumMyeongjo-Bold.ttf') format('truetype');
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nanum Myeongjo';
-  src: url('NanumMyeongjo-800.woff') format('woff');
-  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
@@ -1684,30 +1675,6 @@ body[data-view="letter"] .letter-view {
   border: 1px solid rgba(110, 35, 43, 0.28);
 }
 
-/* 2027 안내 페이지(GitHub Pages)로 이어지는 CTA — 신청은 안내 페이지의 #apply 에서 */
-.actions + .actions { margin-top: 8px; }
-a.btn { text-decoration: none; }
-.btn-apply {
-  background: linear-gradient(180deg, #7C2B34 0%, #6E232B 100%);
-  color: #FFF9EF;
-  border: 1px solid rgba(58, 16, 22, 0.5);
-  box-shadow: 0 8px 18px rgba(110, 35, 43, 0.24), inset 0 1px 0 rgba(255, 245, 230, 0.22);
-  letter-spacing: 0.02em;
-}
-.guide-back {
-  margin: 12px 0 0;
-  text-align: center;
-  font-family: 'Pretendard', sans-serif;
-  font-size: 12.5px;
-  letter-spacing: 0.01em;
-}
-.guide-back a {
-  color: rgba(110, 35, 43, 0.72);
-  text-decoration: underline;
-  text-decoration-color: rgba(180, 116, 109, 0.5);
-  text-underline-offset: 3px;
-}
-
 .toast {
   position: fixed;
   left: 50%;
@@ -1735,7 +1702,7 @@ a.btn { text-decoration: none; }
   @page { size: A4; margin: 9mm; }
   html, body { background: #FFFFFF !important; }
   body[data-view] { display: block; padding: 0 !important; background: #FFFFFF !important; }
-  .stage-frame, .toast, .actions, .guide-back { display: none !important; }
+  .stage-frame, .toast, .actions { display: none !important; }
   .letter-view { display: block !important; width: 100%; max-width: none; }
   body .letter-view { animation: none !important; }
   .letter-frame {
@@ -2198,13 +2165,9 @@ a.btn { text-decoration: none; }
       </div>
 
       <div class="actions">
-        <a class="btn btn-apply" id="applyCta" href="../#apply">📮 나만의 2027 레터 신청하기</a>
-      </div>
-      <div class="actions">
         <button type="button" class="btn btn-primary" id="downloadPdfBtn">📄 PDF로 소장하기</button>
         <button type="button" class="btn btn-secondary" id="backStageBtn">🏡 메인으로</button>
       </div>
-      <p class="guide-back" id="guideBack"><a href="../">← 2027 신년종합운세 안내 페이지로</a></p>
     </article>
   </div>
 </section>
