@@ -115,33 +115,39 @@
 /* Serif lettering on the open web (GitHub Pages / iPhone Safari): the letter's font stacks
    ask for 'Hahmlet' first — that is the serif the iOS mini-app renders natively (a built-in
    there, not a file). Out on the web there is no system Hahmlet, so the next family, NAVER's
-   MaruBuri (the same woff2 set as the intro page, assets/fonts/, SIL Open Font License),
-   takes over. The three woff2 files are bundled right beside this page (same-origin, no CDN),
-   so the letter never falls back to the device's gothic serif.
+   MaruBuri (the same font set as the intro page, assets/fonts/, SIL Open Font License),
+   takes over. The font files are bundled right beside this page (same-origin, no CDN), so
+   the letter never falls back to the device's gothic serif.
+   - .woff2 is what the web loads (smallest, 430–470 KB each).
+   - .woff is the same three faces for the iOS mini-app bundle, which only carries
+     css/gif/jpg/js/m4a/mp3/png/svg/ttf/webp/woff and skips .woff2.
    400-500 Regular / 600 SemiBold / 700-900 Bold cover every weight the letter asks for. */
 @font-face {
   font-family: 'MaruBuri';
-  src: url('MaruBuri-Regular.woff2') format('woff2');
+  src: url('MaruBuri-Regular.woff2') format('woff2'),
+       url('MaruBuri-Regular.woff') format('woff');
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'MaruBuri';
-  src: url('MaruBuri-SemiBold.woff2') format('woff2');
+  src: url('MaruBuri-SemiBold.woff2') format('woff2'),
+       url('MaruBuri-SemiBold.woff') format('woff');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'MaruBuri';
-  src: url('MaruBuri-Bold.woff2') format('woff2');
+  src: url('MaruBuri-Bold.woff2') format('woff2'),
+       url('MaruBuri-Bold.woff') format('woff');
   font-weight: 700 900;
   font-style: normal;
   font-display: swap;
 }
-/* Letter salutation ("누룽지 님께"): plain text in Hahmlet (mini-app built-in) / MaruBuri (web
-   woff2), 17px, burgundy #6E232B with a gentle 0.06em tracking — no image. */
+/* Letter salutation ("누룽지 님께"): plain text in Hahmlet (mini-app built-in) / MaruBuri (bundled
+   woff2·woff), 17px, burgundy #6E232B with a gentle 0.06em tracking — no image. */
 
 :root {
   --table-top: #EBD3CF;
