@@ -1628,6 +1628,10 @@ body[data-view="letter"] .letter-view {
   -webkit-tap-highlight-color: transparent;
 }
 .locked-link:active { transform: scale(0.97); }
+/* narrow phones (≤ 380px): keep the long open-chat label on one line */
+@media (max-width: 380px) {
+  .locked-link { font-size: 12px; padding-left: 8px; padding-right: 8px; }
+}
 .locked-link-kakao {
   background: var(--burgundy);
   color: #FFFDF8;
@@ -2175,8 +2179,8 @@ body[data-view="letter"] .letter-view {
             <div class="locked-guide">
               <p class="locked-lead">오픈채팅에 <b>소감</b>을 남기거나 네이버지도에 <b>후기</b>를 남겨주시면, 누지가 확인 후 카드를 바로 열어드려요.</p>
               <div class="locked-links">
-                <a class="locked-link locked-link-kakao" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 '누지타로 4번 채널' 가기 →</a>
-                <a class="locked-link locked-link-naver" href="https://naver.me/FfsTJorb" target="_blank" rel="noopener">네이버지도 후기 남기러 가기 →</a>
+                <a class="locked-link locked-link-kakao" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 '누지타로 4번 채널' 가기&nbsp;→</a>
+                <a class="locked-link locked-link-naver" href="https://naver.me/FfsTJorb" target="_blank" rel="noopener">네이버지도 후기 남기러 가기&nbsp;→</a>
               </div>
             </div>
           </div>
