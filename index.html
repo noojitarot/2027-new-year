@@ -348,7 +348,22 @@ section { margin-top: 46px; }
   color: var(--rose);
 }
 .plan-list b { font-weight: 700; color: var(--green-deep); }
-.plan-list .cnt { color: var(--ink-soft); font-size: 13.5px; }
+.plan-list li.plan-extra { font-weight: 700; color: var(--green-deep); }
+.plan-list li.plan-extra::before { content: none; }
+.plan-list .plus {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--green-deep);
+  color: #FFF9F3;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+}
 
 /* ---------- honest kit note + review event (sewn patch badges) ---------- */
 .note {
@@ -481,11 +496,29 @@ section { margin-top: 46px; }
   color: var(--ink-soft);
 }
 .note-event > .review-thanks {
-  margin: 11px 2px 0;
-  font-size: 12.5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 11px 12px 11px 11px;
+  border-radius: 13px;
+  background: rgba(180, 116, 109, 0.16);
+  border: 1.5px dashed rgba(168, 93, 102, 0.62);
+  font-size: 14.5px;
+  font-weight: 600;
   line-height: 1.62;
-  color: var(--ink-soft);
-  text-align: center;
+  letter-spacing: -0.01em;
+  color: var(--wine-ink);
+  text-align: left;
+}
+.note-event > .review-thanks .rt-pin {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.note-event > .review-thanks b {
+  font-weight: 800;
+  color: var(--green-ink);
 }
 
 /* ---------- process ---------- */
@@ -984,12 +1017,12 @@ footer {
             <p class="rev-text">이건 2만원의 가격보다 훨씬 큰 가치가 있어요. 전 제 커리어를 주제로 봤구요. 누지타로님 유튜브의 제너럴 타로와 맥락이 똑같이 나와서 소름이었답니다👀 세부사항을 조목조목 이해하기 쉽게 설명해주시고 과정과 결과를 확실히 알려주셔서 좋았어요.</p>
             <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
-          <article class="rev-card" aria-label="2 / 5 · guho**** 님 후기">
+          <article class="rev-card" aria-label="2 / 5 · gu**** 님 후기">
             <header class="rev-top">
               <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
               <div class="rev-meta">
                 <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
-                <p class="rev-who"><span class="rev-id">guho****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-03">24.02.03.</time></p>
+                <p class="rev-who"><span class="rev-id">gu****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-03">24.02.03.</time></p>
               </div>
             </header>
             <p class="rev-text">깔끔한 리딩과 남다른 이미지로 평소 눈팅을 해오던 구독자였어요. 새해도 되었고, 개인적인 이슈도 있어 문을 두드리게 되었어요. 분기별로 구분해서 1월 한 달 지난 시점의 현재와 잘 맞아떨어지는 것 같아서 더욱 믿음이 가는 타로리딩이었어요. 힘들 수 있는 시점과 타로 해석까지 꼼꼼하게 넣어서 그 시점을 다시 한번 보고 마음 대비를 미리 한 것 같아요.</p>
@@ -1006,23 +1039,23 @@ footer {
             <p class="rev-text">누지님의 분위기와 따뜻한 글들이 편지로 담겨서 온다는 것이 참 예쁘고 아름답고 신비로워요. 시대의 변화에 따라 편지를 예전만큼 받지 못하는데 이렇게 편지가 주는 기다림과 설레임, 글을 읽을 때의 몽글거림, 남겨지고 기록되어 추억이 된다는 예쁜 이 마음들까지 받는 것 같아요. 직업운을 바탕으로 영적인 메세지까지 들을 수 있어서 더 좋았어요.</p>
             <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
-          <article class="rev-card" aria-label="4 / 5 · solo***** 님 후기">
+          <article class="rev-card" aria-label="4 / 5 · so**** 님 후기">
             <header class="rev-top">
               <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
               <div class="rev-meta">
                 <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
-                <p class="rev-who"><span class="rev-id">solo*****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-06">24.02.06.</time></p>
+                <p class="rev-who"><span class="rev-id">so****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-06">24.02.06.</time></p>
               </div>
             </header>
             <p class="rev-text">유튜브로 누지님 타로를 먼저 접하게 되었어요😘 차근차근 설명도 잘해주시고 귀에 쏙쏙 내용들이 잘 들어와서 더 유심히 누지님 영상을 보게 되다가, 이렇게 예쁜 누지님 정성이 담긴 편지로 정리해서 상담해주시는 링크를 딱!! 발견했죠🤭</p>
             <p class="rev-foot"><span>2024 · 고민상담 타로편지</span></p>
           </article>
-          <article class="rev-card" aria-label="5 / 5 · cool**** 님 후기">
+          <article class="rev-card" aria-label="5 / 5 · co**** 님 후기">
             <header class="rev-top">
               <span class="rev-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#revAvatar"/></svg></span>
               <div class="rev-meta">
                 <p class="rev-stars" role="img" aria-label="별점 5점 만점에 5점"><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><svg class="rev-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#revStar"/></svg><span class="score" aria-hidden="true">5</span></p>
-                <p class="rev-who"><span class="rev-id">cool****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-14">24.02.14.</time></p>
+                <p class="rev-who"><span class="rev-id">co****</span><span class="rev-sep" aria-hidden="true">·</span><time class="rev-date" datetime="2024-02-14">24.02.14.</time></p>
               </div>
             </header>
             <p class="rev-text">안녕하세요. 누지타로님. 누지타로님의 제너럴 리딩을 듣다가 너무 제 이야기라서 이렇게 편지를 신청하게 되었고 또 하나의 길을 발견한 것 같아 기분이 좋습니다.</p>
@@ -1077,7 +1110,7 @@ footer {
       <h2 class="sec-title">편지의 종류와 가격</h2>
     </div>
 
-    <p class="promo">~ 12/31 연말 오픈 특별가 (5,000원 혜택) · 1/1부터 정가 적용</p>
+    <p class="promo">~ 12/31 연말 오픈 특별가 (5,000원 혜택)<br>1/1부터 정가 적용</p>
 
     <article class="plan">
       <h3>디지털 레터</h3>
@@ -1085,24 +1118,24 @@ footer {
       <p class="price"><span class="price-now">30,000원</span><span class="price-old">정가 35,000원</span></p>
       <span class="price-tag">연말 오픈가</span>
       <ul class="plan-list">
-        <li>2027년 전반운 <span class="cnt">8장</span></li>
-        <li>궁금한 분야 택2 <span class="cnt">각 4장</span></li>
+        <li>2027년 전반운</li>
+        <li>궁금한 분야 택2</li>
         <li>소원 히든 메시지</li>
         <li>전용 링크 &amp; PDF 소장</li>
       </ul>
     </article>
 
     <article class="plan plan-full">
-      <span class="plan-tag">+ 실물 우편 &amp; 15분 상담</span>
+      <span class="plan-tag">+ 12달의 흐름 · 실물 우편 · 15분 상담</span>
       <h3>새해 풀키트</h3>
       <p class="plan-sub">디지털 레터에 12달의 흐름과 실물 키트, 1:1 상담까지</p>
       <p class="price"><span class="price-now">50,000원</span><span class="price-old">정가 55,000원</span></p>
       <span class="price-tag">연말 오픈가</span>
       <ul class="plan-list">
-        <li><b>디지털 레터 전체</b></li>
-        <li><b>12개월 월별 흐름</b> <span class="cnt">12장</span></li>
-        <li><b>새해 키트 실물 우편</b></li>
-        <li><b>15분 1:1 개인 상담권</b></li>
+        <li>디지털 레터 전체</li>
+        <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 12개월 월별 흐름</li>
+        <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 새해 키트 실물 우편</li>
+        <li class="plan-extra"><span class="plus" aria-hidden="true">+</span> 15분 1:1 개인 상담권</li>
       </ul>
     </article>
   </section>
@@ -1121,7 +1154,7 @@ footer {
       <ul class="kit-list">
         <li>
           <strong>인쇄된 신년운세 편지</strong>
-          <span>텍스트만 담겨 있어요. 프린트 잉크 때문에 사진은 넣지 않았고, 카드 사진은 전용 링크에서 확인하실 수 있어요.</span>
+          <span>한 권의 작은 책처럼 오롯이 글에 집중해 읽으실 수 있도록, 종이 위에는 가독성 좋은 줄글 텍스트만 정갈하게 담았어요. 카드 사진은 전용 링크에서 함께 보실 수 있어요.</span>
         </li>
         <li>
           <strong>손편지</strong>
@@ -1164,7 +1197,7 @@ footer {
       <img class="note-patch" src="assets/patch-clover.webp" alt="" width="108" height="108" aria-hidden="true">
       <p class="kicker">후기 이벤트</p>
       <h2>2027 내가 장착해야 할 마인드셋</h2>
-      <p><strong>은색 하트 스크래치 카드</strong>는 편지를 읽으신 뒤 오픈채팅 <strong>'누지타로 4번 채널'</strong>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 <em>9 of Cups</em> 카드가 나오고, 뒤집으면 책갈피처럼 쓴 마인드셋 문장이 나타나요.</p>
+      <p><strong>은색 하트 스크래치 카드</strong>는 편지를 읽으신 뒤 오픈채팅 <strong>'누지타로 4번 채널'</strong>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 <em>타로 카드</em>가 나오고, 뒤집으면 책갈피처럼 쓴 마인드셋 문장이 나타나요.</p>
       <ol class="review-steps">
         <li>
           <strong>마인드셋 카드 여는 방법</strong>
@@ -1172,7 +1205,7 @@ footer {
           <p class="review-share">보내주신 소감은 성함·닉네임 등 개인정보를 가린 뒤 소개페이지 후기로 함께 소개될 수 있어요. 2024년 실제 후기와 나란히, 마인드셋 카드 이벤트에 참여해 보내주신 소감도 후기로 올라갈 수 있어요.</p>
         </li>
       </ol>
-      <p class="review-thanks">네이버지도 예약(카드결제·네이버페이)으로 이용하신 분들은 네이버지도에도 솔직한 후기를 남겨주시면 큰 힘이 돼요.</p>
+      <p class="review-thanks"><span class="rt-pin" aria-hidden="true">📍</span><span><b>네이버지도 예약</b>(카드결제·네이버페이)으로 이용하신 분들은 <b>네이버지도에도 솔직한 후기</b>를 남겨주시면 큰 힘이 돼요.</span></p>
     </div>
   </section>
 
@@ -1218,13 +1251,12 @@ footer {
   <section id="apply">
     <div class="sec-head">
       <p class="sec-kicker">신청서 작성하러 가기</p>
-      <h2 class="sec-title">사연을 들려주세요</h2>
     </div>
 
     <a class="btn btn-sample" href="https://naver.me/5ajYfvNT" target="_blank" rel="noopener">📮 신청서 작성하기</a>
     <p class="hint">네이버 폼이 새 창에서 열려요.</p>
 
-    <h3 class="sub-title">결제 수단 3가지</h3>
+    <h3 class="sub-title">결제 수단</h3>
     <div class="pay">
       <div class="pay-item">
         <p class="pay-label">계좌이체</p>
