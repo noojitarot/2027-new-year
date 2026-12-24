@@ -204,37 +204,6 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   color: var(--ink-soft);
   text-align: center;
 }
-.preview-link {
-  display: block;
-  margin-top: 16px;
-  text-decoration: none;
-}
-.preview-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-.preview-strip figure { margin: 0; }
-.preview-strip img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 39 / 60;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 12px;
-  border: 1px solid rgba(180, 116, 109, 0.4);
-  box-shadow: 0 6px 14px rgba(90, 70, 55, 0.12);
-  background: #EFE6D5;
-}
-.preview-strip figcaption {
-  margin-top: 6px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-}
 
 /* ---------- sections ---------- */
 section { margin-top: 46px; }
@@ -1247,14 +1216,6 @@ footer {
 
     <div class="sample-cta">
       <a class="btn btn-sample" href="./sample/">누룽지 님의 2027년 샘플 편지 먼저 열어보기 →</a>
-      <p class="hint">커튼을 열고 봉투를 열면, 실제 레터와 같은 무대가 펼쳐져요.</p>
-      <a class="preview-link" href="./sample/" aria-label="2027 샘플 편지 열어보기">
-        <div class="preview-strip">
-          <figure><img src="assets/preview-1-curtain.webp" alt="샘플 편지 첫 화면 — 커튼" loading="lazy" width="560" height="1212"><figcaption>커튼 열기</figcaption></figure>
-          <figure><img src="assets/preview-2-stage.webp" alt="샘플 편지 — 무대와 봉투" loading="lazy" width="560" height="1212"><figcaption>봉투 열기</figcaption></figure>
-          <figure><img src="assets/preview-3-letter.webp" alt="샘플 편지 — 편지 본문" loading="lazy" width="560" height="1212"><figcaption>편지 읽기</figcaption></figure>
-        </div>
-      </a>
     </div>
   </header>
 
