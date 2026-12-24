@@ -388,19 +388,25 @@ section { margin-top: 46px; }
   box-shadow: 0 3px 8px rgba(70, 56, 40, 0.24);
   pointer-events: none;
 }
-.note-kit .note-patch { transform: rotate(-5deg); }
+/* 새해 키트 카드: 양 패치·바깥 테두리/점선 스티치 없이 담백한 종이 카드만 */
+.note-kit {
+  padding: 22px 16px 18px;
+  border: 0;
+  outline: 0;
+}
 .note > p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: var(--ink); }
 .note > p:last-child { margin-bottom: 0; }
 .kit-photo {
-  margin: 2px 0 14px;
+  margin: 0 0 14px;
 }
 .kit-photo img {
   display: block;
   width: 100%;
-  max-width: 300px;
+  max-width: 180px;
   height: auto;
   margin: 0 auto;
-  filter: drop-shadow(0 10px 16px rgba(90, 70, 55, 0.16));
+  opacity: 0.9;
+  filter: brightness(1.04) contrast(0.94);
 }
 .note-kit .kit-card-line {
   margin-top: 4px;
@@ -433,7 +439,6 @@ section { margin-top: 46px; }
   color: var(--wine-ink);
   text-align: center;
 }
-.note-event em { font-style: normal; font-weight: 700; color: var(--rose-ink); white-space: nowrap; }
 .review-steps {
   list-style: none;
   margin: 14px 0 0;
@@ -455,11 +460,10 @@ section { margin-top: 46px; }
   color: var(--green-deep);
 }
 .review-steps p { margin: 0; font-size: 14px; line-height: 1.68; color: var(--ink); }
-.review-steps p b { color: var(--rose-ink); }
 .review-steps .review-share {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed rgba(168, 93, 102, 0.3);
+  border-top: 1px solid rgba(168, 93, 102, 0.2);
   font-size: 12.5px;
   line-height: 1.62;
   color: var(--ink-soft);
@@ -471,43 +475,24 @@ section { margin-top: 46px; }
   margin: 14px 0 0;
   padding: 11px 12px 11px 11px;
   border-radius: 13px;
-  background: rgba(180, 116, 109, 0.16);
-  border: 1.5px dashed rgba(168, 93, 102, 0.62);
-  font-size: 14.5px;
-  font-weight: 600;
+  background: rgba(180, 116, 109, 0.1);
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.62;
   letter-spacing: -0.01em;
-  color: var(--wine-ink);
+  color: var(--ink);
   text-align: left;
 }
 .note-event > .review-thanks .rt-pin {
   flex: 0 0 auto;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
-}
-.note-event > .review-thanks b {
-  font-weight: 800;
-  color: var(--green-ink);
 }
 
 /* ---------- process ---------- */
-.quote {
-  margin: 0;
-  padding: 16px 16px 15px;
-  border-radius: 16px;
-  border: 1.5px dashed rgba(168, 93, 102, 0.55);
-  background: rgba(255, 253, 247, 0.78);
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.72;
-  letter-spacing: -0.01em;
-  color: var(--green-ink);
-  text-align: center;
-}
-.quote strong { color: var(--rose-ink); font-weight: 700; }
 .steps {
   list-style: none;
-  margin: 16px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 10px;
@@ -606,30 +591,27 @@ section { margin-top: 46px; }
 }
 
 /* ---------- open chat (누지타로 4번 채널) links ---------- */
+/* 채널 이름은 일반 본문과 같은 톤으로 — 굵기·컬러·밑줄 강조 없이 */
 .chat-link {
-  color: var(--green-ink);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-style: dashed;
-  text-decoration-color: rgba(168, 93, 102, 0.62);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
 }
 .chat-link:active { opacity: 0.7; }
 .chat-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  width: 100%;
   min-height: 42px;
-  margin-top: 11px;
+  margin-top: 12px;
   padding: 9px 15px;
   border-radius: 12px;
-  border: 1.5px dashed rgba(168, 93, 102, 0.62);
+  border: 1px solid rgba(168, 93, 102, 0.42);
   background: rgba(255, 252, 246, 0.94);
-  box-shadow: 0 4px 10px rgba(90, 70, 55, 0.08);
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.01em;
   color: var(--green-deep);
@@ -646,10 +628,7 @@ section { margin-top: 46px; }
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--green-deep);
-  text-decoration: underline;
-  text-decoration-style: dashed;
-  text-decoration-color: rgba(168, 93, 102, 0.55);
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 .foot-contact a:active { opacity: 0.7; }
 
@@ -757,7 +736,7 @@ footer {
 /* ---------- 2024 real reviews carousel (heritage / trust) ---------- */
 .reviews {
   margin-top: 26px;
-  padding: 20px 13px 15px;
+  padding: 17px 11px 13px;
   border-radius: 18px;
   border: 1px solid rgba(180, 116, 109, 0.42);
   outline: 1.5px dashed rgba(180, 116, 109, 0.34);
@@ -773,12 +752,12 @@ footer {
   position: relative;
   display: inline-block;
   max-width: 100%;
-  margin: 0 0 10px;
-  padding: 5px 12px 5px 23px;
-  border-radius: 12px;
+  margin: 0 0 8px;
+  padding: 4px 10px 4px 21px;
+  border-radius: 11px;
   background: rgba(168, 93, 102, 0.12);
   border: 1px solid rgba(168, 93, 102, 0.4);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.55;
   letter-spacing: 0.005em;
@@ -789,38 +768,38 @@ footer {
 .rev-badge::before {
   content: '';
   position: absolute;
-  left: 11px;
-  top: 11px;
-  width: 6px;
-  height: 6px;
+  left: 10px;
+  top: 10px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--green);
 }
 .rev-title {
   margin: 0;
-  font-size: clamp(19px, 5.2vw, 22px);
+  font-size: clamp(17.5px, 4.8vw, 20px);
   font-weight: 800;
   line-height: 1.42;
   letter-spacing: -0.02em;
   color: var(--wine-ink);
 }
 .rev-sub {
-  margin: 6px 0 0;
-  font-size: 13.5px;
-  line-height: 1.66;
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 .rev-sub strong { font-weight: 700; color: var(--green-deep); }
 
-.rev-carousel { margin-top: 18px; }
+.rev-carousel { margin-top: 14px; }
 .rev-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .rev-track {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   margin: 0 -1px;
-  padding: 2px 1px 13px;
+  padding: 2px 1px 11px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -834,11 +813,11 @@ footer {
 
 /* review card — Naver SmartStore review style: plain white card, grey avatar, red stars */
 .rev-card {
-  flex: 0 0 calc(100% - 22px);
+  flex: 0 0 calc(100% - 26px);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  padding: 16px 16px 14px;
+  padding: 13px 13px 11px;
   border-radius: 10px;
   border: 1px solid #E9E9E9;
   background: #FFFFFF;
@@ -847,36 +826,36 @@ footer {
 .rev-top {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 .rev-avatar {
   flex: 0 0 auto;
   display: block;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   overflow: hidden;
   background: #E3E3E3;
 }
 .rev-avatar svg { display: block; width: 100%; height: 100%; }
-.rev-meta { flex: 1 1 auto; min-width: 0; padding-top: 1px; }
+.rev-meta { flex: 1 1 auto; min-width: 0; padding-top: 0; }
 .rev-stars {
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 16px;
+  height: 14px;
   margin: 0;
   line-height: 1;
 }
 .rev-star {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   fill: #E0313A;
 }
 .rev-stars .score {
   margin-left: 4px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
@@ -887,18 +866,18 @@ footer {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  margin: 5px 0 0;
-  font-size: 12px;
+  margin: 4px 0 0;
+  font-size: 11px;
   line-height: 1.4;
   color: #A0A0A0;
 }
 .rev-id { font-weight: 500; color: #9A9A9A; }
-.rev-sep { color: #C6C6C6; font-size: 10px; }
-.rev-date { font-size: 12px; color: #A0A0A0; }
+.rev-sep { color: #C6C6C6; font-size: 9px; }
+.rev-date { font-size: 11px; color: #A0A0A0; }
 .rev-text {
-  margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 1.72;
+  margin: 9px 0 0;
+  font-size: 13.5px;
+  line-height: 1.66;
   letter-spacing: -0.008em;
   color: #222222;
   word-break: keep-all;
@@ -908,10 +887,10 @@ footer {
   align-items: center;
   gap: 8px;
   width: 100%;
-  margin: 14px 0 0;
-  padding-top: 10px;
+  margin: 10px 0 0;
+  padding-top: 8px;
   border-top: 1px solid #F0F0F0;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.015em;
@@ -922,14 +901,14 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 1px;
   padding: 0 2px;
 }
 .rev-arrow {
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   padding: 0 0 3px;
@@ -938,7 +917,7 @@ footer {
   background: rgba(255, 252, 246, 0.94);
   color: var(--green-deep);
   font-family: 'Pretendard', -apple-system, sans-serif;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
@@ -950,8 +929,8 @@ footer {
 .rev-dots { display: flex; align-items: center; }
 .rev-dot {
   position: relative;
-  width: 20px;
-  height: 26px;
+  width: 18px;
+  height: 22px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -963,22 +942,22 @@ footer {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   transform: translate(-50%, -50%);
   border-radius: 999px;
   border: 1px solid rgba(180, 116, 109, 0.65);
   background: transparent;
   transition: width 0.2s ease, background 0.2s ease;
 }
-.rev-dot[aria-current="true"]::before { width: 17px; background: var(--rose); border-color: var(--rose); }
-.rev-count { margin-left: 2px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-soft); }
+.rev-dot[aria-current="true"]::before { width: 15px; background: var(--rose); border-color: var(--rose); }
+.rev-count { margin-left: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-soft); }
 .rev-count b { font-weight: 800; color: var(--wine-ink); }
 
 .rev-note {
-  margin: 7px 2px 0;
-  font-size: 12px;
-  line-height: 1.62;
+  margin: 6px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
@@ -1028,7 +1007,7 @@ footer {
         <span class="v-no" aria-hidden="true">03</span>
         <div>
           <h2>히든 메시지</h2>
-          <p>소원에 맞춰 펼쳐본 비밀 메시지가 편지 속에 함께 찾아가요.</p>
+          <p>소원에 맞춰 펼쳐본 비밀 메시지가<br class="m-br">담겨 있어요.</p>
         </div>
       </li>
     </ul>
@@ -1054,7 +1033,7 @@ footer {
       <ul class="plan-list">
         <li>2027년 전반운</li>
         <li>궁금한 분야 택2</li>
-        <li>소원 히든 메시지</li>
+        <li>히든 메시지</li>
         <li>전용 링크 &amp; PDF 소장</li>
       </ul>
     </article>
@@ -1081,12 +1060,11 @@ footer {
       <h2 class="sec-title">새해 키트 실물 우편</h2>
     </div>
     <div class="note note-kit">
-      <img class="note-patch" src="assets/patch-lamb.webp" alt="" width="96" height="96" aria-hidden="true">
       <figure class="kit-photo">
         <img src="assets/kit-cutout.webp" alt="새해 키트 실물 구성 — 인쇄된 신년운세 편지, 손편지, 만다라트 엽서, 오라 스티커, 네잎클로버 코팅지, 플레이리스트 QR코드" loading="lazy" width="820" height="741">
       </figure>
-      <p>인쇄된 신년운세 편지(가독성 좋은 줄글 본)와 누지의 손편지, 그리고 새해를 함께 열어갈 소소한 지류 선물들이 담겨 있어요.</p>
-      <p class="kit-card-line">카드 사진은 전용 링크에서 함께 보실 수 있어요.</p>
+      <p>인쇄된 신년운세 편지(가독성을 고려한 줄글 본)와 누지의 손편지, 그리고 새해를 함께 열어갈 소소한 지류 선물들이 담겨 있어요.</p>
+      <p class="kit-card-line">카드 사진은 전용 링크에서만 보실 수 있어요.</p>
     </div>
   </section>
 
@@ -1182,16 +1160,16 @@ footer {
       <img class="note-patch" src="assets/patch-clover.webp" alt="" width="108" height="108" aria-hidden="true">
       <p class="kicker">후기 이벤트</p>
       <h2>새해에 필요한 마인드셋</h2>
-      <p><strong>은색 하트 스크래치 카드</strong>는 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 <em>타로 카드</em>가 나오고 뒤집으면 책갈피처럼 쓴&nbsp;마인드셋&nbsp;문장이&nbsp;나타나요.</p>
+      <p>은색 하트 스크래치 카드는 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 소감을 남겨주신 분께 열어드려요. 은색 하트를 손가락으로 문질러 긁으면 타로 카드가 나오고 뒤집으면 책갈피처럼 쓴 마인드셋 문장이 나타나요.</p>
       <ol class="review-steps">
         <li>
           <strong>마인드셋 카드 여는 방법</strong>
           <p>결제 수단 상관없이 편지를 읽으신 뒤 오픈채팅 <a class="chat-link" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">'누지타로 4번 채널'</a>로 솔직한 소감을 보내주시면 누지가 확인 즉시 마인드셋 카드를&nbsp;열어드려요.</p>
-          <a class="chat-btn" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 '누지타로 4번 채널' 바로가기&nbsp;→</a>
+          <a class="chat-btn" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 바로가기 →</a>
           <p class="review-share">보내주신 소감은 성함·닉네임 등 개인정보를 가린 뒤<br class="m-br">소개페이지 후기로 함께 소개될 수 있어요.</p>
         </li>
       </ol>
-      <p class="review-thanks"><span class="rt-pin" aria-hidden="true">📍</span><span><b>네이버지도 예약</b>(카드결제·네이버페이)으로 이용하신 분들은 <b>네이버지도에도 솔직한&nbsp;후기</b>를 남겨주시면 큰 힘이 돼요.</span></p>
+      <p class="review-thanks"><span class="rt-pin" aria-hidden="true">📍</span><span>네이버지도 예약(카드결제·네이버페이)으로 이용하신 분들은 네이버지도에도 솔직한 후기를 남겨주시면 큰 힘이 돼요.</span></p>
     </div>
   </section>
 
@@ -1202,8 +1180,6 @@ footer {
     <div class="sec-head">
       <h2 class="sec-title">이렇게 진행돼요</h2>
     </div>
-
-    <blockquote class="quote">꼼꼼한 퀄리티를 위해 <strong>하루 세 분 한정 예약</strong>으로 진행합니다. 당일 순서가 차면<br class="m-br"> 다음 날 순서로 바로 이어서 배정되니<br class="m-br"> 편하게 신청해 주세요.</blockquote>
 
     <ol class="steps">
       <li>
@@ -1224,7 +1200,7 @@ footer {
         <span class="step-no" aria-hidden="true">3</span>
         <div>
           <h3>확인 후 3~5일 이내 전용 링크</h3>
-          <p>전용 링크로 편지가 도착해요. 새해&nbsp;키트&nbsp;실물&nbsp;우편은 우편 영업일 기준 5일&nbsp;내 발송되고 15분&nbsp;상담권은 오픈채팅 '누지타로&nbsp;4번&nbsp;채널'로&nbsp;예약해요.</p>
+          <p>전달주신 카톡 아이디 또는 문자로 전용 링크가 전송돼요. 새해 키트 실물 우편은 우체국 영업일 기준 5일 내 발송됩니다. 15분 상담권은 오픈채팅 또는 네이버 톡톡으로 문의해 주세요.</p>
         </div>
       </li>
     </ol>
@@ -1309,7 +1285,7 @@ footer {
 
   <footer>
     <p class="foot-brand">nooji tarot · 2027 정미년 신년종합운세 디테일 레터</p>
-    <p class="foot-contact"><a href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">문의 · 오픈채팅 누지타로 4번 채널 →</a></p>
+    <p class="foot-contact"><a href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">문의 · 오픈채팅 바로가기 →</a></p>
   </footer>
 
 </main>
@@ -1433,7 +1409,20 @@ footer {
     if (active >= 0) track.scrollTo({ left: targetLeft(active), behavior: 'auto' });
   });
 
-  setActive(0);
+  /* always open on the first review (1 / 5 · jj****) — some mobile browsers restore
+     or snap a horizontal scroller to a middle card on load; pin it back to card 0 */
+  function resetToStart() {
+    var prevBehavior = track.style.scrollBehavior;
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = 0;
+    track.style.scrollBehavior = prevBehavior;
+    setActive(0);
+  }
+  active = -1;
+  resetToStart();
+  requestAnimationFrame(resetToStart);
+  window.addEventListener('load', resetToStart);
+  window.addEventListener('pageshow', resetToStart);
 })();
 
 </script>
