@@ -141,6 +141,11 @@ h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
   padding: 16px 2px 15px;
   border-bottom: 1.5px dashed var(--line-green);
 }
+/* the last item flows straight into the sample button — no closing dashed rule above it */
+.values li:last-child {
+  padding-bottom: 4px;
+  border-bottom: 0;
+}
 .v-no {
   flex: 0 0 auto;
   padding-top: 4px;
