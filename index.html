@@ -13,9 +13,6 @@
 <meta property="og:description" content="커튼을 열고 봉투를 열면 펼쳐지는 2027 신년 레터. 샘플 편지 먼저 열어보고 신청하세요.">
 <meta property="og:url" content="https://noojitarot.github.io/2027-new-year/">
 <meta property="og:image" content="https://noojitarot.github.io/2027-new-year/assets/preview-2-stage.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* ------------------------------------------------------------------
@@ -25,9 +22,14 @@
    2027 정미년은 불의 해 — every title (h1/h2/h3, FAQ questions, closing line)
    is warm wine (#7D2E3B / #8A3340); green stays only as a supporting accent
    (patchwork band, embroidery patches, buttons, borders).
-   Type: Pretendard for everything that is read; Hahmlet only on the big
-   decorative title and the closing line.
+   Type: Pretendard for everything that is read; MaruBuri (NAVER, local
+   woff2 in assets/fonts/) on titles (h1-h4, FAQ questions) and closing line.
    ------------------------------------------------------------------ */
+/* ---------- title font: NAVER MaruBuri (local woff2, no external CDN) ---------- */
+@font-face { font-family: 'MaruBuri'; src: url('assets/fonts/MaruBuri-Regular.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MaruBuri'; src: url('assets/fonts/MaruBuri-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MaruBuri'; src: url('assets/fonts/MaruBuri-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+
 :root {
   --cream: #FAF4E9;
   --paper: #FFFCF6;
@@ -110,7 +112,7 @@ body {
 }
 h1.hero-title {
   margin: 8px 0 20px;
-  font-family: 'Hahmlet', serif;
+  font-family: 'MaruBuri', serif;
   font-weight: 600;
   font-size: clamp(26px, 7.6vw, 33px);
   line-height: 1.44;
@@ -121,6 +123,7 @@ h1.hero-title em {
   font-style: normal;
   color: var(--wine-soft);
 }
+h2, h3, h4, .faq summary { font-family: 'MaruBuri', serif; }
 .story {
   text-align: left;
   padding: 2px 2px 0;
@@ -699,7 +702,7 @@ section { margin-top: 46px; }
 .final { text-align: center; }
 .final-line {
   margin: 0 0 16px;
-  font-family: 'Hahmlet', serif;
+  font-family: 'MaruBuri', serif;
   font-size: 19px;
   font-weight: 500;
   line-height: 1.62;
