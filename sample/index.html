@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>누지타로 신년운세 종이무대</title>
+<title>누지타로 신년종합운세</title>
+<meta name="description" content="누룽지 님의 2027 정미년 신년종합운세 샘플 편지. 2027년 월별 운세와 마인드셋 카드까지 담은 디지털 레터예요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nooji tarot">
+<meta property="og:title" content="누지타로 신년종합운세">
+<meta property="og:description" content="커튼을 열고 봉투를 열면 펼쳐지는 2027 신년종합운세 샘플 레터.">
+<meta property="og:url" content="https://noojitarot.github.io/2027-new-year/sample/">
+<meta property="og:image" content="https://noojitarot.github.io/2027-new-year/assets/preview-3-letter.webp">
 <script>
 /* Time-of-day backdrop in five stages (by the visitor's device clock):
    dawn 04:00-05:59 · morning 06:00-09:59 · day 10:00-15:59 · sunset 16:00-17:59 · night 18:00-03:59.
@@ -82,14 +89,15 @@
   font-style: italic;
   font-display: swap;
 }
-/* Bookmark back of the 06 mindset heart card: Nanum Myeongjo (SIL Open Font License).
-   Shipped as local files so the card reads the same in the mini-app (no network) and on the web.
-   The woff files did not load in the iOS mini-app webview, so the font is shipped as the Google
-   Fonts TTF (NanumMyeongjo-Bold.ttf, 3.07MB, same format('truetype') as Cormorant Garamond).
-   IMPORTANT (iOS): AppleMyungjo only ships a 400 face — asking it for 700 makes iOS fall back to
-   AppleSDGothicNeo (gothic). Keep .bookmark-line / .locked-title at font-weight 400: the 400
-   face below maps to our Bold TTF (still Nanum Myeongjo); if the TTF ever fails to load, iOS
-   lands on the 400 face of AppleMyungjo instead of gothic. */
+/* Bookmark back of the 06 mindset heart card, and the locked-heart title.
+   In the iOS mini-app only the app's built-in font names (Hahmlet / Pretendard …) render;
+   local Hangul font files (woff / woff2 / ttf) do not load there, so Nanum Myeongjo was
+   falling back to the system gothic. Both selectors therefore ask for 'Hahmlet' first —
+   the serif the rest of this letter already renders in inside the mini-app.
+   On the open web (GitHub Pages, Safari / Chrome) 'Hahmlet' is not installed, so the next
+   family, Nanum Myeongjo (SIL Open Font License, shipped as the Google Fonts TTF below),
+   takes over and the card keeps its Myeongjo look there. Keep font-weight 400-500: the
+   400 / 700 faces below both point at the Bold TTF. */
 @font-face {
   font-family: 'Nanum Myeongjo';
   src: url('NanumMyeongjo-Bold.ttf') format('truetype');
@@ -1517,10 +1525,10 @@ body[data-view="letter"] .letter-view {
 .bookmark-line {
   margin: 0;
   max-width: 100%;
-  font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Batang', serif;
+  font-family: 'Hahmlet', 'MaruBuri', 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Batang', serif;
   font-size: 10.9px;
   font-size: clamp(8.4px, 3.62cqw, 12.8px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.64;
   letter-spacing: -0.02em;
   color: #FAF3E8;
@@ -1572,10 +1580,10 @@ body[data-view="letter"] .letter-view {
 .lock-icon { width: 24px; width: clamp(24px, 8.4cqw, 34px); height: auto; color: #8C7A66; margin-bottom: 2px; }
 .locked-title {
   margin: 0;
-  font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Batang', serif;
+  font-family: 'Hahmlet', 'MaruBuri', 'Gowun Batang', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', 'Batang', serif;
   font-size: 11px;
   font-size: clamp(10px, 3.5cqw, 13.5px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.6;
   letter-spacing: -0.02em;
   color: #54463C;
@@ -1583,40 +1591,53 @@ body[data-view="letter"] .letter-view {
 }
 .locked-guide {
   margin-top: 14px;
-  padding: 14px 14px 13px;
+  padding: 15px 14px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(76, 125, 91, 0.34);
-  background: rgba(255, 253, 248, 0.86);
-  text-align: left;
+  border: 1px solid rgba(180, 116, 109, 0.34);
+  background: rgba(255, 253, 248, 0.9);
+  text-align: center;
 }
-.locked-lead { margin: 0 0 9px; font-size: 13.5px; line-height: 1.65; color: #3E2B2C; }
-.locked-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.locked-steps li { display: grid; gap: 1px; padding: 9px 10px; border-radius: 10px; background: rgba(237, 243, 234, 0.66); border: 1px solid rgba(76, 125, 91, 0.22); }
-.locked-steps strong { font-size: 12.5px; font-weight: 700; color: #38654C; }
-.locked-steps span { font-size: 13px; line-height: 1.6; color: #4A3632; }
-.locked-steps b { font-weight: 700; color: #96534D; }
+.locked-lead {
+  margin: 0 0 12px;
+  font-family: 'Hahmlet', serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: 0.005em;
+  color: #3E2B2C;
+  word-break: keep-all;
+}
+.locked-lead b { font-weight: 600; color: #96534D; }
+.locked-links { display: grid; gap: 8px; }
 .locked-link {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 1px 0 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
   font-family: 'Hahmlet', serif;
   font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: #38654C;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
   text-decoration: none;
-  border-bottom: 1px solid rgba(76, 125, 91, 0.55);
+  word-break: keep-all;
+  transition: transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.locked-link:active { opacity: 0.7; }
-.locked-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 16px;
-  margin-top: 6px;
+.locked-link:active { transform: scale(0.97); }
+.locked-link-kakao {
+  background: var(--burgundy);
+  color: #FFFDF8;
+  box-shadow: 0 6px 14px rgba(110, 35, 43, 0.18);
 }
-.locked-links .locked-link { margin-top: 4px; }
-.locked-link-kakao { color: #96534D; border-bottom-color: rgba(150, 83, 77, 0.55); font-weight: 700; }
+.locked-link-naver {
+  background: rgba(255, 253, 249, 0.9);
+  color: var(--burgundy);
+  border: 1px solid rgba(110, 35, 43, 0.28);
+}
 /* the same message is only read by the PDF keepsake / print view, not shown twice on screen */
 .mindset-reading { display: none; }
 .mindset-locked-note { display: none; }
@@ -1817,7 +1838,7 @@ body[data-view="letter"] .letter-view {
 
 <!-- ==================== STAGE VIEW ==================== -->
 <main class="stage-frame" id="stageFrame">
-  <section class="scene" id="scene" aria-label="누지타로 2027 신년운세 종이무대">
+  <section class="scene" id="scene" aria-label="누지타로 2027 신년종합운세">
 
     <!-- stage backdrop is the CSS background of .scene -->
 
@@ -2059,7 +2080,7 @@ body[data-view="letter"] .letter-view {
             <h2 class="chapter-title">2027년 월별 운세</h2>
           </div>
         </div>
-        <p class="chapter-summary summary-green">새해 키트 실물 우편 수령 시에만 함께 제공되는 열두 달 흐름 리딩이에요 📮</p>
+        <p class="chapter-summary summary-green">새해 키트에만 제공되는 열두 달 흐름이에요 📮</p>
         <figure class="chapter-photo">
           <div class="photo-frame">
             <img class="photo-real" src="photo-04.webp" alt="2027년 월별 운세 타로 카드 12장" width="1200" height="900">
@@ -2122,7 +2143,6 @@ body[data-view="letter"] .letter-view {
             <h2 class="chapter-title">2027을 대하는 나의 마인드셋</h2>
           </div>
         </div>
-        <p class="chapter-summary summary-green">오픈채팅 '누지타로 4번 채널'에 소감을 남겨주신 분께 열어드리는 마인드셋 카드예요</p>
         <figure class="chapter-photo mindset-card-wrap">
           <div class="flip-scene" id="mindsetScene">
             <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
@@ -2150,18 +2170,18 @@ body[data-view="letter"] .letter-view {
                 <rect x="4.8" y="10.3" width="14.4" height="10" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
                 <circle cx="12" cy="15.2" r="1.5" fill="currentColor"/>
               </svg>
-              <p class="locked-title">오픈채팅 '누지타로 4번 채널'에<br>소감을 남겨주시면</p>
+              <p class="locked-title">후기 남기고<br>히든 메시지 읽기</p>
             </div>
             <div class="locked-guide">
-              <p class="locked-lead">누지 확인 후 바로 열어드려요.</p>
+              <p class="locked-lead">오픈채팅에 <b>소감</b>을 남기거나 네이버지도에 <b>후기</b>를 남겨주시면, 누지가 확인 후 카드를 바로 열어드려요.</p>
               <div class="locked-links">
-                <a class="locked-link" href="https://noojitarot.github.io/2027-new-year/#review" target="_blank" rel="noopener">오픈채팅 참여 안내 보기</a>
-                <a class="locked-link locked-link-kakao" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">누지타로 4번 채널 바로가기 →</a>
+                <a class="locked-link locked-link-kakao" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 '누지타로 4번 채널' 가기 →</a>
+                <a class="locked-link locked-link-naver" href="https://naver.me/FfsTJorb" target="_blank" rel="noopener">네이버지도 후기 남기러 가기 →</a>
               </div>
             </div>
           </div>
         </figure>
-        <p class="mindset-locked-note">오픈채팅 '누지타로 4번 채널'에 소감을 남겨주시면 열리는 카드예요. 누지 확인 후 바로 열어드려요.</p>
+        <p class="mindset-locked-note">오픈채팅에 소감을 남기거나 네이버지도에 후기를 남겨주시면 열리는 카드예요. 누지가 확인 후 바로 열어드려요.</p>
         <!-- PDF keepsake / print: the mindset message is printed right under the 9 of Cups photo -->
         <div class="chapter-reading mindset-reading" id="mindsetReading">
           <p>새해에는 지금까지 잘 해왔고, 앞으로도 잘 해낼 거라는 마음으로 스스로를 믿는 것이 가장 중요해요.</p>
@@ -2196,8 +2216,8 @@ body[data-view="letter"] .letter-view {
      Sample (누룽지 님): REVIEW_UNLOCKED = true → anyone can scratch / flip the heart card.
      A real guest whose open-chat 소감 is not confirmed yet: set REVIEW_UNLOCKED = false
      (or add ?locked=1 to their link while testing) → the card shows the soft-locked heart,
-     how to send 소감 in the open chat, and the '오픈채팅 참여 안내 보기' link
-     (→ guide page #review section). */
+     how to leave a 소감 in the open chat or a 후기 on NAVER Map, and the two buttons
+     (open chat '누지타로 4번 채널' / NAVER Map review). */
   (function applyGuestName() {
     var g1el = document.getElementById('guestName');
     if (g1el) g1el.textContent = GUEST_NAME;
@@ -3088,7 +3108,7 @@ body[data-view="letter"] .letter-view {
     var url = URL.createObjectURL(pdfBlob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = '누지타로_2027_신년운세_종이무대.pdf';
+    a.download = '누지타로_2027_신년종합운세.pdf';
     document.body.appendChild(a);
     a.click();
     a.remove();
