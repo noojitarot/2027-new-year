@@ -52,7 +52,7 @@
   vertical folds (their wavy inner edges gather softly toward the sides when opened), a warm
   champagne rose-gold foil star garland swag (rose-champagne foil that matches the indian-pink
   logo and tartan rug) across the clean white wall with a dusty indian-pink
-  Ballet-script "nooji tarot" + rose "2027 New Year Fortune" logo image (title-logo.png,
+  Ballet-script "nooji tarot" + rose "2027 New Year Fortune" logo image (title-logo.webp,
   rendered with the free Google Fonts 'Ballet' as a picture so it never depends on web fonts)
   sitting right on the wall, a wall-hugging half-moon
   (semi-circular) oak console table with all four legs level on the floor (no shadow behind)
@@ -84,31 +84,17 @@
 }
 @font-face {
   font-family: 'Cormorant Garamond';
-  src: url('CormorantGaramond-Italic.ttf') format('truetype');
+  /* woff2 is what the web loads (140 KB); .woff is for the iOS mini-app bundle, which skips
+     .woff2; the .ttf stays as the last fallback. */
+  src: url('CormorantGaramond-Italic.woff2') format('woff2'),
+       url('CormorantGaramond-Italic.woff') format('woff'),
+       url('CormorantGaramond-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
-/* Nanum Myeongjo (SIL Open Font License, shipped as the Google Fonts TTF below) is no longer
-   asked for by the bookmark back or the locked-heart title: both now use the letter's one title
-   serif stack 'MaruBuri', 'Hahmlet', serif (MaruBuri loads from the bundled woff2 / woff;
-   Hahmlet is the mini-app's built-in fallback). The two faces stay declared below so older
-   copies of this page keep their look. Keep font-weight 400-500: the 400 / 700 faces below
-   both point at the Bold TTF. */
-@font-face {
-  font-family: 'Nanum Myeongjo';
-  src: url('NanumMyeongjo-Bold.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nanum Myeongjo';
-  src: url('NanumMyeongjo-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Nanum Myeongjo (3.0 MB TTF) was removed: no rule asks for it any more (the bookmark back and
+   the locked-heart title use the 'MaruBuri', 'Hahmlet', serif stack). */
 /* Title / subtitle serif lettering (salutation "누룽지 님께", 01~06 chapter titles, one-line
    summaries, month sub-headings, bookmark back, locked-heart title, signature): these stacks
    ask for 'MaruBuri' first — NAVER's MaruBuri (the same font set as the intro page, SIL Open
@@ -201,7 +187,7 @@ body[data-view="letter"] .stage-frame {
 body[data-view="letter"] {
   background:
     linear-gradient(175deg, rgba(240, 232, 220, 0.90) 0%, rgba(229, 217, 200, 0.94) 100%),
-    url('paper-tex.jpg') center / cover repeat;
+    url('paper-tex.webp') center / cover repeat;
   padding: max(22px, env(safe-area-inset-top)) 16px max(30px, env(safe-area-inset-bottom));
 }
 
@@ -220,7 +206,7 @@ body[data-view="letter"] {
   content: '';
   position: absolute;
   inset: -6%;
-  background: #CBBBA8 url('curtain-left.png') center / cover no-repeat;
+  background: #CBBBA8 url('curtain-left.webp') center / cover no-repeat;
   filter: blur(26px) brightness(0.95) saturate(0.9);
   transform: scale(1.18);
   opacity: 0.95;
@@ -244,7 +230,7 @@ body[data-view="letter"] {
   width: min(100%, 520px, calc(100dvh * 0.5625));
   aspect-ratio: 9 / 16;
   flex: 0 0 auto;
-  background: #F4F2EC url('stage-bg-day.jpg') center / 100% 100% no-repeat;
+  background: #F4F2EC url('stage-bg-day.webp') center / 100% 100% no-repeat;
   overflow: hidden;
   box-shadow: 0 18px 52px rgba(74, 44, 26, 0.35), 0 0 0 1px rgba(150, 102, 66, 0.25);
   transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
@@ -253,11 +239,11 @@ body[data-view="letter"] {
 }
 /* five-stage time-of-day snowy backdrops (all 756x1344, same window / wall / floor / rug pixels;
    only the view through the glass and the light around the window change) */
-html[data-tod="dawn"] .scene { background-image: url('stage-bg-dawn.jpg'); }
-html[data-tod="morning"] .scene { background-image: url('stage-bg-morning.jpg'); }
-html[data-tod="sunset"] .scene { background-image: url('stage-bg-sunset.jpg'); }
+html[data-tod="dawn"] .scene { background-image: url('stage-bg-dawn.webp'); }
+html[data-tod="morning"] .scene { background-image: url('stage-bg-morning.webp'); }
+html[data-tod="sunset"] .scene { background-image: url('stage-bg-sunset.webp'); }
 html[data-tod="night"] .scene {
-  background-image: url('stage-bg-night.jpg');
+  background-image: url('stage-bg-night.webp');
   background-color: #F7F5F0;
 }
 
@@ -425,7 +411,7 @@ html[data-tod="sunset"] .sky-wash {
 }
 .curtain-right img { transform-origin: top right; }
 /* The hand-embroidered four-leaf clover on the right curtain is its own picture, laid exactly
-   where it sits in curtain-right.png (600x1054): at left 419.33 / top 280.67, 69.67 x 94.33.
+   where it sits in curtain-right.webp (600x1054): at left 419.33 / top 280.67, 69.67 x 94.33.
    The curtain PNG has to fill a panel that is 68% of the 9:16 stage (rendered 0.3825 w/h vs
    its natural 0.5693), so the browser stretches the cloth ~1.49x vertically — fine for the
    drape, but a round clover would be drawn as a tall ellipse. As a separate <img> with
@@ -475,7 +461,7 @@ html[data-tod="sunset"] .sky-wash {
 .scene.open .curtain-shadow { opacity: 0.22; }
 
 /* ---------- Small oval lace doily tag: tap to open the curtain ----------
-   The first-screen tag is back to 수인님's own small oval lace doily (doily-tag.png, 1268x983):
+   The first-screen tag is back to 수인님's own small oval lace doily (doily-tag.webp, 626x485 (downscaled from 1268x983)):
    warm vintage-cream cotton with a delicate lace-punched edge (the curtain folds show softly
    through the lace holes), no eyelet hole and no hanging string. The centre cream ellipse is
    opaque so the two small lines inside stay crisp and legible; a very soft natural shadow is
@@ -483,7 +469,7 @@ html[data-tod="sunset"] .sky-wash {
    Left 51.85%: the doily's centre sits on the same vertical line as the curtain's centre seam
    (≈51.8–52.0% of the stage width) and the bow knot above it. Sized small and tight
    (width 45.5%), bottom 11% like the original doily tag.
-   Inside the solid cream ellipse (measured on doily-tag.png: x 23.0–76.8% at its widest,
+   Inside the solid cream ellipse (measured on the original doily-tag (same proportions): x 23.0–76.8% at its widest,
    y 22.9–72.8%, visual centre x 49.9%, y 47.9% of the PNG height) sit two lines, both kept
    clear of the lace:
    - "knock, knock": an inline SVG hand-stitched in burgundy thread (#6E232B) — a running
@@ -501,7 +487,7 @@ html[data-tod="sunset"] .sky-wash {
   transform: translateX(-50%);
   z-index: 35;
   padding: 0;
-  background: url('doily-tag.png') center / 100% 100% no-repeat;
+  background: url('doily-tag.webp') center / 100% 100% no-repeat;
   border: 0;
   box-shadow: none;
   color: var(--burgundy);
@@ -569,11 +555,11 @@ html[data-tod="sunset"] .sky-wash {
 }
 
 /* ---------- Warm champagne rose-gold foil star garland across the clean white wall ----------
-   banner.png (1331x273) is the warm champagne rose-gold / dusty-rose foil star garland with a
+   banner.webp (1200x246, downscaled from 1331x273) is the warm champagne rose-gold / dusty-rose foil star garland with a
    continuous thin string swag across the centre and no ribbon/velvet. It was recoloured from the
    cold sky-blue silver foil to warm rose-champagne so its colour temperature sits with the
    indian-pink logo and the pink tartan rug. The dusty indian-pink 'Ballet' script
-   "nooji tarot" and the small rose serif subtitle are a transparent PNG (title-logo.png) placed
+   "nooji tarot" and the small rose serif subtitle are a transparent WebP (title-logo.webp) placed
    in the open centre of the swag, so they look identical everywhere (local fonts are not loaded
    in the iPhone app). */
 .banner-wrap {
@@ -614,10 +600,10 @@ html[data-tod="sunset"] .sky-wash {
 }
 
 /* ---------- Warm star-lights on the star garland (night only, still & very faint) ----------
-   Every foil star of banner.png (28 stars: 6 big hanging stars, 10 medium, 12 small/tiny;
+   Every foil star of banner.webp (28 stars: 6 big hanging stars, 10 medium, 12 small/tiny;
    the centre calligraphy stays clear) carries its own soft warm glow sitting right on the star
    itself — a #FFF4D6 core fading through #FFE0A3 into a faint halo — instead of dots parked
-   on the string. --x / --y are the measured star centres in % of banner.png (1331x273) and
+   on the string. --x / --y are the measured star centres in % of the original banner.png (1331x273; same % on the 1200x246 file) and
    --g is the glow diameter in cqw (≈1.72x the star's own width) so each glow hugs its star.
    No animation: no breathing, no twinkle, no keyframes — every star simply holds one steady,
    whisper-faint light (--o 0.35-0.46, +20% over the earlier 0.28-0.38, the most delicate
@@ -659,7 +645,7 @@ html[data-tod="night"] .garland-lights { opacity: 1; }
 }
 
 /* ---------- Little winged lambs carrying wax-sealed letters ---------- */
-/* dove.png (790x634, same slot/animation as the old paper dove) is a fluffy cream baby lamb with
+/* dove.webp (340x273, downscaled from 790x634; same slot/animation as the old paper dove) is a fluffy cream baby lamb with
    small angel wings and a burgundy wax-sealed letter in its mouth, keyed cleanly out of white.
    No filter: drop-shadow here — on iOS WebKit a drop-shadow on an opacity/transform-animated
    layer painted a rectangular shadow box that faded in and out. The paper-cut lamb reads fine
@@ -719,7 +705,7 @@ html[data-tod="night"] .garland-lights { opacity: 1; }
 }
 
 /* ---------- Wall-hugging half-moon (semicircular) oak console table ----------
-   table.png (753x733): straight back edge sits flush against the wall. The window sill
+   table.webp (660x642, downscaled from 753x733): straight back edge sits flush against the wall. The window sill
    ends at ≈66.1% of the stage (y 888 of 1344), so the tabletop back edge (y≈218 of 733)
    is parked at 66.5% (top 57.96%, width 52.4% → height 28.69% of the stage) right under
    the sill, with the back feet landing on the floor line and front feet on the rug.
@@ -978,7 +964,7 @@ html[data-time="night"] .flame-sway {
 }
 
 /* ---------- Two little gift boxes in front of a lush bundle of vintage letters on the floor, front right ----------
-   The left floor stays clear so the pink tartan rug shows plainly. parcel.png (817x637) is a
+   The left floor stays clear so the pink tartan rug shows plainly. parcel.webp (320x249, downscaled from 817x637) is a
    soft watercolor + colored-pencil still life: the star is a generous bundle of old cream
    envelopes tied with twine, sealed with a deep burgundy wax seal and dotted with vintage
    postage stamps, with the two small gift boxes (deep burgundy, blush pink) set in FRONT of
@@ -1024,7 +1010,7 @@ html[data-time="night"] .flame-sway {
 }
 
 /* ---------- A natural ecru LINEN bow, structured enough to read clearly, on the closed curtain ----------
-   curtain-bow.png (672x675) is a hand-tied bow of matte raw linen: two full loops, a firm central
+   curtain-bow.webp (270x271, downscaled from 480x482) is a hand-tied bow of matte raw linen: two full loops, a firm central
    knot and two fringe-edged tails, with the loose weave / frayed selvedge of the gauze linen.
    A soft warm contact shadow is baked into the PNG itself.
    The knot centre sits at 50% x, 31.1% y of the PNG, on left 51.85% — the same vertical line as the
@@ -1191,14 +1177,14 @@ body[data-view="letter"] .letter-view {
 }
 
 /* Warm beige paper mat around the letter (no tartan/check pattern here — the plaid stays only on
-   the stage rug in the backdrop image). A soft paper grain from paper-tex.jpg over warm beige
+   the stage rug in the backdrop image). A soft paper grain from paper-tex.webp over warm beige
    (#EAE0D2 → #E5D9C8) sits quietly beside the off-white letter sheet (#FBF8F3). */
 .letter-frame {
   padding: 11px;
   border-radius: 20px;
   background:
     linear-gradient(180deg, rgba(234, 224, 210, 0.78) 0%, rgba(229, 217, 200, 0.86) 100%),
-    url('paper-tex.jpg') center / cover repeat;
+    url('paper-tex.webp') center / cover repeat;
   border: 1px solid rgba(199, 172, 134, 0.6);
   box-shadow: 0 24px 54px rgba(92, 62, 42, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
 }
@@ -1206,7 +1192,7 @@ body[data-view="letter"] .letter-view {
 .letter-paper {
   background:
     linear-gradient(180deg, rgba(252, 249, 243, 0.76) 0%, rgba(249, 244, 235, 0.82) 100%),
-    url('paper-tex.jpg') center / cover repeat;
+    url('paper-tex.webp') center / cover repeat;
   color: var(--ink);
   border-radius: 13px;
   border: 1px solid rgba(200, 162, 98, 0.5);
@@ -1255,7 +1241,7 @@ body[data-view="letter"] .letter-view {
   text-align: left;
 }
 /* Small watercolor / pressed four-leaf clover tucked at the right end of the salutation row,
-   resting on the blush dotted rule (clover.png — transparent botanical cutout, ~28px tall). */
+   resting on the blush dotted rule (clover.webp — transparent botanical cutout, ~28px tall). */
 .salutation-clover {
   position: absolute;
   right: 0;
@@ -1354,7 +1340,7 @@ body[data-view="letter"] .letter-view {
   border-radius: 8px;
   background:
     linear-gradient(155deg, rgba(234, 224, 212, 0.55), rgba(248, 242, 232, 0.85)),
-    url('paper-tex.jpg') center / cover no-repeat;
+    url('paper-tex.webp') center / cover no-repeat;
   border: 1px dashed rgba(140, 96, 72, 0.36);
   display: flex;
   flex-direction: column;
@@ -1570,7 +1556,7 @@ body[data-view="letter"] .letter-view {
   transform: rotateY(180deg);
   background:
     linear-gradient(158deg, rgba(134, 60, 71, 0.80) 0%, rgba(124, 53, 64, 0.86) 52%, rgba(118, 51, 62, 0.9) 100%),
-    url('paper-tex.jpg') center / cover no-repeat,
+    url('paper-tex.webp') center / cover no-repeat,
     #7C3540;
 }
 .bookmark-card {
@@ -1768,7 +1754,7 @@ body[data-view="letter"] .letter-view {
   color: #FFFDF8;
   box-shadow: 0 8px 18px rgba(110, 35, 43, 0.22);
 }
-/* 'PDF로 소장하기' keepsake button: 수인님's own tartan pattern (tartan.jpg) behind a very light
+/* 'PDF로 소장하기' keepsake button: 수인님's own tartan pattern (tartan.webp, 260x458 pattern tile) behind a very light
    wine-rose tint, so the pink / olive / burgundy check stays bright and lively while the cream
    lettering keeps its contrast. The outline is barely-there and the shadow soft, so no dark rim
    shows around the check. Same height, radius and alignment as the '🏡 메인으로' button beside it. */
@@ -1776,7 +1762,7 @@ body[data-view="letter"] .letter-view {
   background-color: #8A3742;
   background-image:
     linear-gradient(rgba(125, 52, 62, 0.12), rgba(125, 52, 62, 0.12)),
-    url('tartan.jpg');
+    url('tartan.webp');
   background-size: cover, 42px auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1942,9 +1928,9 @@ body[data-view="letter"] .letter-view {
     <!-- warm champagne rose-gold foil star garland + indian-pink logo image across the white wall -->
     <div class="banner-wrap" aria-hidden="true">
       <div class="banner">
-        <img class="garland" src="banner.png" alt="">
-        <img class="title-logo" src="title-logo.png" alt="nooji tarot · 2027 New Year Fortune">
-        <!-- warm star-lights: one soft glow on each of banner.png's 28 stars, lit only at night -->
+        <img class="garland" src="banner.webp" alt="">
+        <img class="title-logo" src="title-logo.webp" alt="nooji tarot · 2027 New Year Fortune">
+        <!-- warm star-lights: one soft glow on each of banner.webp's 28 stars, lit only at night -->
         <div class="garland-lights" aria-hidden="true">
         <i class="gl" style="--x:1.75%;--y:25.53%;--g:3.08;--o:0.35"></i>
         <i class="gl" style="--x:4.82%;--y:50.15%;--g:9.54;--o:0.43"></i>
@@ -1980,15 +1966,15 @@ body[data-view="letter"] .letter-view {
 
     <!-- little winged lambs carrying wax-sealed letters -->
     <div class="dove dove-left" aria-hidden="true">
-      <div class="dove-bob"><img src="dove.png" alt=""></div>
+      <div class="dove-bob"><img src="dove.webp" alt=""></div>
     </div>
     <div class="dove dove-right" aria-hidden="true">
-      <div class="dove-bob"><img src="dove.png" alt=""></div>
+      <div class="dove-bob"><img src="dove.webp" alt=""></div>
     </div>
 
     <!-- wall-hugging half-moon oak console table (clean, no shadow) -->
     <div class="table" aria-hidden="true">
-      <img src="table.png" alt="">
+      <img src="table.webp" alt="">
       <!-- lit candle flame above the brass candlestick's candle -->
       <div class="candle-flame">
         <span class="flame-glow"></span>
@@ -2018,12 +2004,12 @@ body[data-view="letter"] .letter-view {
     <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="봉투를 탭해서 2027 신년운세 편지 열기">
       <span class="env-glow" aria-hidden="true"></span>
       <span class="env-stage" aria-hidden="true">
-        <img class="env-shadow" src="envelope-shadow.png" alt="" draggable="false">
-        <img class="env-lining" src="envelope-lining.png" alt="" draggable="false">
-        <img class="env-letter" src="envelope-letter.png" alt="" draggable="false">
-        <img class="env-flap" src="envelope-flap.png" alt="" draggable="false">
-        <img class="env-body" src="envelope-body.png" alt="" draggable="false">
-        <img class="env-seal" src="envelope-seal.png" alt="" draggable="false">
+        <img class="env-shadow" src="envelope-shadow.webp" alt="" draggable="false">
+        <img class="env-lining" src="envelope-lining.webp" alt="" draggable="false">
+        <img class="env-letter" src="envelope-letter.webp" alt="" draggable="false">
+        <img class="env-flap" src="envelope-flap.webp" alt="" draggable="false">
+        <img class="env-body" src="envelope-body.webp" alt="" draggable="false">
+        <img class="env-seal" src="envelope-seal.webp" alt="" draggable="false">
       </span>
       <span class="env-spark s1" aria-hidden="true">✦</span>
       <span class="env-spark s2" aria-hidden="true">✧</span>
@@ -2031,14 +2017,14 @@ body[data-view="letter"] .letter-view {
     </button>
 
     <!-- bundle of vintage letters with the two gift boxes set in front of its lower front edge, on the floor at the right -->
-    <div class="parcel" aria-hidden="true"><img src="parcel.png" alt=""></div>
+    <div class="parcel" aria-hidden="true"><img src="parcel.webp" alt=""></div>
 
     <!-- curtains (cover the stage while closed) -->
     <div class="curtain-shadow" aria-hidden="true"></div>
-    <div class="curtain curtain-left" aria-hidden="true"><img src="curtain-left.png" alt=""></div>
-    <div class="curtain curtain-right" aria-hidden="true"><img src="curtain-right.png" alt=""><span class="curtain-clover"><img src="curtain-clover.png" alt=""></span></div>
+    <div class="curtain curtain-left" aria-hidden="true"><img src="curtain-left.webp" alt=""></div>
+    <div class="curtain curtain-right" aria-hidden="true"><img src="curtain-right.webp" alt=""><span class="curtain-clover"><img src="curtain-clover.webp" alt=""></span></div>
     <!-- one limp, slouchy, frayed ecru linen-gauze ribbon drooping from the centre seam of the closed curtain -->
-    <div class="curtain-bow" aria-hidden="true"><img src="curtain-bow.png" alt=""></div>
+    <div class="curtain-bow" aria-hidden="true"><img src="curtain-bow.webp" alt=""></div>
 
     <!-- hint: slim pill tucked under the envelope, between the table's front legs (opens the letter too) -->
     <button type="button" class="stage-hint" id="stageHint" aria-label="편지 열어보기 — 2027 신년운세 편지 열기">편지 열어보기</button>
@@ -2076,10 +2062,10 @@ body[data-view="letter"] .letter-view {
   <div class="letter-frame">
     <article class="letter-paper">
       <header class="letter-head-clean">
-        <img class="letter-logo" src="letter-logo.png" alt="Happy New Year">
+        <img class="letter-logo" src="letter-logo.webp" alt="Happy New Year">
       </header>
 
-      <p class="letter-salutation"><span id="guestName">누룽지</span> 님께<img class="salutation-clover" src="clover.png" alt="" aria-hidden="true"></p>
+      <p class="letter-salutation"><span id="guestName">누룽지</span> 님께<img class="salutation-clover" src="clover.webp" alt="" aria-hidden="true"></p>
 
       <div class="dot-rule" aria-hidden="true"></div>
 
@@ -2098,7 +2084,7 @@ body[data-view="letter"] .letter-view {
         <p class="chapter-summary">내 기준을 지키며 새로운 영역에서 결실을 맺는 해</p>
         <figure class="chapter-photo">
           <div class="photo-frame">
-            <img class="photo-real" src="photo-01.webp" alt="2027년 전반 운세 타로 카드 8장" width="1200" height="886">
+            <img class="photo-real" src="photo-01.webp" alt="2027년 전반 운세 타로 카드 8장" width="1200" height="886" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="chapter-reading">
@@ -2122,7 +2108,7 @@ body[data-view="letter"] .letter-view {
         <p class="chapter-summary">무거운 고민을 내려놓고 3~6월 새로운 인연을 맞는 해</p>
         <figure class="chapter-photo">
           <div class="photo-frame">
-            <img class="photo-real" src="photo-02.webp" alt="2027년 연애운 타로 카드 4장" width="1200" height="948">
+            <img class="photo-real" src="photo-02.webp" alt="2027년 연애운 타로 카드 4장" width="1200" height="948" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="chapter-reading">
@@ -2145,7 +2131,7 @@ body[data-view="letter"] .letter-view {
         <p class="chapter-summary">상반기에 다진 기반이 하반기 정기적인 수입으로 자리 잡는 해</p>
         <figure class="chapter-photo">
           <div class="photo-frame">
-            <img class="photo-real" src="photo-03.webp" alt="2027년 금전운 타로 카드 4장" width="1200" height="877">
+            <img class="photo-real" src="photo-03.webp" alt="2027년 금전운 타로 카드 4장" width="1200" height="877" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="chapter-reading">
@@ -2169,7 +2155,7 @@ body[data-view="letter"] .letter-view {
         <p class="chapter-summary summary-green">새해 키트에만 제공되는 열두 달 흐름이에요 📮</p>
         <figure class="chapter-photo">
           <div class="photo-frame">
-            <img class="photo-real" src="photo-04.webp" alt="2027년 월별 운세 타로 카드 12장" width="1200" height="900">
+            <img class="photo-real" src="photo-04.webp" alt="2027년 월별 운세 타로 카드 12장" width="1200" height="900" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="chapter-reading month-reading">
@@ -2211,7 +2197,7 @@ body[data-view="letter"] .letter-view {
         <p class="chapter-summary">새해 소원에 맞춰 펼쳐본 비밀 메시지예요</p>
         <figure class="chapter-photo">
           <div class="photo-frame">
-            <img class="photo-real" src="photo-05.webp" alt="히든 메시지 타로 카드 · 1 Earth Magic" width="1200" height="1600">
+            <img class="photo-real" src="photo-05.webp" alt="히든 메시지 타로 카드 · 1 Earth Magic" width="1200" height="1600" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="chapter-reading">
@@ -2233,7 +2219,7 @@ body[data-view="letter"] .letter-view {
           <div class="flip-scene" id="mindsetScene">
             <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
               <div class="flip-face flip-front">
-                <img class="mindset-photo" id="mindsetPhoto" src="photo-06.webp" alt="9 of Cups 타로 카드" width="1200" height="1600" draggable="false">
+                <img class="mindset-photo" id="mindsetPhoto" src="photo-06.webp" alt="9 of Cups 타로 카드" width="1200" height="1600" loading="lazy" decoding="async" draggable="false">
                 <canvas class="scratch-foil" id="scratchCanvas" aria-hidden="true"></canvas>
                 <button type="button" class="scratch-all" id="scratchAllBtn">한 번에 긁기</button>
               </div>
@@ -2322,17 +2308,18 @@ body[data-view="letter"] .letter-view {
 
   var REVIEW_UNLOCKED = true;   /* sample default: open for everyone */
 
-  /* build a fuller paper snowfall inside the arched window glass: 60 flakes, 2-6 px, spread across the pane */
+  /* paper snowfall inside the arched window glass: 26 flakes, 2-6 px, spread across the pane
+     (kept light so the two drifting animations stay smooth on mobile / in-app browsers) */
   (function initSnow() {
     var win = document.getElementById('snowWindow');
     if (!win) return;
-    var count = 60;
+    var count = 26;
     for (var i = 0; i < count; i++) {
       var isStar = (i % 6 === 0);
       var col = document.createElement('span');
       col.className = 'snow-col';
       var dur = 8 + Math.random() * 7;
-      /* spread only across the arched glass pane (x 31.1%..68.8% of the stage) so every one of the 60 flakes falls inside the window */
+      /* spread only across the arched glass pane (x 31.1%..68.8% of the stage) so every one of the 26 flakes falls inside the window */
       col.style.left = (31.4 + ((i + Math.random()) / count) * 37.2).toFixed(2) + '%';
       col.style.setProperty('--dur', dur.toFixed(2) + 's');
       col.style.setProperty('--delay', (-Math.random() * dur).toFixed(2) + 's');
@@ -2471,6 +2458,10 @@ body[data-view="letter"] .letter-view {
     openTimers.push(setTimeout(function () {
       document.body.setAttribute('data-view', 'letter');
       letterView.setAttribute('aria-hidden', 'false');
+      /* the six card photos wait as loading="lazy" so the stage loads light; start them all now
+         so the letter is ready before the reader scrolls down (PDF export reads the same files) */
+      var lazyPhotos = letterView.querySelectorAll('img[loading="lazy"]');
+      for (var lp = 0; lp < lazyPhotos.length; lp++) lazyPhotos[lp].loading = 'eager';
       window.scrollTo(0, 0);
       /* the 06 마인드셋 scratch canvas can only measure its size once the letter is on screen */
       try { window.dispatchEvent(new Event('nooji-letter-open')); } catch (err) {}
@@ -3218,8 +3209,8 @@ body[data-view="letter"] .letter-view {
     var loads = content.chapters.map(function (ch) {
       return ch.imgSrc ? loadPdfImage(ch.imgSrc) : Promise.resolve(null);
     });
-    loads.push(loadPdfImage('clover.png'));
-    loads.push(loadPdfImage('letter-logo.png'));
+    loads.push(loadPdfImage('clover.webp'));
+    loads.push(loadPdfImage('letter-logo.webp'));
     Promise.all(loads).then(function (all) {
       var logo = all.pop() || null;
       var clover = all.pop() || null;
