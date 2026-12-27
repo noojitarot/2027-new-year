@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>2027 새해 소원 케이크 · nooji tarot</title>
+<meta name="description" content="2027 정미년 새해, 소원 한 줄을 적어 초를 꽂고 불을 붙여 보세요. 누지타로의 2027 새해 소원 케이크 시안이에요.">
+<meta name="theme-color" content="#FBF8F3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nooji tarot">
+<meta property="og:title" content="2027 새해 소원 케이크 · nooji tarot">
+<meta property="og:description" content="소원 한 줄을 적어 초에 담고, 2027년의 첫 불빛을 밝혀 보세요.">
+<meta property="og:url" content="https://noojitarot.github.io/2027-new-year/cake/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ------------------------------------------------------------------
+   nooji tarot · 2027 새해 소원 케이크 (시안 체험 버전)
+   House style: warm cream paper (#FBF8F3 / #F7F2E8), burgundy (#6E232B),
+   dusty indian pink (#D8A2A2 / #C98E8E), forest green (#2F4A39),
+   MaruBuri for titles / wishes, Pretendard for UI and body.
+   ------------------------------------------------------------------ */
+@font-face { font-family: 'MaruBuri'; src: url('../assets/fonts/MaruBuri-Regular.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MaruBuri'; src: url('../assets/fonts/MaruBuri-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MaruBuri'; src: url('../assets/fonts/MaruBuri-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+:root {
+  --bg: #FBF8F3;
+  --bg-warm: #F7F2E8;
+  --card: #FFFDF8;
+  --cream: #FFF8EC;
+  --ink: #3D2B25;
+  --ink-soft: #6F5A4E;
+  --ink-mute: #9C8678;
+  --wine: #6E232B;
+  --wine-deep: #581A22;
+  --wine-soft: #8C3A45;
+  --wine-tint: #F6E9E7;
+  --indi: #D8A2A2;
+  --indi-deep: #C98E8E;
+  --indi-soft: #F7E8E5;
+  --forest: #2F4A39;
+  --gold: #C9A15B;
+  --line-indi: rgba(201, 142, 142, 0.5);
+  --shadow: 0 10px 26px rgba(90, 64, 52, 0.12);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(251, 248, 243, 0.9), rgba(251, 248, 243, 0.9)),
+    repeating-linear-gradient(0deg, rgba(150, 120, 90, 0.035) 0 1px, transparent 1px 5px),
+    url('../assets/paper-tex.webp');
+  background-size: auto, auto, 520px auto;
+  background-repeat: repeat;
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; }
+button { font-family: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- valance + page shell ---------- */
+.valance { max-width: 440px; margin: 0 auto; padding: 10px 16px 0; }
+.valance img { display: block; width: 100%; height: auto; border-radius: 4px; filter: drop-shadow(0 3px 6px rgba(90, 70, 55, 0.14)); }
+.page { max-width: 440px; margin: 0 auto; padding: 0 16px calc(44px + env(safe-area-inset-bottom)); }
+
+/* ---------- hero ---------- */
+.hero { padding-top: 14px; text-align: center; }
+.logo { display: block; width: 104px; height: auto; margin: 0 auto 6px; }
+.kicker { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; color: #B4746D; }
+h1 { margin: 5px 0 0; font-family: 'MaruBuri', serif; font-weight: 600; font-size: 27px; line-height: 1.36; letter-spacing: -0.02em; color: var(--wine); }
+.lead { margin: 8px 0 0; font-size: 13px; line-height: 1.68; color: var(--ink-soft); }
+.counter {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 14px auto 0; padding: 7px 14px 7px 10px;
+  border-radius: 999px; background: #FFFBF2; border: 1px solid var(--line-indi);
+  box-shadow: 0 3px 10px rgba(110, 35, 43, 0.07);
+  font-size: 12.5px; font-weight: 600; color: var(--wine-soft); letter-spacing: -0.01em; white-space: nowrap;
+}
+.counter strong { display: inline-block; font-weight: 800; font-size: 14px; color: var(--wine); line-height: 1; }
+.counter strong.pop { animation: countPop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes countPop { 0% { transform: scale(1); } 40% { transform: scale(1.55); color: #D9843B; } 100% { transform: scale(1); } }
+.counter-flame { width: 11px; height: 15px; flex: 0 0 auto; margin-top: -1px; animation: flameTiny 2.2s ease-in-out infinite; }
+@keyframes flameTiny { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.06, 0.96); } }
+
+/* ---------- cake stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 400 / 400; margin: 6px 0 0; }
+.stage::before {
+  content: ''; position: absolute; inset: 4% 2% 6%; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 56%, rgba(255, 214, 150, 0.42) 0%, rgba(255, 214, 150, 0.16) 42%, rgba(255, 214, 150, 0) 68%);
+}
+#cakeSvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.candles { position: absolute; inset: 0; z-index: 2; }
+
+.candle-slot {
+  position: absolute; width: 10%; aspect-ratio: 2 / 5;
+  transform: translate(-50%, -100%) rotate(var(--r, 0deg)) scale(var(--s, 1));
+  transform-origin: 50% 100%;
+}
+.candle-btn {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.candle-btn::before { content: ''; position: absolute; inset: -5px -3px; }
+.candle-btn:focus-visible { outline: 2px solid var(--wine-soft); outline-offset: 1px; border-radius: 12px; }
+.cs { display: block; width: 100%; height: 100%; overflow: visible; transition: transform 0.16s ease; }
+.candle-btn:active .cs { transform: scale(0.94); }
+
+.cs-flame {
+  transform-box: view-box; transform-origin: 20px 32px;
+  animation: flameFlicker 1.9s ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+.cs-glow {
+  transform-box: view-box; transform-origin: 20px 24px;
+  animation: glowPulse 2.8s ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+.candle-slot[data-cheer="1"] { --fl: 1.09; }
+.candle-slot[data-cheer="2"] { --fl: 1.18; }
+.candle-slot[data-cheer="3"] { --fl: 1.28; }
+@keyframes flameFlicker {
+  0%, 100% { transform: scale(var(--fl, 1)) rotate(-1.4deg); }
+  28% { transform: scale(calc(var(--fl, 1) * 0.96), calc(var(--fl, 1) * 1.05)) rotate(1.8deg); }
+  55% { transform: scale(calc(var(--fl, 1) * 1.04), calc(var(--fl, 1) * 0.97)) rotate(-0.6deg); }
+  80% { transform: scale(calc(var(--fl, 1) * 0.98), calc(var(--fl, 1) * 1.02)) rotate(1.3deg); }
+}
+@keyframes glowPulse { 0%, 100% { opacity: 0.86; } 50% { opacity: 1; } }
+
+/* lighting mode: target ring, hint bubble, matchstick */
+.candle-slot.is-target { z-index: 500 !important; }
+.candle-slot.is-target .candle-btn::after {
+  content: ''; position: absolute; left: 50%; top: 26%; width: 23%; aspect-ratio: 1;
+  border: 2px solid rgba(255, 163, 74, 0.85); border-radius: 50%;
+  transform: translate(-50%, -50%); animation: ringPulse 1.25s ease-out infinite; pointer-events: none;
+}
+@keyframes ringPulse {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+}
+.hint-bubble {
+  position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translateX(-50%);
+  width: max-content; max-width: 232px; padding: 8px 13px; border-radius: 14px;
+  background: #FFFDF8; border: 1.5px solid rgba(201, 142, 142, 0.62);
+  box-shadow: 0 8px 20px rgba(110, 35, 43, 0.18);
+  font-size: 11.5px; font-weight: 700; line-height: 1.52; letter-spacing: -0.02em;
+  color: var(--wine); text-align: center; word-break: keep-all; pointer-events: none; z-index: 6;
+  animation: bubbleIn 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.hint-bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; margin-left: -7px;
+  border: 7px solid transparent; border-top-color: #FFFDF8;
+  filter: drop-shadow(0 1.5px 0 rgba(201, 142, 142, 0.62));
+}
+.candle-slot.edge-l .hint-bubble { transform: translateX(-30%); }
+.candle-slot.edge-l .hint-bubble::after { left: 30%; }
+.candle-slot.edge-r .hint-bubble { transform: translateX(-70%); }
+.candle-slot.edge-r .hint-bubble::after { left: 70%; }
+@keyframes bubbleIn { 0% { opacity: 0; margin-bottom: -8px; } 100% { opacity: 1; margin-bottom: 0; } }
+.match-btn {
+  position: absolute; left: 62%; bottom: 53%; width: 42%; aspect-ratio: 24 / 44;
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transform-origin: 70% 90%; filter: drop-shadow(0 2px 3px rgba(62, 47, 40, 0.28)); z-index: 7;
+  animation: matchBob 1.7s ease-in-out infinite;
+}
+.match-btn svg { display: block; width: 100%; height: 100%; }
+.match-btn:active { transform: scale(0.92); }
+@keyframes matchBob { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2px); } }
+
+/* ignition burst */
+.burst {
+  position: absolute; left: 50%; top: 22%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: radial-gradient(circle, #FFF6CF 0%, #FFC768 38%, rgba(255, 170, 80, 0) 72%);
+  animation: burst 0.8s ease-out forwards; pointer-events: none; z-index: 5;
+}
+@keyframes burst { 0% { transform: scale(0.3); opacity: 0; } 22% { opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+.spark {
+  position: absolute; left: 50%; top: 22%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #FFD98A; box-shadow: 0 0 7px #FFC768; pointer-events: none; z-index: 5;
+  animation: spark 0.72s ease-out forwards;
+}
+@keyframes spark {
+  0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(-30px) scale(0.2); opacity: 0; }
+}
+
+/* ---------- actions & buttons ---------- */
+.actions { display: grid; gap: 9px; margin-top: 2px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 52px; padding: 13px 18px; border-radius: 16px;
+  border: 1px solid transparent; font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; text-align: center;
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn:active { transform: scale(0.985); }
+.btn:focus-visible { outline: 2px solid var(--wine-soft); outline-offset: 2px; }
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.btn-wine { background: linear-gradient(180deg, #85313C 0%, #6E232B 100%); color: #FFF9EE; box-shadow: 0 8px 18px rgba(110, 35, 43, 0.24); }
+.btn-wine:disabled { filter: grayscale(0.2) opacity(0.75); cursor: default; }
+.btn-wine.cheered { filter: brightness(1.16); }
+.btn-soft { background: #FFFDF8; border: 1.5px solid var(--line-indi); color: var(--wine); font-weight: 600; font-size: 15px; min-height: 48px; box-shadow: 0 4px 12px rgba(110, 35, 43, 0.06); }
+.tip { margin: 11px 0 0; text-align: center; font-size: 11.5px; color: var(--ink-mute); letter-spacing: -0.01em; }
+
+/* ---------- CTA & footer ---------- */
+.cta-card {
+  display: block; position: relative; margin-top: 26px; padding: 18px 18px 16px; border-radius: 20px;
+  background: #FFFDF8; border: 1px solid var(--line-indi); box-shadow: var(--shadow);
+  text-decoration: none; color: inherit; overflow: hidden;
+}
+.cta-card::after { content: '✦'; position: absolute; right: 14px; top: 8px; font-size: 15px; color: rgba(201, 142, 142, 0.65); }
+.cta-kicker { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: #B4746D; }
+.cta-title { display: block; margin-top: 4px; font-family: 'MaruBuri', serif; font-weight: 600; font-size: 18px; line-height: 1.4; color: var(--wine); letter-spacing: -0.015em; }
+.cta-desc { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.68; color: var(--ink-soft); }
+.cta-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 9px 15px; border-radius: 12px; background: var(--wine-tint); border: 1px solid rgba(110, 35, 43, 0.2); font-size: 13px; font-weight: 700; color: var(--wine); }
+.cta-card:active .cta-btn { background: #F0DDD9; }
+.proto-note { margin: 18px 0 0; text-align: center; font-size: 11px; line-height: 1.6; color: var(--ink-mute); letter-spacing: -0.01em; }
+.foot { margin-top: 14px; text-align: center; font-size: 10.5px; color: #B5A294; letter-spacing: 0.02em; }
+.foot p { margin: 0; }
+
+/* ---------- bottom sheets ---------- */
+.sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(56, 36, 30, 0.46); opacity: 0; transition: opacity 0.26s ease; }
+.sheet-wrap.is-open .sheet-backdrop { opacity: 1; }
+.sheet {
+  position: relative; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; background: #FCF7EF; border-radius: 24px 24px 0 0;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -14px 44px rgba(56, 36, 30, 0.26); border-top: 1px solid rgba(201, 142, 142, 0.45);
+  transform: translateY(30px); opacity: 0; transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.22s ease;
+  outline: none;
+}
+.sheet-wrap.is-open .sheet { transform: none; opacity: 1; }
+.sheet::before { content: ''; display: block; width: 38px; height: 4px; border-radius: 4px; background: rgba(110, 35, 43, 0.18); margin: 0 auto 12px; }
+.sheet-close {
+  position: absolute; top: 16px; right: 14px; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: rgba(110, 35, 43, 0.08); color: var(--wine);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sheet-close svg { width: 15px; height: 15px; }
+.sheet-kicker { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: #B4746D; }
+.sheet h2 { margin: 4px 0 0; font-family: 'MaruBuri', serif; font-weight: 600; font-size: 21px; line-height: 1.38; letter-spacing: -0.015em; color: var(--wine); }
+.sheet-lead { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.field { display: block; margin-top: 14px; }
+.field-label { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; }
+.field-count { font-weight: 600; font-size: 11px; color: var(--ink-mute); }
+.field-count b { color: var(--wine-soft); font-weight: 700; }
+.field input {
+  display: block; width: 100%; margin-top: 6px; padding: 12px 13px; border-radius: 13px;
+  border: 1.5px solid rgba(201, 142, 142, 0.5); background: #FFFDF8;
+  font-family: inherit; font-size: 15px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em;
+  outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; -webkit-appearance: none; appearance: none;
+}
+.field input::placeholder { color: #BCA99B; font-weight: 400; }
+.field input:focus { border-color: var(--wine-soft); box-shadow: 0 0 0 3px rgba(201, 142, 142, 0.25); }
+.style-field { margin: 14px 0 0; padding: 0; border: 0; min-width: 0; }
+.style-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 7px; }
+.style-opt {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 7px 1px 6px; border-radius: 13px; border: 1.5px solid rgba(201, 142, 142, 0.35);
+  background: #FFFDF8; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.style-opt:focus-visible { outline: 2px solid var(--wine-soft); outline-offset: 1px; }
+.style-mini { display: block; width: 22px; height: 40px; }
+.style-mini .cs { width: 100%; height: 100%; }
+.style-lbl { font-size: 10px; font-weight: 600; color: var(--ink-soft); letter-spacing: -0.05em; white-space: nowrap; line-height: 1.3; }
+.style-opt[aria-checked="true"] { border-color: var(--wine); background: #F9EDEA; box-shadow: 0 0 0 2px rgba(110, 35, 43, 0.12); }
+.style-opt[aria-checked="true"] .style-lbl { color: var(--wine); font-weight: 700; }
+.style-opt[aria-checked="true"]::after {
+  content: '✓'; position: absolute; top: -6px; right: -4px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--wine); color: #FFF9EE; font-size: 9.5px; font-weight: 700; line-height: 16px; text-align: center;
+}
+.form-err { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: #B94550; text-align: center; }
+.sheet .btn { margin-top: 14px; }
+.sheet-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.62; color: var(--ink-mute); text-align: center; letter-spacing: -0.01em; }
+.sheet-note strong { color: var(--wine-soft); font-weight: 700; }
+
+/* wish card sheet */
+.wish-top { display: flex; align-items: center; gap: 11px; padding-right: 36px; }
+.wish-mini {
+  flex: 0 0 auto; width: 46px; height: 66px; border-radius: 14px;
+  background: radial-gradient(circle at 50% 18%, rgba(255, 208, 140, 0.55) 0%, rgba(255, 208, 140, 0) 70%), #FFF9EE;
+  border: 1px solid rgba(201, 142, 142, 0.35); display: flex; align-items: flex-end; justify-content: center; padding: 4px 0 2px;
+}
+.wish-mini .cs { width: 30px; height: 58px; }
+.wish-head { min-width: 0; }
+.wish-quote {
+  margin: 14px 0 0; padding: 15px 17px; border-radius: 14px; background: #FFFDF8;
+  border: 1px solid rgba(201, 142, 142, 0.45); border-left: 3px solid var(--indi-deep);
+  font-family: 'MaruBuri', serif; font-weight: 500; font-size: 17.5px; line-height: 1.62;
+  letter-spacing: -0.01em; color: var(--ink); word-break: keep-all;
+}
+.wish-status { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 12.5px; font-weight: 700; color: var(--wine-soft); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFAB4D; box-shadow: 0 0 0 3px rgba(255, 171, 77, 0.22), 0 0 8px rgba(255, 171, 77, 0.8); }
+.wish-status.off { color: var(--ink-mute); }
+.wish-status.off .status-dot { background: #CBB8AA; box-shadow: none; }
+.cheer-pill { margin: 12px 0 0; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+.cheer-pill strong { font-weight: 800; color: #C4762B; font-size: 14px; }
+
+/* share sheet */
+.share-shot { margin: 12px auto 0; width: min(64vw, 268px); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 30px rgba(56, 36, 30, 0.25); background: #F1E6DA; }
+#sharePreview { display: block; width: 100%; height: auto; }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translate(-50%, 14px); z-index: 80;
+  max-width: 86vw; padding: 10px 16px; border-radius: 18px; background: rgba(62, 40, 33, 0.92); color: #FFF9EE;
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; text-align: center; line-height: 1.5;
+  box-shadow: 0 10px 24px rgba(40, 24, 18, 0.3); opacity: 0; pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.no-scroll .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -14px); }
+body.no-scroll .toast.show { transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
+}
+</style>
+</head>
+<body>
+<div class="valance" aria-hidden="true"><img src="../assets/bode-band.png" alt="" width="466" height="86"></div>
+<main class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <img class="logo" src="../assets/title-logo.png" alt="nooji tarot" width="870" height="376">
+    <p class="kicker">2027 정미년 새해</p>
+    <h1>2027 새해 소원 케이크</h1>
+    <p class="lead">소원 한 줄을 적어 초에 담고,<br>2027년의 첫 불빛을 밝혀 보세요.</p>
+    <p class="counter" id="counter" aria-live="polite">
+      <svg class="counter-flame" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 C 8.6 4.4 10.6 6.8 10.6 9.8 A 4.6 4.6 0 0 1 1.4 9.8 C 1.4 7.4 2.6 5.6 4 3.6 C 4.3 4.8 5 5.6 5.7 6 C 5.6 4 5.8 2.4 6 1 Z" fill="#FFA23F"/><path d="M6 7.2 C 7.4 9 8.2 10 8.2 11.4 A 2.2 2.2 0 0 1 3.8 11.4 C 3.8 10 4.8 8.8 6 7.2 Z" fill="#FFE9A6"/></svg>
+      <span class="counter-text">지금까지 <strong id="litCount">7</strong>개의 소원 불빛이 켜졌어요</span>
+    </p>
+  </header>
+
+  <!-- ================= CAKE STAGE ================= -->
+  <section class="stage" id="stage" aria-label="2027 새해 소원 케이크">
+    <svg id="cakeSvg" viewBox="0 0 400 400" role="img" aria-label="소원 초가 꽂힌 생크림 케이크">
+      <defs>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFDF8"/><stop offset="0.55" stop-color="#FDF6EA"/><stop offset="1" stop-color="#F3E3C9"/>
+        </linearGradient>
+        <linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="0.16" stop-color="#FFFFFF" stop-opacity="0.4"/>
+          <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="0.86" stop-color="#C79E76" stop-opacity="0.14"/>
+          <stop offset="1" stop-color="#B58A62" stop-opacity="0.24"/>
+        </linearGradient>
+        <radialGradient id="topGrad" cx="0.5" cy="0.42" r="0.64">
+          <stop offset="0" stop-color="#FFFEFA"/><stop offset="0.7" stop-color="#FBF2E2"/><stop offset="1" stop-color="#F1E0C6"/>
+        </radialGradient>
+        <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FDF4E4"/><stop offset="1" stop-color="#EFDDBF"/>
+        </linearGradient>
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8B3742"/><stop offset="0.22" stop-color="#7A2C36"/><stop offset="0.5" stop-color="#6E232B"/><stop offset="0.8" stop-color="#63202A"/><stop offset="1" stop-color="#4F171F"/>
+        </linearGradient>
+        <radialGradient id="cGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#FFC670" stop-opacity="0.6"/><stop offset="0.45" stop-color="#FFB35C" stop-opacity="0.22"/><stop offset="1" stop-color="#FFB35C" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cFlame" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFC15A"/><stop offset="0.55" stop-color="#FF9E3D"/><stop offset="1" stop-color="#F0772F"/>
+        </linearGradient>
+        <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="cakeShadow" x="-15%" y="-12%" width="130%" height="132%">
+          <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#6E232B" flood-opacity="0.16"/>
+        </filter>
+      </defs>
+
+      <!-- table shadow -->
+      <ellipse cx="200" cy="379" rx="136" ry="10" fill="#6E232B" opacity="0.13" filter="url(#softBlur)"/>
+
+      <!-- cake stand -->
+      <g>
+        <path d="M178 333 C 181 350 174 360 159 369 L 241 369 C 226 360 219 350 222 333 Z" fill="#F3E3CB" stroke="#D9C09E" stroke-width="1.4"/>
+        <ellipse cx="200" cy="370" rx="54" ry="10.5" fill="url(#plateGrad)" stroke="#D6BC9A" stroke-width="1.5"/>
+        <ellipse cx="200" cy="368" rx="42" ry="6.5" fill="#FCF2E0" opacity="0.85"/>
+        <path d="M22 322 A178 34 0 0 0 378 322 L378 329 A178 34 0 0 1 22 329 Z" fill="#DCC29F"/>
+        <ellipse cx="200" cy="322" rx="178" ry="34" fill="url(#plateGrad)" stroke="#D6BC9A" stroke-width="1.5"/>
+        <ellipse cx="200" cy="323" rx="166" ry="29.5" fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 18.5"/>
+        <ellipse cx="200" cy="322" rx="152" ry="26" fill="none" stroke="#E7D2B5" stroke-width="1.2" opacity="0.85"/>
+      </g>
+
+      <!-- contact shadow on the stand -->
+      <ellipse cx="200" cy="299" rx="142" ry="24" fill="#7C4E34" opacity="0.2" filter="url(#softBlur)"/>
+
+      <!-- cake body & decoration -->
+      <g filter="url(#cakeShadow)">
+        <path d="M62 166 L62 268 A138 38 0 0 0 338 268 L338 166 Z" fill="url(#bodyGrad)" stroke="#E2CBAB" stroke-width="1.4"/>
+        <path d="M62 166 L62 268 A138 38 0 0 0 338 268 L338 166 Z" fill="url(#sideShade)"/>
+        <!-- spatula swirls -->
+        <g fill="none" stroke="#E7D1B2" stroke-width="1.8" stroke-linecap="round" opacity="0.8">
+          <path d="M80 202 C 90 192 101 196 99 208 C 97 219 86 222 80 216"/>
+          <path d="M82 240 C 93 233 102 238 100 249 C 98 260 87 262 80 256"/>
+          <path d="M302 196 C 312 188 322 192 320 204 C 318 215 307 217 301 211"/>
+          <path d="M300 242 C 311 236 320 241 318 251 C 316 261 305 263 299 257"/>
+        </g>
+
+        <!-- back rim rosettes -->
+        <g transform="translate(67.3 155.0)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(78.5 147.0)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(95.3 139.9)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(116.9 134.1)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(142.4 129.6)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(170.5 126.9)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(200.0 126.0)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(229.5 126.9)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(257.6 129.6)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(283.1 134.1)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(304.7 139.9)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(321.5 147.0)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(332.7 155.0)"><circle r="10.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-4.8 1.7 C -5.5 -3.4 0 -6.4 3.2 -3.2 C 5.5 -0.6 3.2 3.6 0 2.5 C -2.5 1.7 -1.7 -1.5 1.1 -1.3" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+
+        <!-- top surface -->
+        <ellipse cx="200" cy="166" rx="123" ry="31" fill="url(#topGrad)" stroke="#E5CFAF" stroke-width="1.2"/>
+        <ellipse cx="200" cy="164" rx="96" ry="22" fill="none" stroke="#F0E0C8" stroke-width="1.6" opacity="0.9"/>
+        <path d="M136 160 C 146 154 160 151 176 150" fill="none" stroke="#F0E0C8" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+        <path d="M264 160 C 254 154 240 151 224 150" fill="none" stroke="#F0E0C8" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+
+        <!-- front rim rosettes -->
+        <g transform="translate(332.7 177.0)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(321.5 185.0)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(304.7 192.1)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(283.1 197.9)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(257.6 202.4)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(229.5 205.1)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(200.0 206.0)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(170.5 205.1)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(142.4 202.4)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(116.9 197.9)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(95.3 192.1)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(78.5 185.0)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+        <g transform="translate(67.3 177.0)"><circle r="11.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.2 1.9 C -6.0 -3.7 0 -7.0 3.5 -3.5 C 6.0 -0.7 3.5 3.9 0 2.8 C -2.8 1.9 -1.9 -1.6 1.2 -1.4" fill="none" stroke="#D8BC96" stroke-width="1.4" stroke-linecap="round"/></g>
+
+        <!-- piped 2027 -->
+        <g transform="translate(175 222)" fill="none" stroke="#7A2C36" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1.4 5.8 C 1.4 1 10 1 10 5.8 C 10 9.6 4.6 11.6 1.4 18.6 L 10.4 18.6"/>
+          <ellipse cx="18.6" cy="12" rx="4.6" ry="8.2"/>
+          <path d="M25.4 5.8 C 25.4 1 34 1 34 5.8 C 34 9.6 28.6 11.6 25.4 18.6 L 34.4 18.6"/>
+          <path d="M41.4 3.8 L 50 3.8 L 45.2 20.4"/>
+        </g>
+
+        <!-- burgundy satin ribbon -->
+        <path d="M62 214 A138 40 0 0 0 338 214 L338 231 A138 40 0 0 1 62 231 Z" fill="url(#ribbonGrad)" stroke="#541820" stroke-width="1"/>
+        <path d="M62 216.4 A138 40 0 0 0 338 216.4" fill="none" stroke="#D08F7C" stroke-width="1.5" opacity="0.5" stroke-linecap="round"/>
+        <path d="M62 229 A138 40 0 0 0 338 229" fill="none" stroke="#C9A15B" stroke-width="1.1" opacity="0.6"/>
+        <!-- tiny clover motifs on the ribbon -->
+        <g fill="#EAD3B3" opacity="0.95">
+          <g transform="translate(112 253)"><circle cx="-2.2" cy="-2.2" r="2.2"/><circle cx="2.2" cy="-2.2" r="2.2"/><circle cx="-2.2" cy="2.2" r="2.2"/><circle cx="2.2" cy="2.2" r="2.2"/><circle cx="0" cy="0" r="1.1" fill="#C9A15B"/></g>
+          <g transform="translate(240 261)"><circle cx="-2" cy="-2" r="2"/><circle cx="2" cy="-2" r="2"/><circle cx="-2" cy="2" r="2"/><circle cx="2" cy="2" r="2"/><circle cx="0" cy="0" r="1" fill="#C9A15B"/></g>
+        </g>
+        <!-- ribbon bow -->
+        <g transform="translate(298 252)">
+          <path d="M-3 4 C -12 18 -18 28 -27 40 L -12 36 C -8 28 -4 18 0 8 Z" fill="#7E2B35" stroke="#5A1A22" stroke-width="1"/>
+          <path d="M4 4 C 10 16 12 28 16 40 L 4 34 C 2 24 0 14 -1 8 Z" fill="#6E232B" stroke="#5A1A22" stroke-width="1"/>
+          <path d="M-4 0 C -16 -14 -40 -12 -42 2 C -43 14 -22 16 -6 6 Z" fill="#8A3641" stroke="#5A1A22" stroke-width="1.1"/>
+          <path d="M4 0 C 16 -14 38 -10 38 3 C 38 14 20 15 6 6 Z" fill="#7A2A34" stroke="#5A1A22" stroke-width="1.1"/>
+          <path d="M-12 2 C -20 -4 -30 -3 -33 2" fill="none" stroke="#5A1A22" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+          <path d="M12 2 C 20 -4 28 -2 30 2" fill="none" stroke="#5A1A22" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+          <rect x="-7" y="-6" width="14" height="13" rx="5" fill="#8F3A45" stroke="#5A1A22" stroke-width="1.1"/>
+          <circle cx="0" cy="0.5" r="1.8" fill="#E7C47E"/>
+        </g>
+
+        <!-- base rosettes -->
+        <g transform="translate(332.7 278.5)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(321.5 286.0)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(304.7 292.8)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(283.1 298.3)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(257.6 302.5)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(229.5 305.1)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(200.0 306.0)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(170.5 305.1)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(142.4 302.5)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(116.9 298.3)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(95.3 292.8)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(78.5 286.0)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g transform="translate(67.3 278.5)"><circle r="12.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1.2"/><path d="M-5.7 2.0 C -6.6 -4.0 0 -7.6 3.8 -3.8 C 6.6 -0.8 3.8 4.3 0 3.0 C -3.0 2.0 -2.0 -1.8 1.3 -1.5" fill="none" stroke="#D8BC96" stroke-width="1.6" stroke-linecap="round"/></g>
+      </g>
+
+      <!-- top garnish: strawberries, blueberries, clover, sprinkles -->
+      <g id="garnish">
+        <!-- left back strawberry -->
+        <g transform="translate(79 146) rotate(-18) scale(0.82)">
+          <path d="M0 -12 C 10 -10 12 3 0 15 C -12 3 -10 -10 0 -12 Z" fill="#C9525B" stroke="#A53F49" stroke-width="1.1"/>
+          <path d="M-5 -3 C -7 2 -3 7 0 10 C 0 3 -2 -1 -5 -3 Z" fill="#E27D7D" opacity="0.8"/>
+          <g fill="#FFE7C4"><circle cx="-3" cy="1" r="1"/><circle cx="3" cy="0" r="1"/><circle cx="0" cy="5" r="1"/><circle cx="5" cy="5" r="1"/><circle cx="-5" cy="6" r="0.9"/></g>
+          <path d="M0 -12 L -9 -15 L -2 -9 Z M0 -12 L 9 -15 L 2 -9 Z M0 -12 L 0 -19 L 3 -12 Z" fill="#35543F" stroke="#2F4A39" stroke-width="0.6"/>
+        </g>
+        <!-- left blueberry -->
+        <g transform="translate(91 137)"><circle r="5.2" fill="#5D4A70" stroke="#483A59" stroke-width="1"/><circle cx="-1.6" cy="-1.6" r="1.4" fill="#9C8CB3" opacity="0.8"/><path d="M0 -5.2 l 1.7 1.7 l -1.7 1.3 l -1.7 -1.3 z" fill="#3F3350"/></g>
+        <!-- right back strawberry -->
+        <g transform="translate(322 146) rotate(16) scale(0.82)">
+          <path d="M0 -12 C 10 -10 12 3 0 15 C -12 3 -10 -10 0 -12 Z" fill="#C9525B" stroke="#A53F49" stroke-width="1.1"/>
+          <path d="M-5 -3 C -7 2 -3 7 0 10 C 0 3 -2 -1 -5 -3 Z" fill="#E27D7D" opacity="0.8"/>
+          <g fill="#FFE7C4"><circle cx="-3" cy="1" r="1"/><circle cx="3" cy="0" r="1"/><circle cx="0" cy="5" r="1"/><circle cx="5" cy="5" r="1"/><circle cx="-5" cy="6" r="0.9"/></g>
+          <path d="M0 -12 L -9 -15 L -2 -9 Z M0 -12 L 9 -15 L 2 -9 Z M0 -12 L 0 -19 L 3 -12 Z" fill="#35543F" stroke="#2F4A39" stroke-width="0.6"/>
+        </g>
+        <!-- right blueberry -->
+        <g transform="translate(308 137)"><circle r="5.2" fill="#5D4A70" stroke="#483A59" stroke-width="1"/><circle cx="-1.6" cy="-1.6" r="1.4" fill="#9C8CB3" opacity="0.8"/><path d="M0 -5.2 l 1.7 1.7 l -1.7 1.3 l -1.7 -1.3 z" fill="#3F3350"/></g>
+        <!-- front left cream dollop -->
+        <g transform="translate(92 180)">
+          <circle r="5.6" fill="#FFFBF1" stroke="#E3CDAE" stroke-width="1"/>
+          <path d="M-3 1.2 C -3.4 -2.2 0 -4 2 -2 C 3.4 -0.4 2 2 0 1.6 C -1.6 1.2 -1 -0.9 0.8 -0.8" fill="none" stroke="#D8BC96" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <!-- front right clover -->
+        <g transform="translate(306 177)">
+          <g fill="#4E7A59" stroke="#2F4A39" stroke-width="0.7"><circle cx="-2.8" cy="-2.8" r="3"/><circle cx="2.8" cy="-2.8" r="3"/><circle cx="-2.8" cy="2.8" r="3"/><circle cx="2.8" cy="2.8" r="3"/></g>
+          <circle cx="0" cy="0" r="1.4" fill="#C9A15B"/>
+          <path d="M0 3.4 C 1.4 6 0.6 8 -1.4 9.4" fill="none" stroke="#2F4A39" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <!-- sprinkles on the top -->
+        <g>
+          <circle cx="143" cy="171" r="1.5" fill="#D8A2A2"/>
+          <circle cx="257" cy="171" r="1.5" fill="#D8A2A2"/>
+          <circle cx="174" cy="165" r="1.4" fill="#C9A15B"/>
+          <circle cx="226" cy="167" r="1.4" fill="#C9A15B"/>
+          <circle cx="186" cy="155" r="1.3" fill="#D8A2A2"/>
+          <circle cx="214" cy="155" r="1.3" fill="#D8A2A2"/>
+          <path d="M125 135 l0.9 2.4 2.4 0.9 -2.4 0.9 -0.9 2.4 -0.9 -2.4 -2.4 -0.9 2.4 -0.9 z" fill="#C9A15B" opacity="0.9"/>
+          <path d="M275 135 l0.9 2.4 2.4 0.9 -2.4 0.9 -0.9 2.4 -0.9 -2.4 -2.4 -0.9 2.4 -0.9 z" fill="#C9A15B" opacity="0.9"/>
+        </g>
+      </g>
+    </svg>
+    <div class="candles" id="candles"></div>
+  </section>
+
+  <!-- ================= ACTIONS ================= -->
+  <div class="actions">
+    <button type="button" class="btn btn-wine" id="plantBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c1.7 2.2 2.8 3.8 2.8 5.6a2.8 2.8 0 0 1-5.6 0c0-1.1.6-2.2 1.5-3.5.4.5.9.9 1.3 1.1"/><path d="M12 11.2v2.2"/><rect x="8.6" y="13.4" width="6.8" height="7.6" rx="2"/></svg>
+      내 소원 초 꽂기
+    </button>
+    <button type="button" class="btn btn-soft" id="shareBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+      <span id="shareBtnLabel">케이크 이미지 저장하기</span>
+    </button>
+  </div>
+  <p class="tip">케이크 위 초를 톡 누르면 소원 카드가 열려요</p>
+
+  <!-- ================= CTA ================= -->
+  <a class="cta-card" href="https://noojitarot.github.io/2027-new-year/" target="_blank" rel="noopener">
+    <span class="cta-kicker">nooji tarot · 2027 신년종합운세</span>
+    <span class="cta-title">2027년의 흐름이 궁금하다면</span>
+    <span class="cta-desc">누지타로가 직접 뽑은 카드와 열두 달의 흐름을 담은 신년 레터가 기다리고 있어요.</span>
+    <span class="cta-btn">2027 신년종합운세 보러가기 →</span>
+  </a>
+
+  <p class="proto-note">(시안 체험 버전 · 연결 후 모두의 소원이 실시간으로 함께 쌓여요)</p>
+
+  <footer class="foot">
+    <p>© 2026 nooji tarot</p>
+  </footer>
+</main>
+
+<!-- ================= PLANT SHEET ================= -->
+<div class="sheet-wrap" id="plantWrap" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <section class="sheet" id="plantSheet" role="dialog" aria-modal="true" aria-labelledby="plantTitle" tabindex="-1">
+    <button type="button" class="sheet-close" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="sheet-kicker">2027 새해 소원</p>
+    <h2 id="plantTitle">내 소원 초 꽂기</h2>
+    <p class="sheet-lead">케이크에 올릴 소원 한 줄을 적어 주세요.</p>
+    <form id="plantForm" novalidate>
+      <label class="field">
+        <span class="field-label">닉네임</span>
+        <input id="nickInput" name="nick" type="text" maxlength="10" placeholder="누룽지" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="field">
+        <span class="field-label">새해 소원 한 줄 <span class="field-count"><b id="wishCount">0</b>/40</span></span>
+        <input id="wishInput" name="wish" type="text" maxlength="60" placeholder="2027년 이루고 싶은 소원을 적어 주세요" autocomplete="off" enterkeyhint="done">
+      </label>
+      <fieldset class="style-field">
+        <legend class="field-label">초 스타일</legend>
+        <div class="style-grid" id="styleGrid" role="radiogroup" aria-label="초 스타일 선택"></div>
+      </fieldset>
+      <p class="form-err" id="formErr" role="alert" hidden>닉네임과 소원을 모두 적어 주세요.</p>
+      <button class="btn btn-wine" type="submit" id="plantSubmit">케이크에 꽂기</button>
+      <p class="sheet-note">꽂은 뒤 초 끝을 톡 누르면 불이 붙어요.</p>
+    </form>
+  </section>
+</div>
+
+<!-- ================= WISH SHEET ================= -->
+<div class="sheet-wrap" id="wishWrap" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <section class="sheet sheet-wish" id="wishSheet" role="dialog" aria-modal="true" aria-labelledby="wishTitle" tabindex="-1">
+    <button type="button" class="sheet-close" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="wish-top">
+      <div class="wish-mini" id="wishMini" aria-hidden="true"></div>
+      <div class="wish-head">
+        <p class="sheet-kicker" id="wishStyle">크림 초</p>
+        <h2 id="wishTitle">소원</h2>
+      </div>
+    </div>
+    <blockquote class="wish-quote" id="wishQuote"></blockquote>
+    <p class="wish-status" id="wishStatus"><span class="status-dot" aria-hidden="true"></span><span id="wishStatusText">불빛이 켜져 있어요</span></p>
+    <p class="cheer-pill" id="cheerPill">🔥 응원 불씨 <strong id="wishCheer">0</strong></p>
+    <button type="button" class="btn btn-wine" id="cheerBtn">응원 불씨 보태기 🔥</button>
+    <p class="sheet-note" id="wishNote">불씨를 보탤수록 초의 불빛이 더 환하게 타올라요.</p>
+  </section>
+</div>
+
+<!-- ================= SHARE SHEET ================= -->
+<div class="sheet-wrap" id="shareWrap" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <section class="sheet sheet-share" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" tabindex="-1">
+    <button type="button" class="sheet-close" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="sheet-kicker">인스타그램 스토리용</p>
+    <h2 id="shareTitle">케이크 카드가 완성됐어요</h2>
+    <div class="share-shot"><img id="sharePreview" alt="2027 새해 소원 케이크 이미지"></div>
+    <p class="sheet-note">이미지를 길게 눌러 저장하거나<br>아래 버튼을 눌러 저장해 주세요.<br>스토리에 올릴 때 <strong>@noojitarot</strong>을 태그해 주세요.</p>
+    <a class="btn btn-wine" id="shareDownload" download="nooji-2027-wish-cake.png" href="#">이미지 저장하기</a>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     data
+     ============================================================ */
+  var STORAGE_KEY = 'nooji-cake-prototype-v1';
+
+  /* candle slots on the cake top (viewBox 400 x 400 units) */
+  var SLOTS = [
+    { x: 100, y: 146, s: 0.86, r: -2.5 },  /* 0  back  */
+    { x: 150, y: 146, s: 0.86, r: 1.8 },   /* 1  back  */
+    { x: 200, y: 146, s: 0.86, r: -1.2 },  /* 2  back  */
+    { x: 250, y: 146, s: 0.86, r: 2.4 },   /* 3  back  */
+    { x: 300, y: 146, s: 0.86, r: -2.0 },  /* 4  back  */
+    { x: 124, y: 183, s: 1.0, r: 1.5 },    /* 5  front */
+    { x: 162, y: 183, s: 1.0, r: -1.8 },   /* 6  front */
+    { x: 200, y: 183, s: 1.0, r: 1.0 },    /* 7  front */
+    { x: 238, y: 183, s: 1.0, r: -1.4 },   /* 8  front */
+    { x: 276, y: 183, s: 1.0, r: 2.0 },    /* 9  front */
+    { x: 78, y: 165, s: 0.94, r: -3.0 },   /* 10 left  */
+    { x: 322, y: 165, s: 0.94, r: 3.0 }    /* 11 right */
+  ];
+  var FREE_ORDER = [7, 1, 3, 10, 11, 0, 2, 4, 5, 6, 8, 9];
+
+  var STYLES = {
+    cream:  { name: '크림 초',       body: '#FFF5E2', stroke: '#E4CCAD', shade: '#EFDCBF', cap: '#FFFCF5', drip: '#FFFCF5', dot: '#E7CDBB' },
+    indi:   { name: '인디핑크 초',   body: '#DCA8A8', stroke: '#C98E8E', shade: '#C98E8E', cap: '#F8E4E4', drip: '#F5DADA', dot: '#FFF4EC' },
+    clover: { name: '네잎클로버 초', body: '#35543F', stroke: '#2F4A39', shade: '#263D2F', cap: '#E1EBD9', drip: '#D6E3CC', dot: '#86AD8E' },
+    star:   { name: '별빛 초',       body: '#6E232B', stroke: '#551922', shade: '#551922', cap: '#F4E4C8', drip: '#EFD9B6', dot: '#F1D08A' },
+    berry:  { name: '딸기 초',       body: '#C85760', stroke: '#A53F49', shade: '#A53F49', cap: '#FFF1E2', drip: '#FFF1E2', dot: '#FFE7C4' }
+  };
+
+  /* seeded sample wishes on the cake */
+  var SEEDS = [
+    { id: 's1', nick: '누지', wish: '우리 누룽지들 모두 건강한 한 해 되길 🤍', style: 'cream',  lit: true, cheers: 3, slot: 0 },
+    { id: 's2', nick: '민지', wish: '올해 꼭 원하는 곳 이직 성공!',          style: 'indi',   lit: true, cheers: 2, slot: 2 },
+    { id: 's3', nick: '수현', wish: '가족 모두 웃을 일만 가득하길',          style: 'clover', lit: true, cheers: 1, slot: 4 },
+    { id: 's4', nick: '지우', wish: '2027년엔 나를 더 아껴 주는 한 해',      style: 'berry',  lit: true, cheers: 2, slot: 5 },
+    { id: 's5', nick: '하늘', wish: '좋아하는 사람과 오래오래 함께하기',      style: 'star',   lit: true, cheers: 0, slot: 6 },
+    { id: 's6', nick: '윤아', wish: '작은 행복이 매일 찾아오길',             style: 'cream',  lit: true, cheers: 1, slot: 8 },
+    { id: 's7', nick: '태오', wish: '준비한 일 모두 좋은 결실 맺기를',       style: 'clover', lit: true, cheers: 0, slot: 9 }
+  ];
+
+  var MATCH_SVG =
+    '<svg viewBox="0 0 24 44" aria-hidden="true" focusable="false">' +
+      '<rect x="16.6" y="9" width="3.4" height="33" rx="1.7" fill="#E2BC86" stroke="#C99C62" stroke-width="0.9" transform="rotate(22 18.3 26)"/>' +
+      '<ellipse cx="13.9" cy="8.6" rx="4.2" ry="5.2" fill="#B94550" stroke="#8E2F3A" stroke-width="0.9" transform="rotate(22 13.9 8.6)"/>' +
+      '<ellipse cx="13.1" cy="7" rx="1.6" ry="2.2" fill="#D96D74" opacity="0.9" transform="rotate(22 13.1 7)"/>' +
+      '<path d="M22.2 1.6 l0.9 2.4 2.4 0.9 -2.4 0.9 -0.9 2.4 -0.9 -2.4 -2.4 -0.9 2.4 -0.9 z" fill="#F1C977"/>' +
+    '</svg>';
+
+  /* ============================================================
+     state
+     ============================================================ */
+  var state = { added: [], overrides: {} };
+  var lightingId = null;
+  var currentCardId = null;
+  var selectedStyle = 'cream';
+  var shareUrl = null;
+  var shareBusy = false;
+  var lastFocus = null;
+  var openWrap = null;
+  var openTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  var candlesEl = $('candles'), cakeSvg = $('cakeSvg'), litEl = $('litCount'), toastEl = $('toast');
+  var plantWrap = $('plantWrap'), wishWrap = $('wishWrap'), shareWrap = $('shareWrap');
+  var plantSheet = $('plantSheet'), wishSheet = $('wishSheet'), shareSheet = $('shareSheet');
+  var plantForm = $('plantForm'), nickInput = $('nickInput'), wishInput = $('wishInput'), wishCount = $('wishCount');
+  var formErr = $('formErr'), styleGrid = $('styleGrid');
+  var wishMini = $('wishMini'), wishStyle = $('wishStyle'), wishTitle = $('wishTitle'), wishQuote = $('wishQuote');
+  var wishStatus = $('wishStatus'), wishStatusText = $('wishStatusText'), cheerPill = $('cheerPill'), wishCheer = $('wishCheer');
+  var cheerBtn = $('cheerBtn'), wishNote = $('wishNote');
+  var sharePreview = $('sharePreview'), shareDownload = $('shareDownload'), shareBtn = $('shareBtn'), shareBtnLabel = $('shareBtnLabel');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function loadState() {
+    state = { added: [], overrides: {} };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (obj && Array.isArray(obj.added)) {
+        state.added = obj.added.filter(function (c) {
+          return c && typeof c.id === 'string' && typeof c.nick === 'string' && typeof c.wish === 'string' &&
+            STYLES[c.style] && typeof c.slot === 'number' && c.slot >= 0 && c.slot < SLOTS.length && c.slot === Math.floor(c.slot);
+        }).map(function (c) {
+          return {
+            id: c.id, nick: Array.from(c.nick).slice(0, 10).join(''), wish: Array.from(c.wish).slice(0, 40).join(''),
+            style: c.style, lit: !!c.lit, cheers: Math.max(0, c.cheers | 0), slot: c.slot, createdAt: +c.createdAt || 0
+          };
+        });
+      }
+      if (obj && obj.overrides && typeof obj.overrides === 'object') {
+        var ov = {};
+        SEEDS.forEach(function (s) {
+          var o = obj.overrides[s.id];
+          if (o && typeof o === 'object') {
+            ov[s.id] = { cheers: Math.max(0, o.cheers | 0) };
+            if (typeof o.lit === 'boolean') ov[s.id].lit = o.lit;
+          }
+        });
+        state.overrides = ov;
+      }
+    } catch (e) {}
+    sanitizeAddedSlots();
+  }
+
+  function sanitizeAddedSlots() {
+    var used = {};
+    SEEDS.forEach(function (s) { used[s.slot] = true; });
+    var changed = false;
+    state.added.forEach(function (a) {
+      if (used[a.slot]) {
+        var free = -1;
+        for (var i = 0; i < SLOTS.length; i++) if (!used[i]) { free = i; break; }
+        a.slot = free; changed = true;
+      }
+      if (a.slot >= 0) used[a.slot] = true;
+    });
+    if (changed) {
+      state.added = state.added.filter(function (a) { return a.slot >= 0; });
+      save();
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function getAll() {
+    var list = SEEDS.map(function (s) {
+      var o = state.overrides[s.id] || {};
+      return {
+        id: s.id, nick: s.nick, wish: s.wish, style: s.style,
+        lit: (typeof o.lit === 'boolean' ? o.lit : s.lit),
+        cheers: (typeof o.cheers === 'number' ? o.cheers : s.cheers),
+        slot: s.slot, seed: true, createdAt: 0
+      };
+    });
+    state.added.forEach(function (a) {
+      list.push({ id: a.id, nick: a.nick, wish: a.wish, style: a.style, lit: !!a.lit, cheers: a.cheers || 0, slot: a.slot, seed: false, createdAt: a.createdAt || 0 });
+    });
+    return list;
+  }
+
+  function getCandle(id) {
+    var all = getAll();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+
+  function patchCandle(id, patch) {
+    var isSeed = SEEDS.some(function (s) { return s.id === id; });
+    if (isSeed) {
+      state.overrides[id] = Object.assign({}, state.overrides[id] || {}, patch);
+    } else {
+      for (var i = 0; i < state.added.length; i++) {
+        if (state.added[i].id === id) { Object.assign(state.added[i], patch); break; }
+      }
+    }
+    save();
+  }
+
+  function nextFreeSlot() {
+    var used = {};
+    getAll().forEach(function (c) { used[c.slot] = true; });
+    for (var i = 0; i < FREE_ORDER.length; i++) if (!used[FREE_ORDER[i]]) return FREE_ORDER[i];
+    return -1;
+  }
+
+  /* ============================================================
+     candle SVG art
+     ============================================================ */
+  function starPath(cx, cy, r) {
+    return 'M' + cx + ' ' + (cy - r) + ' Q' + cx + ' ' + cy + ' ' + (cx + r) + ' ' + cy +
+      ' Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy + r) +
+      ' Q' + cx + ' ' + cy + ' ' + (cx - r) + ' ' + cy +
+      ' Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy - r) + ' Z';
+  }
+
+  function candleSVG(c, opts) {
+    opts = opts || {};
+    var st = STYLES[c.style] || STYLES.cream;
+    var lit = !!c.lit;
+    var vb = opts.crop || '0 0 40 100';
+    var s = '<svg class="cs" viewBox="' + vb + '" aria-hidden="true" focusable="false">';
+    if (lit) {
+      s += '<circle class="cs-glow" cx="20" cy="24" r="25" fill="url(#cGlow)"/>';
+    }
+    /* wax body */
+    s += '<rect x="11" y="40" width="18" height="50" rx="3.2" fill="' + st.body + '" stroke="' + st.stroke + '" stroke-width="1.2"/>';
+    s += '<rect x="12.8" y="44" width="2.2" height="42" rx="1.1" fill="#FFFFFF" opacity="0.32"/>';
+    s += '<path d="M23.4 40.5 h2.8 a2.6 2.6 0 0 1 2.6 2.6 v44.6 a2.5 2.5 0 0 1 -2.5 2.5 h-2.9 z" fill="' + st.shade + '" opacity="0.5"/>';
+    /* melted top cap + drips */
+    s += '<ellipse cx="20" cy="40" rx="9" ry="3.2" fill="' + st.cap + '" stroke="' + st.stroke + '" stroke-width="1"/>';
+    s += '<rect x="11.8" y="38.6" width="3.4" height="11.4" rx="1.7" fill="' + st.drip + '"/>';
+    s += '<rect x="16.2" y="38.6" width="3.8" height="15.4" rx="1.9" fill="' + st.drip + '"/>';
+    s += '<rect x="22.6" y="38.6" width="3.6" height="10" rx="1.8" fill="' + st.drip + '"/>';
+    s += '<rect x="26" y="38.6" width="3" height="7.6" rx="1.5" fill="' + st.drip + '"/>';
+
+    /* style decorations */
+    if (c.style === 'cream') {
+      s += '<path d="M11.4 55.5 h17.2 M11.4 59.5 h17.2" stroke="' + st.dot + '" stroke-width="1" opacity="0.85"/>';
+      s += '<circle cx="20" cy="67.5" r="1.5" fill="#E3B9A8"/>';
+      s += '<path d="' + starPath(20, 75, 2.1) + '" fill="#E3B9A8"/>';
+    } else if (c.style === 'indi') {
+      s += '<path d="M11.4 51.5 q4.3 3 8.6 0 q4.3 3 8.6 0" fill="none" stroke="#FFF4EC" stroke-width="1" opacity="0.85"/>';
+      s += '<circle cx="20" cy="59" r="1.4" fill="' + st.dot + '"/><circle cx="20" cy="65.5" r="1.4" fill="' + st.dot + '"/><circle cx="20" cy="72" r="1.4" fill="' + st.dot + '"/><circle cx="20" cy="78.5" r="1.4" fill="' + st.dot + '"/>';
+    } else if (c.style === 'clover') {
+      var ccx = 20, ccy = 63;
+      s += '<g fill="' + st.dot + '"><circle cx="' + (ccx - 2.5) + '" cy="' + (ccy - 2.5) + '" r="2.5"/><circle cx="' + (ccx + 2.5) + '" cy="' + (ccy - 2.5) + '" r="2.5"/><circle cx="' + (ccx - 2.5) + '" cy="' + (ccy + 2.5) + '" r="2.5"/><circle cx="' + (ccx + 2.5) + '" cy="' + (ccy + 2.5) + '" r="2.5"/></g>';
+      s += '<circle cx="' + ccx + '" cy="' + ccy + '" r="1.2" fill="#E7C47E"/>';
+      s += '<path d="M' + ccx + ' ' + (ccy + 3.6) + ' q1.6 3.4 -0.8 6.6" fill="none" stroke="' + st.dot + '" stroke-width="1.3" stroke-linecap="round"/>';
+    } else if (c.style === 'star') {
+      s += '<path d="' + starPath(15.5, 52, 2.1) + '" fill="' + st.dot + '"/>';
+      s += '<path d="' + starPath(24.4, 59.5, 2.6) + '" fill="' + st.dot + '"/>';
+      s += '<path d="' + starPath(16.2, 69.5, 2.0) + '" fill="' + st.dot + '"/>';
+      s += '<circle cx="23.4" cy="74" r="1" fill="' + st.dot + '"/><circle cx="20" cy="47.6" r="0.9" fill="' + st.dot + '" opacity="0.9"/>';
+    } else if (c.style === 'berry') {
+      s += '<g fill="' + st.dot + '"><ellipse cx="14.8" cy="53" rx="0.9" ry="1.2"/><ellipse cx="22" cy="51.5" rx="0.9" ry="1.2"/><ellipse cx="17.6" cy="59.5" rx="0.9" ry="1.2"/><ellipse cx="24" cy="61" rx="0.9" ry="1.2"/><ellipse cx="14.2" cy="66.5" rx="0.9" ry="1.2"/><ellipse cx="21.2" cy="68.5" rx="1" ry="1.3"/><ellipse cx="17.2" cy="76" rx="0.9" ry="1.2"/><ellipse cx="23.2" cy="77.5" rx="0.9" ry="1.2"/></g>';
+      s += '<path d="M19.6 39.5 C 16 36.5 12 37 10.6 39.6 C 13 41 16.6 41 19.6 40.4 Z" fill="#4F7A5B" stroke="#3E664B" stroke-width="0.6"/>';
+      s += '<path d="M20.4 39.5 C 24 36.5 28 37 29.4 39.6 C 27 41 23.4 41 20.4 40.4 Z" fill="#4F7A5B" stroke="#3E664B" stroke-width="0.6"/>';
+    }
+
+    /* wick */
+    s += '<line x1="20" y1="40" x2="20" y2="31" stroke="#4B3A33" stroke-width="1.8" stroke-linecap="round"/>';
+
+    /* flame */
+    if (lit) {
+      s += '<g class="cs-flame">' +
+        '<path d="M20 6 C 27.4 15.2 28.8 23 20 32 C 11.2 23 12.6 15.2 20 6 Z" fill="url(#cFlame)"/>' +
+        '<path d="M20 16.8 C 24.2 22 24.2 26.6 20 30.6 C 15.8 26.6 15.8 22 20 16.8 Z" fill="#FFE9A6"/>' +
+        '<path d="M20 23 C 22 25.6 22 28.2 20 30.2 C 18 28.2 18 25.6 20 23 Z" fill="#FFFDF4"/>' +
+      '</g>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  /* ============================================================
+     render
+     ============================================================ */
+  function renderCandles() {
+    var all = getAll().slice().sort(function (a, b) {
+      var ya = SLOTS[a.slot].y, yb = SLOTS[b.slot].y;
+      return ya - yb || a.slot - b.slot;
+    });
+    var html = '';
+    all.forEach(function (c, i) {
+      var sl = SLOTS[c.slot];
+      var edge = sl.x < 110 ? ' edge-l' : (sl.x > 290 ? ' edge-r' : '');
+      var target = c.id === lightingId;
+      var cheer = Math.max(0, Math.min(3, c.cheers || 0));
+      var cls = 'candle-slot' + edge + (target ? ' is-target' : '') + (c.lit ? ' is-lit' : ' is-unlit');
+      var delay = (-((i * 0.37) % 2.6)).toFixed(2);
+      html += '<div class="' + cls + '" data-id="' + esc(c.id) + '" data-cheer="' + cheer + '" style="left:' + (sl.x / 4).toFixed(2) + '%;top:' + (sl.y / 4).toFixed(2) + '%;--s:' + sl.s + ';--r:' + sl.r + 'deg;--d:' + delay + 's;z-index:' + Math.round(sl.y) + '">';
+      html += '<button type="button" class="candle-btn" aria-label="' + esc(c.nick) + ' 님의 소원 초, ' + STYLES[c.style].name + (c.lit ? ', 불 켜짐' : ', 불 꺼짐') + (c.cheers ? ', 응원 불씨 ' + c.cheers : '') + '">' + candleSVG(c) + '</button>';
+      if (target) {
+        html += '<span class="hint-bubble" role="status">초 끝을 톡 누르거나<br>성냥을 대서 불을 붙여 주세요 🔥</span>';
+        html += '<button type="button" class="match-btn" aria-label="성냥으로 불 붙이기">' + MATCH_SVG + '</button>';
+      }
+      html += '</div>';
+    });
+    candlesEl.innerHTML = html;
+  }
+
+  function updateCounter(animate) {
+    var n = getAll().filter(function (c) { return c.lit; }).length;
+    litEl.textContent = String(n);
+    if (animate) {
+      litEl.classList.remove('pop');
+      void litEl.offsetWidth;
+      litEl.classList.add('pop');
+    }
+  }
+
+  function buildStyleGrid() {
+    var html = '';
+    Object.keys(STYLES).forEach(function (k) {
+      var st = STYLES[k];
+      var checked = k === selectedStyle;
+      html += '<button type="button" class="style-opt" role="radio" aria-checked="' + (checked ? 'true' : 'false') + '" data-style="' + k + '">' +
+        '<span class="style-mini">' + candleSVG({ style: k, lit: false }, { crop: '4 34 32 56' }) + '</span>' +
+        '<span class="style-lbl">' + st.name + '</span></button>';
+    });
+    styleGrid.innerHTML = html;
+  }
+
+  /* ============================================================
+     sheets
+     ============================================================ */
+  function openSheet(wrap, focusSel) {
+    if (openWrap === wrap) return;
+    if (openWrap) closeSheet(true);
+    if (lightingId) { lightingId = null; renderCandles(); }
+    lastFocus = document.activeElement;
+    openWrap = wrap;
+    if (openTimer) { clearTimeout(openTimer); openTimer = null; }
+    wrap.hidden = false;
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (openWrap === wrap) wrap.classList.add('is-open');
+      });
+    });
+    var sheet = wrap.querySelector('.sheet');
+    var target = (focusSel && wrap.querySelector(focusSel)) || sheet;
+    setTimeout(function () { if (target && target.focus) try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }, 60);
+  }
+
+  function closeSheet(instant) {
+    if (!openWrap) return;
+    var w = openWrap;
+    openWrap = null;
+    if (openTimer) { clearTimeout(openTimer); openTimer = null; }
+    w.classList.remove('is-open');
+    document.body.classList.remove('no-scroll');
+    if (w === wishWrap) currentCardId = null;
+    if (instant) {
+      w.hidden = true;
+    } else {
+      openTimer = setTimeout(function () {
+        if (!w.classList.contains('is-open')) w.hidden = true;
+        openTimer = null;
+      }, 300);
+    }
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    lastFocus = null;
+  }
+
+  [plantWrap, wishWrap, shareWrap].forEach(function (w) {
+    w.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) closeSheet();
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (openWrap) { closeSheet(); return; }
+      if (lightingId) { lightingId = null; renderCandles(); }
+    }
+  });
+
+  /* ============================================================
+     toast
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ============================================================
+     soft WebAudio chimes (subtle, never intrusive)
+     ============================================================ */
+  var actx = null;
+  function chime(kind) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime + 0.01;
+      var notes = kind === 'cheer' ? [987.77, 1318.51] : [1318.51, 1760.0, 2217.46];
+      var peak = kind === 'cheer' ? 0.022 : 0.034;
+      notes.forEach(function (f, i) {
+        var o = actx.createOscillator();
+        var g = actx.createGain();
+        o.type = 'sine';
+        o.frequency.value = f;
+        var t = t0 + i * 0.075;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'cheer' ? 0.55 : 0.95));
+        o.connect(g);
+        g.connect(actx.destination);
+        o.start(t);
+        o.stop(t + 1.05);
+      });
+    } catch (e) {}
+  }
+
+  /* ============================================================
+     ignition & lighting mode
+     ============================================================ */
+  function sparkBurst(parent) {
+    var nodes = [];
+    var burst = document.createElement('span');
+    burst.className = 'burst';
+    parent.appendChild(burst);
+    nodes.push(burst);
+    for (var i = 0; i < 8; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'spark';
+      sp.style.setProperty('--a', (i * 45 + 12) + 'deg');
+      sp.style.animationDelay = (i * 0.012) + 's';
+      parent.appendChild(sp);
+      nodes.push(sp);
+    }
+    setTimeout(function () {
+      nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    }, 950);
+  }
+
+  function startLighting(id) {
+    var c = getCandle(id);
+    if (!c || c.lit) return;
+    lightingId = id;
+    renderCandles();
+    var el = candlesEl.querySelector('.candle-slot[data-id="' + id + '"]');
+    if (el && el.getBoundingClientRect) {
+      var r = el.getBoundingClientRect();
+      if (r.top < 150 || r.bottom > window.innerHeight - 60) {
+        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+  }
+
+  function ignite(id) {
+    var c = getCandle(id);
+    if (!c || c.lit) return;
+    patchCandle(id, { lit: true });
+    lightingId = null;
+    renderCandles();
+    updateCounter(true);
+    chime('light');
+    var el = candlesEl.querySelector('.candle-slot[data-id="' + id + '"]');
+    if (el) sparkBurst(el);
+    toast('소원 불빛이 켜졌어요 🔥');
+  }
+
+  /* ============================================================
+     candle events
+     ============================================================ */
+  candlesEl.addEventListener('click', function (e) {
+    var slotEl = e.target.closest('.candle-slot');
+    if (!slotEl) return;
+    var id = slotEl.getAttribute('data-id');
+    if (e.target.closest('.match-btn')) { ignite(id); return; }
+    if (e.target.closest('.candle-btn')) {
+      if (lightingId && id === lightingId) { ignite(id); return; }
+      if (lightingId) { lightingId = null; renderCandles(); }
+      openWish(id);
+    }
+  });
+
+  /* ============================================================
+     wish card
+     ============================================================ */
+  function fillWish(c) {
+    wishMini.innerHTML = candleSVG(c, { crop: '6 2 28 98' });
+    wishStyle.textContent = STYLES[c.style].name;
+    wishTitle.textContent = c.nick + ' 님의 소원';
+    wishQuote.textContent = '“' + c.wish + '”';
+    wishCheer.textContent = String(c.cheers || 0);
+    if (c.lit) {
+      wishStatus.classList.remove('off');
+      wishStatusText.textContent = '불빛이 켜져 있어요';
+      cheerPill.hidden = false;
+      cheerBtn.textContent = '응원 불씨 보태기 🔥';
+      cheerBtn.classList.remove('cheered');
+      wishNote.textContent = '불씨를 보탤수록 초의 불빛이 더 환하게 타올라요.';
+    } else {
+      wishStatus.classList.add('off');
+      wishStatusText.textContent = '아직 불이 꺼져 있어요';
+      cheerPill.hidden = true;
+      cheerBtn.textContent = '초에 불 붙이기 🔥';
+      cheerBtn.classList.remove('cheered');
+      wishNote.textContent = '초를 톡 눌러 불을 붙이면 소원 불빛이 켜져요.';
+    }
+  }
+
+  function openWish(id) {
+    var c = getCandle(id);
+    if (!c) return;
+    currentCardId = id;
+    fillWish(c);
+    openSheet(wishWrap, null);
+  }
+
+  cheerBtn.addEventListener('click', function () {
+    if (!currentCardId) return;
+    var c = getCandle(currentCardId);
+    if (!c) return;
+    if (!c.lit) {
+      var id = c.id;
+      closeSheet();
+      startLighting(id);
+      return;
+    }
+    patchCandle(c.id, { cheers: (c.cheers || 0) + 1 });
+    chime('cheer');
+    var updated = getCandle(c.id) || c;
+    renderCandles();
+    fillWish(updated);
+    cheerBtn.classList.add('cheered');
+    cheerBtn.textContent = '불씨를 보탰어요! 🔥';
+    if (cheerBtn._t) clearTimeout(cheerBtn._t);
+    cheerBtn._t = setTimeout(function () {
+      cheerBtn.classList.remove('cheered');
+      var now = currentCardId === updated.id ? getCandle(updated.id) : null;
+      if (now && now.lit) { cheerBtn.textContent = '응원 불씨 보태기 🔥'; }
+    }, 1300);
+    var el = candlesEl.querySelector('.candle-slot[data-id="' + updated.id + '"]');
+    if (el) sparkBurst(el);
+    toast('응원 불씨를 보탰어요 🔥');
+  });
+
+  /* ============================================================
+     plant sheet
+     ============================================================ */
+  $('plantBtn').addEventListener('click', function () {
+    formErr.hidden = true;
+    openSheet(plantWrap, null);
+  });
+
+  styleGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('.style-opt');
+    if (!b) return;
+    selectedStyle = b.getAttribute('data-style');
+    Array.prototype.forEach.call(styleGrid.querySelectorAll('.style-opt'), function (x) {
+      x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+    });
+  });
+
+  wishInput.addEventListener('input', function () {
+    var arr = Array.from(wishInput.value);
+    if (arr.length > 40) {
+      arr = arr.slice(0, 40);
+      wishInput.value = arr.join('');
+    }
+    wishCount.textContent = String(arr.length);
+    formErr.hidden = true;
+  });
+  nickInput.addEventListener('input', function () { formErr.hidden = true; });
+
+  plantForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nick = nickInput.value.replace(/\s+/g, ' ').trim();
+    var wish = wishInput.value.replace(/\s+/g, ' ').trim();
+    if (!nick || !wish) {
+      formErr.textContent = '닉네임과 소원을 모두 적어 주세요.';
+      formErr.hidden = false;
+      if (!nick) nickInput.focus(); else wishInput.focus();
+      return;
+    }
+    var slot = nextFreeSlot();
+    if (slot < 0) {
+      closeSheet();
+      toast('케이크가 소원으로 가득 찼어요 🎂');
+      return;
+    }
+    var c = {
+      id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      nick: Array.from(nick).slice(0, 10).join(''),
+      wish: Array.from(wish).slice(0, 40).join(''),
+      style: STYLES[selectedStyle] ? selectedStyle : 'cream',
+      lit: false,
+      cheers: 0,
+      slot: slot,
+      createdAt: Date.now()
+    };
+    state.added.push(c);
+    save();
+    closeSheet();
+    nickInput.value = '';
+    wishInput.value = '';
+    wishCount.textContent = '0';
+    formErr.hidden = true;
+    renderCandles();
+    updateCounter(false);
+    startLighting(c.id);
+  });
+
+  /* ============================================================
+     share card (HTML5 Canvas PNG)
+     ============================================================ */
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('image load failed: ' + src)); };
+      img.src = src;
+    });
+  }
+
+  function svgToImage(svgEl, size) {
+    return new Promise(function (resolve, reject) {
+      var clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', String(size));
+      clone.setAttribute('height', String(size));
+      clone.removeAttribute('style');
+      var xml = new XMLSerializer().serializeToString(clone);
+      var url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function (e) { URL.revokeObjectURL(url); reject(e); };
+      img.src = url;
+    });
+  }
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var words = String(text).split(/\s+/).filter(function (w) { return w.length; });
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+      if (line) { lines.push(line); line = ''; }
+      if (ctx.measureText(w).width <= maxW) { line = w; continue; }
+      var chars = Array.from(w), chunk = '';
+      for (var j = 0; j < chars.length; j++) {
+        var t2 = chunk + chars[j];
+        if (ctx.measureText(t2).width > maxW && chunk) { lines.push(chunk); chunk = chars[j]; }
+        else chunk = t2;
+      }
+      line = chunk;
+    }
+    if (line) lines.push(line);
+    if (lines.length > 3) {
+      lines = lines.slice(0, 3);
+      lines[2] = Array.from(lines[2]).slice(0, -1).join('') + '…';
+    }
+    return lines;
+  }
+
+  function drawStarShape(ctx, cx, cy, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+    ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+    ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+    ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawCandleCanvas(ctx, c, px, py, u) {
+    var st = STYLES[c.style] || STYLES.cream;
+    var bx = px - 9 * u, by = py - 60 * u, bw = 18 * u, bh = 50 * u;
+    var i;
+    if (c.lit) {
+      var gr = ctx.createRadialGradient(px, py - 78 * u, 0, px, py - 78 * u, 27 * u);
+      gr.addColorStop(0, 'rgba(255,196,104,0.55)');
+      gr.addColorStop(0.5, 'rgba(255,170,80,0.16)');
+      gr.addColorStop(1, 'rgba(255,170,80,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(px, py - 78 * u, 27 * u, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    /* body */
+    rr(ctx, bx, by, bw, bh, 3.2 * u);
+    ctx.fillStyle = st.body; ctx.fill();
+    ctx.lineWidth = Math.max(1.1, 1.2 * u); ctx.strokeStyle = st.stroke; ctx.stroke();
+    /* highlight */
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    rr(ctx, px - 7.2 * u, py - 56 * u, 2.2 * u, 42 * u, 1.1 * u); ctx.fill();
+    /* shade */
+    ctx.save();
+    rr(ctx, bx, by, bw, bh, 3.2 * u); ctx.clip();
+    ctx.globalAlpha = 0.5; ctx.fillStyle = st.shade;
+    ctx.fillRect(px + 3.2 * u, by, 6 * u, bh);
+    ctx.restore();
+    /* top cap */
+    ctx.beginPath();
+    ctx.ellipse(px, by, 9 * u, 3.2 * u, 0, 0, Math.PI * 2);
+    ctx.fillStyle = st.cap; ctx.fill();
+    ctx.lineWidth = Math.max(1, 0.9 * u); ctx.strokeStyle = st.stroke; ctx.stroke();
+    /* drips */
+    ctx.fillStyle = st.drip;
+    var drips = [[-7.6, 10, 3.4], [-1.8, 14, 3.8], [4.4, 10, 3.6], [7.8, 7.6, 3]];
+    for (i = 0; i < drips.length; i++) {
+      var d = drips[i];
+      rr(ctx, px + d[0] * u, by - 1.4 * u, d[2] * u, (d[1] + 1.4) * u, d[2] / 2 * u);
+      ctx.fill();
+    }
+    /* style decorations */
+    if (c.style === 'cream') {
+      ctx.strokeStyle = st.dot; ctx.lineWidth = Math.max(1, 1 * u); ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(px - 8.6 * u, py - 44.5 * u); ctx.lineTo(px + 8.6 * u, py - 44.5 * u);
+      ctx.moveTo(px - 8.6 * u, py - 40.5 * u); ctx.lineTo(px + 8.6 * u, py - 40.5 * u);
+      ctx.stroke();
+      ctx.fillStyle = '#E3B9A8';
+      ctx.beginPath(); ctx.arc(px, py - 32.5 * u, 1.5 * u, 0, Math.PI * 2); ctx.fill();
+      drawStarShape(ctx, px, py - 25 * u, 2.1 * u, '#E3B9A8');
+    } else if (c.style === 'indi') {
+      ctx.fillStyle = st.dot;
+      var dys = [-41, -34.5, -28, -21.5];
+      for (i = 0; i < dys.length; i++) { ctx.beginPath(); ctx.arc(px, py + dys[i] * u, 1.4 * u, 0, Math.PI * 2); ctx.fill(); }
+    } else if (c.style === 'clover') {
+      var pts = [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]];
+      ctx.fillStyle = st.dot;
+      for (i = 0; i < pts.length; i++) { ctx.beginPath(); ctx.arc(px + pts[i][0] * u, py - 37 * u + pts[i][1] * u, 2.5 * u, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = '#E7C47E';
+      ctx.beginPath(); ctx.arc(px, py - 37 * u, 1.2 * u, 0, Math.PI * 2); ctx.fill();
+    } else if (c.style === 'star') {
+      drawStarShape(ctx, px - 4.5 * u, py - 48 * u, 2.1 * u, st.dot);
+      drawStarShape(ctx, px + 4.4 * u, py - 40.5 * u, 2.6 * u, st.dot);
+      drawStarShape(ctx, px - 3.8 * u, py - 30.5 * u, 2.0 * u, st.dot);
+    } else if (c.style === 'berry') {
+      ctx.fillStyle = st.dot;
+      var seeds = [[-5.2, -47], [2, -48.5], [-2.4, -40.5], [4, -39], [-5.8, -33.5], [1.2, -31.5], [-2.8, -24], [3.2, -22.5]];
+      for (i = 0; i < seeds.length; i++) {
+        ctx.beginPath(); ctx.ellipse(px + seeds[i][0] * u, py + seeds[i][1] * u, 0.9 * u, 1.2 * u, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#4F7A5B';
+      ctx.beginPath(); ctx.ellipse(px - 6 * u, py - 60 * u, 4 * u, 1.8 * u, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(px + 6 * u, py - 60 * u, 4 * u, 1.8 * u, 0.3, 0, Math.PI * 2); ctx.fill();
+    }
+    /* wick */
+    ctx.strokeStyle = '#4B3A33'; ctx.lineWidth = 1.8 * u; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(px, by); ctx.lineTo(px, py - 69 * u); ctx.stroke();
+    /* flame */
+    if (c.lit) {
+      var fl = 1 + Math.min(c.cheers || 0, 3) * 0.07;
+      var fy = py - 68 * u;
+      ctx.save();
+      ctx.translate(px, fy);
+      ctx.scale(fl, fl);
+      var fg = ctx.createLinearGradient(0, -26 * u, 0, 0);
+      fg.addColorStop(0, '#FFC15A'); fg.addColorStop(0.55, '#FF9E3D'); fg.addColorStop(1, '#F0772F');
+      ctx.beginPath();
+      ctx.moveTo(0, -27 * u);
+      ctx.bezierCurveTo(8.5 * u, -18 * u, 8 * u, -6 * u, 0, 0);
+      ctx.bezierCurveTo(-8 * u, -6 * u, -8.5 * u, -18 * u, 0, -27 * u);
+      ctx.closePath(); ctx.fillStyle = fg; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, -16 * u);
+      ctx.bezierCurveTo(4.2 * u, -11 * u, 4 * u, -4 * u, 0, -1.2 * u);
+      ctx.bezierCurveTo(-4 * u, -4 * u, -4.2 * u, -11 * u, 0, -16 * u);
+      ctx.closePath(); ctx.fillStyle = '#FFE9A6'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, -9 * u);
+      ctx.bezierCurveTo(2.2 * u, -6 * u, 2 * u, -2.5 * u, 0, -0.6 * u);
+      ctx.bezierCurveTo(-2 * u, -2.5 * u, -2.2 * u, -6 * u, 0, -9 * u);
+      ctx.closePath(); ctx.fillStyle = '#FFFDF4'; ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function shareWishSource() {
+    var own = getAll().filter(function (c) { return !c.seed; });
+    if (own.length) {
+      own.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      return { label: own[0].nick + ' 님의 소원', text: own[0].wish };
+    }
+    var s1 = getCandle('s1');
+    if (s1) return { label: s1.nick + ' 님의 소원', text: s1.wish };
+    return { label: '2027 새해 소원', text: '모두의 소원이 반짝이는 한 해가 되길' };
+  }
+
+  function renderShareCard() {
+    var W = 1080, H = 1350;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var fontReady = function () {
+      try { return document.fonts.ready; } catch (e) { return Promise.resolve(); }
+    };
+    return fontReady().then(function () {
+      var loads = [];
+      try {
+        loads.push(document.fonts.load('600 56px MaruBuri'));
+        loads.push(document.fonts.load('500 42px MaruBuri'));
+        loads.push(document.fonts.load('700 30px Pretendard'));
+        loads.push(document.fonts.load('600 26px Pretendard'));
+      } catch (e) {}
+      return Promise.all(loads.map(function (p) { return p.catch(function () {}); }));
+    }).then(function () {
+      return svgToImage(cakeSvg, 800);
+    }).then(function (cakeImg) {
+      /* paper background */
+      ctx.fillStyle = '#FBF8F3';
+      ctx.fillRect(0, 0, W, H);
+      ctx.save();
+      ctx.fillStyle = 'rgba(201,142,142,0.10)';
+      var row = 0;
+      for (var y = 14; y < H; y += 26, row++) {
+        for (var x = (row % 2 ? 14 : 27); x < W; x += 26) {
+          ctx.beginPath(); ctx.arc(x, y, 1.1, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+      /* warm halo behind the cake */
+      ctx.save();
+      ctx.translate(540, 620); ctx.scale(1, 0.82);
+      var halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 500);
+      halo.addColorStop(0, 'rgba(255,206,140,0.42)');
+      halo.addColorStop(0.6, 'rgba(255,206,140,0.12)');
+      halo.addColorStop(1, 'rgba(255,206,140,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(0, 0, 500, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      /* dashed keepsake frame */
+      ctx.save();
+      ctx.strokeStyle = 'rgba(201,142,142,0.55)'; ctx.lineWidth = 2.5; ctx.setLineDash([10, 10]);
+      rr(ctx, 26, 26, W - 52, H - 52, 34); ctx.stroke();
+      ctx.restore();
+      /* logo */
+      return loadImage('../assets/title-logo.png').then(function (logo) {
+        var lw = 250, lh = lw * logo.naturalHeight / logo.naturalWidth;
+        ctx.drawImage(logo, (W - lw) / 2, 44, lw, lh);
+      }, function () {}).then(function () {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        /* corner sparkles */
+        ctx.fillStyle = 'rgba(201,161,91,0.85)';
+        ctx.font = "400 34px 'MaruBuri', serif";
+        ctx.fillText('✦', 86, 130);
+        ctx.fillText('✦', W - 86, 130);
+        /* title */
+        ctx.fillStyle = '#6E232B';
+        ctx.font = "600 56px 'MaruBuri', 'Apple SD Gothic Neo', serif";
+        ctx.fillText('2027 새해 소원 케이크', W / 2, 236);
+        var litN = getAll().filter(function (c) { return c.lit; }).length;
+        ctx.fillStyle = '#A2646A';
+        ctx.font = "600 27px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText('지금까지 ' + litN + '개의 소원 불빛이 켜졌어요', W / 2, 286);
+        /* cake illustration */
+        var ks = 1.7, kx = 200, ky = 292, ksize = 400 * ks;
+        ctx.drawImage(cakeImg, kx, ky, ksize, ksize);
+        /* candles */
+        var all = getAll().slice().sort(function (a, b) { return SLOTS[a.slot].y - SLOTS[b.slot].y || a.slot - b.slot; });
+        all.forEach(function (c) {
+          var sl = SLOTS[c.slot];
+          drawCandleCanvas(ctx, c, kx + sl.x * ks, ky + sl.y * ks, ks * sl.s);
+        });
+        /* wish panel */
+        var src = shareWishSource();
+        var px = 70, py = 968, pw = W - 140, ph = 258;
+        ctx.save();
+        ctx.shadowColor = 'rgba(110,35,43,0.14)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+        rr(ctx, px, py, pw, ph, 30);
+        ctx.fillStyle = '#FFFDF8'; ctx.fill();
+        ctx.restore();
+        rr(ctx, px, py, pw, ph, 30);
+        ctx.strokeStyle = 'rgba(201,142,142,0.55)'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#B4746D';
+        ctx.font = "700 28px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText(src.label, W / 2, py + 58);
+        /* quote */
+        ctx.fillStyle = '#3D2B25';
+        var qFont = 42, lines, lh = 60, guard = 0;
+        do {
+          ctx.font = "500 " + qFont + "px 'MaruBuri', 'Apple SD Gothic Neo', serif";
+          lines = wrapLines(ctx, src.text, pw - 120);
+          if (lines.length <= 2) break;
+          qFont -= 2;
+          guard++;
+        } while (qFont > 30 && guard < 12);
+        lh = lines.length <= 2 ? 60 : 48;
+        var totalH = lines.length * lh;
+        var startBaseline = py + 108 + (ph - 108 - totalH) / 2 + qFont * 0.8;
+        lines.forEach(function (ln, i) {
+          ctx.fillText(ln, W / 2, startBaseline + i * lh);
+        });
+        /* footer */
+        ctx.fillStyle = '#6E232B';
+        ctx.font = "700 36px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText('@noojitarot', W / 2, 1274);
+        ctx.fillStyle = '#9E8779';
+        ctx.font = "600 22px 'Pretendard', 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText('인스타 스토리에서 태그해 주세요 · noojitarot.github.io/2027-new-year/cake', W / 2, 1308);
+      });
+    }).then(function () {
+      return new Promise(function (resolve, reject) {
+        try {
+          canvas.toBlob(function (blob) {
+            if (blob) resolve(blob); else reject(new Error('empty blob'));
+          }, 'image/png');
+        } catch (e) { reject(e); }
+      });
+    });
+  }
+
+  shareBtn.addEventListener('click', function () {
+    if (shareBusy) return;
+    shareBusy = true;
+    shareBtn.disabled = true;
+    shareBtnLabel.textContent = '카드 만드는 중...';
+    renderShareCard().then(function (blob) {
+      if (shareUrl) { try { URL.revokeObjectURL(shareUrl); } catch (e) {} }
+      shareUrl = URL.createObjectURL(blob);
+      sharePreview.src = shareUrl;
+      shareDownload.href = shareUrl;
+      openSheet(shareWrap, null);
+    }).catch(function (err) {
+      if (window.console && console.error) console.error('share card failed', err);
+      toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }).then(function () {
+      shareBusy = false;
+      shareBtn.disabled = false;
+      shareBtnLabel.textContent = '케이크 이미지 저장하기';
+    });
+  });
+
+  shareDownload.addEventListener('click', function () {
+    toast('이미지를 저장하고 @noojitarot을 태그해 주세요 🤍');
+  });
+
+  /* ============================================================
+     init
+     ============================================================ */
+  loadState();
+  buildStyleGrid();
+  renderCandles();
+  updateCounter(false);
+})();
+</script>
+</body>
+</html>
