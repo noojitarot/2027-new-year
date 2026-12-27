@@ -1666,6 +1666,7 @@ body[data-view="letter"] .letter-view {
   text-wrap: balance;
 }
 .locked-lead b { font-weight: 600; color: #96534D; }
+.locked-lead a { color: #96534D; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2.5px; }
 .locked-links { display: grid; gap: 6px; }
 .locked-link {
   display: flex;
@@ -2188,7 +2189,7 @@ body[data-view="letter"] .letter-view {
               <p class="locked-title">후기 남기고<br>히든 메시지 읽기</p>
             </div>
             <div class="locked-guide">
-              <p class="locked-lead">오픈채팅에 <b>소감</b> 또는 네이버 구매 <b>후기</b>를 남겨주시면<br>확인 후 카드를 바로 열어드려요.</p>
+              <p class="locked-lead">오픈채팅 <b>소감</b>, 네이버 구매 <b>후기</b>,<br>인스타(<a href="https://www.instagram.com/noojitarot/" target="_blank" rel="noopener">@noojitarot</a>) 스토리·게시글 <b>태그</b> 등<br>여러분만의 후기를 들려주시면<br>확인 후 히든 메시지를 열어볼 수 있어요.</p>
               <div class="locked-links">
                 <a class="locked-link locked-link-kakao" href="https://open.kakao.com/o/sPqfp70i" target="_blank" rel="noopener">오픈채팅 바로가기&nbsp;→</a>
                 <a class="locked-link locked-link-naver" href="https://naver.me/FfsTJorb" target="_blank" rel="noopener">네이버 구매 후기 남기러 가기&nbsp;→</a>
@@ -2196,7 +2197,7 @@ body[data-view="letter"] .letter-view {
             </div>
           </div>
         </figure>
-        <p class="mindset-locked-note">오픈채팅 · 네이버 구매 후기 또는 인스타(@noojitarot) 스토리·게시글 태그로<br>소감을 남겨주시면 확인 후 카드를 바로 열어드려요.</p>
+        <p class="mindset-locked-note">오픈채팅 소감, 네이버 구매 후기, 인스타(@noojitarot) 스토리·게시글 태그 등<br>여러분만의 후기를 들려주시면 확인 후 히든 메시지를 열어볼 수 있어요.</p>
         <!-- PDF keepsake / print: the mindset message is printed right under the card photo once written -->
         <div class="chapter-reading mindset-reading" id="mindsetReading">
           <p>[작성 중]</p>
@@ -2233,8 +2234,8 @@ body[data-view="letter"] .letter-view {
      Sample (누룽지 님): REVIEW_UNLOCKED = true → anyone can scratch / flip the heart card.
      A real guest whose open-chat 소감 is not confirmed yet: set REVIEW_UNLOCKED = false
      (or add ?locked=1 to their link while testing) → the card shows the soft-locked heart,
-     how to leave a 소감 in the open chat or a 후기 on NAVER Map, and the two buttons
-     (open chat '누지타로 4번 채널' / NAVER Map review). */
+     how to leave a review (open chat 소감, NAVER review, Instagram story/post tag), and the two buttons
+     (open chat '누지타로 4번 채널' / NAVER review). */
   (function applyGuestName() {
     var g1el = document.getElementById('guestName');
     if (g1el) g1el.textContent = GUEST_NAME;
