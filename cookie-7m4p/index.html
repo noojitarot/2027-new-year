@@ -1418,7 +1418,7 @@ body[data-view="letter"] .letter-view {
 
 /* ---------- 06 새해에 필요한 마인드셋: one big HEART-shaped card ----------
    The whole card is a single heart (clip-path polygon shared by both faces):
-   front = 9 of Cups photo under a silver foil you rub off with a finger,
+   front = 9 of Pentacles photo under a silver foil you rub off with a finger,
    back  = clean rose-burgundy paper heart (no inner line) with the mindset message in MaruBuri. */
 .mindset-chapter .chapter-photo { margin-bottom: 46px; }
 .mindset-card-wrap {
@@ -1612,6 +1612,14 @@ body[data-view="letter"] .letter-view {
   letter-spacing: 0.16em;
   color: rgba(233, 205, 153, 0.86);
 }
+/* 06 쿠키 님 메시지: a longer mindset message on the bookmark back, so it is set a touch smaller
+   and airier to stay inside the heart */
+.bookmark-card.is-long { padding: 16% 11% 17%; gap: 0.7cqw; }
+.bookmark-card.is-long .bookmark-line {
+  font-size: clamp(7.6px, 2.5cqw, 9.6px);
+  line-height: 1.6;
+}
+.bookmark-card.is-long .bookmark-foot { font-size: clamp(7.5px, 2.9cqw, 10.5px); }
 /* ---------- 06 locked state for real guests (REVIEW_UNLOCKED = false, or ?locked=1 to preview) ---------- */
 .locked-card[hidden] { display: none; }
 .mindset-chapter.is-locked .flip-scene { display: none; }
@@ -1848,7 +1856,7 @@ body[data-view="letter"] .letter-view {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  /* 06 마인드셋: print the 9 of Cups photo plainly with the mindset message right under it
+  /* 06 마인드셋: print the 9 of Pentacles photo plainly with the mindset message right under it
      (no scratch foil, no flip — the bookmark back stays out of the paper) */
   .mindset-card-wrap .flip-scene { perspective: none; -webkit-perspective: none; container-type: normal; }
   .mindset-card-wrap .flip-card {
@@ -2208,11 +2216,11 @@ body[data-view="letter"] .letter-view {
         </figure>
         <div class="chapter-reading">
           <p>쿠키님의 소원을 현실로 끌어당기기 위한 히든 메세지에요.</p>
-          <p>조급함을 내려놓고 내 안의 고요함을 선택하세요.<br>마음이 잔잔해질 때<br>결혼과 새로운 생명이라는 소중한 인연이 찾아올 자리도 마련돼요.<br>지금도 시간은 충분하니 편안히 숨을 고르면<br>바라는 모든 것이 놀라울 만큼 제자리를 찾아갈 거에요.</p>
+          <p>조급함을 내려놓고 내 안의 고요함을 선택하세요. 마음이 잔잔해질 때 결혼과 새로운 생명이라는 소중한 인연이 찾아올 자리도 마련돼요. 지금도 시간은 충분하니 편안히 숨을 고르면 바라는 모든 것이 놀라울 만큼 제자리를 찾아갈 거에요.</p>
         </div>
       </section>
 
-      <!-- Chapter 06 · 새해에 필요한 마인드셋: locked heart card for real guests (REVIEW_UNLOCKED = false) -->
+      <!-- Chapter 06 · 새해에 필요한 마인드셋: silver heart scratch foil -> 9 of Pentacles -> tap to flip the bookmark (locked for real guests: REVIEW_UNLOCKED = false) -->
       <section class="letter-chapter mindset-chapter" id="mindsetChapter">
         <div class="chapter-head">
           <span class="chapter-index" aria-hidden="true">06</span>
@@ -2220,8 +2228,26 @@ body[data-view="letter"] .letter-view {
             <h2 class="chapter-title">새해에 필요한 마음가짐</h2>
           </div>
         </div>
-        <p class="chapter-summary">[작성 중]</p>
+        <p class="chapter-summary">나는 이미 충분히 온전하다는 믿음으로 여유를 지키는 해</p>
         <figure class="chapter-photo mindset-card-wrap">
+          <div class="flip-scene" id="mindsetScene">
+            <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
+              <div class="flip-face flip-front">
+                <img class="mindset-photo" id="mindsetPhoto" src="photo-06.webp" alt="9 of Pentacles 타로 카드" width="1400" height="1867" loading="lazy" decoding="async" draggable="false">
+                <canvas class="scratch-foil" id="scratchCanvas" aria-hidden="true"></canvas>
+                <button type="button" class="scratch-all" id="scratchAllBtn">한 번에 긁기</button>
+              </div>
+              <div class="flip-face flip-back" aria-hidden="true">
+                <div class="bookmark-card is-long">
+                  <span class="bookmark-top" aria-hidden="true">✦</span>
+                  <p class="bookmark-line">쿠키님은 지금 이대로도<br>충분히 온전하고 빛나는 사람이에요.<br>아직 손에 잡히지 않은 것들 때문에<br>나를 부족하다고 여기지 마세요.<br>모든 일은 이미 제자리를 찾아가고 있고<br>그저 현실로 드러나기까지<br>물리적인 시간이 조금 필요할 뿐이거든요.</p>
+                  <p class="bookmark-line">결과가 눈앞에 오기 전까지<br>스스로를 재촉하기보다는<br>지금껏 걸어온 나를 먼저 인정해 주고<br>충분히 만족해 주세요.<br>내가 내 안의 단단한 자존감을 지킬 때<br>모든 바람은 때에 맞춰<br>자연스레 이뤄질 거에요.</p>
+                  <span class="bookmark-foot" aria-hidden="true">9 of Pentacles · 2027</span>
+                </div>
+              </div>
+            </div>
+            <p class="flip-hint" id="flipHint">눌러서 뒤집기</p>
+          </div>
           <!-- real-guest lock: shown when REVIEW_UNLOCKED is false or the link has ?locked=1 -->
           <div class="locked-card" id="mindsetLocked" hidden>
             <div class="locked-heart">
@@ -2242,9 +2268,10 @@ body[data-view="letter"] .letter-view {
           </div>
         </figure>
         <p class="mindset-locked-note">오픈채팅 소감, 네이버 구매 후기, 인스타(@noojitarot) 스토리·게시글 태그 등<br>여러분만의 후기를 들려주시면 확인 후 히든 메시지를 열어볼 수 있어요.</p>
-        <!-- PDF keepsake / print: the mindset message is printed right under the card photo once written -->
+        <!-- PDF keepsake / print: the mindset message is printed right under the 9 of Pentacles photo -->
         <div class="chapter-reading mindset-reading" id="mindsetReading">
-          <p>[작성 중]</p>
+          <p>쿠키님은 지금 이대로도 충분히 온전하고 빛나는 사람이에요. 아직 손에 잡히지 않은 것들 때문에 나를 부족하다고 여기지 마세요. 모든 일은 이미 제자리를 찾아가고 있고 그저 현실로 드러나기까지 물리적인 시간이 조금 필요할 뿐이거든요.</p>
+          <p>결과가 눈앞에 오기 전까지 스스로를 재촉하기보다는 지금껏 걸어온 나를 먼저 인정해 주고 충분히 만족해 주세요. 내가 내 안의 단단한 자존감을 지킬 때 모든 바람은 때에 맞춰 자연스레 이뤄질 거에요.</p>
         </div>
       </section>
 
@@ -2485,7 +2512,7 @@ body[data-view="letter"] .letter-view {
   });
 
   /* ---------- 06 새해에 필요한 마인드셋: one big heart-shaped card ----------
-     The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (9 of Cups) under a
+     The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (9 of Pentacles) under a
      <canvas> silver foil that fills the heart. Dragging (touch / mouse / pen) rubs the foil away with
      destination-out; once ~34% of the heart area is cleared (or the small '한 번에 긁기' button is tapped)
      the leftover foil fades out, the photo shows and the card can be tapped to flip to the cream heart
@@ -2496,10 +2523,9 @@ body[data-view="letter"] .letter-view {
     var canvas = document.getElementById('scratchCanvas');
     var photoEl = document.getElementById('mindsetPhoto');
     var allBtn = document.getElementById('scratchAllBtn');
+    if (!sceneEl || !cardEl || !canvas || !photoEl) return;
 
-    /* locked preview for real guests: REVIEW_UNLOCKED = false, or ?locked=1 in the URL.
-       Checked before the flip-card elements: a locked guest only needs the locked heart card
-       (the flip card is not in the page until the chapter 06 reading is written). */
+    /* locked preview for real guests: REVIEW_UNLOCKED = false, or ?locked=1 in the URL */
     var reviewUnlocked = REVIEW_UNLOCKED;
     try {
       var lockParam = new URLSearchParams(window.location.search).get('locked');
@@ -2513,7 +2539,6 @@ body[data-view="letter"] .letter-view {
       if (lockedEl) lockedEl.hidden = false;
       return;
     }
-    if (!sceneEl || !cardEl || !canvas || !photoEl) return;
 
     var ctx = canvas.getContext('2d');
     var revealed = false, flipped = false, revealedAt = 0;
@@ -2939,6 +2964,9 @@ body[data-view="letter"] .letter-view {
     var qa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
     var introEl = q('.intro-note');
     var chapters = qa('.letter-chapter').map(function (sec) {
+      /* a locked chapter (06 마인드셋 while REVIEW_UNLOCKED = false): the PDF keeps the lock too —
+         no card photo and no mindset message, only the one-line summary and the review note */
+      var locked = sec.classList.contains('is-locked');
       var imgEl = q('.chapter-photo img', sec);
       var slot = q('.photo-slot', sec);
       var paras = qa('.chapter-reading p', sec).map(function (p) { return blockText(p); }).filter(function (t) { return !!t; });
@@ -2961,10 +2989,12 @@ body[data-view="letter"] .letter-view {
         title: normText((q('.chapter-title', sec) || {}).textContent || ''),
         summary: normText((q('.chapter-summary', sec) || {}).textContent || ''),
         summaryColor: (function () { var el = q('.chapter-summary', sec); return el ? (getComputedStyle(el).color || '') : ''; })(),
-        imgSrc: imgEl ? imgEl.getAttribute('src') : null,
+        locked: locked,
+        lockedNote: locked ? blockText(q('.mindset-locked-note', sec)) : '',
+        imgSrc: (imgEl && !locked) ? imgEl.getAttribute('src') : null,
         slot: slotData,
-        paras: paras,
-        blocks: blocks
+        paras: locked ? [] : paras,
+        blocks: locked ? [] : blocks
       };
     });
     var signEl = q('.letter-sign span');
@@ -3077,7 +3107,7 @@ body[data-view="letter"] .letter-view {
     var pad = 12, innerW = CW - pad * 2, PLACEHOLDER_H = 390, MAX_PHOTO_H = 540;
     var firstChapter = true;
     content.chapters.forEach(function (ch, ci) {
-      var photo = images && images[ci] ? images[ci] : null;
+      var photo = (!ch.locked && images && images[ci]) ? images[ci] : null;
       var phW = innerW;
       var phH = photo ? Math.round(innerW * photo.naturalHeight / photo.naturalWidth) : PLACEHOLDER_H;
       if (photo && phH > MAX_PHOTO_H) {
@@ -3097,10 +3127,10 @@ body[data-view="letter"] .letter-view {
 
       if (!firstChapter) {
         y += 14;
-        if (room() < headH + 40 + frameH * 0.55) newPage();
+        if (room() < headH + 40 + (ch.locked ? 0 : frameH * 0.55)) newPage();
       }
       /* keep the chapter heading together with its photo: if the photo cannot follow, start a page */
-      if (room() < headH + frameH + 26) newPage();
+      if (!ch.locked && room() < headH + frameH + 26) newPage();
       if (!firstChapter && y > MT + 24) drawDottedRule(ctx, MX, W - MX, y - 6);
 
       /* heading */
@@ -3119,6 +3149,14 @@ body[data-view="letter"] .letter-view {
         });
       }
       y += headH;
+
+      if (ch.locked) {
+        /* locked chapter: no card photo and no mindset message, only the note on how to unlock */
+        if (ch.lockedNote) drawParagraph(ch.lockedNote, { gapBefore: 0, font: '23px sans-serif', lineH: 38, color: '#755558' });
+        y += 24;
+        firstChapter = false;
+        return;
+      }
 
       /* photo (or dashed placeholder) in a soft white frame */
       ctx.fillStyle = '#FFFDF9';
