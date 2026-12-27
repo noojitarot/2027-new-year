@@ -2201,6 +2201,11 @@ body[data-view="letter"] .letter-view {
           </div>
         </div>
         <p class="chapter-summary">고요한 마음의 여백 위로 바라는 인연이 스며드는 해</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-05.webp" alt="32번 Quieting the Mind 오라클 카드" width="1400" height="1867" loading="lazy" decoding="async">
+          </div>
+        </figure>
         <div class="chapter-reading">
           <p>쿠키님의 소원을 현실로 끌어당기기 위한 히든 메세지에요.</p>
           <p>조급함을 내려놓고 내 안의 고요함을 선택하세요.<br>마음이 잔잔해질 때<br>결혼과 새로운 생명이라는 소중한 인연이 찾아올 자리도 마련돼요.<br>지금도 시간은 충분하니 편안히 숨을 고르면<br>바라는 모든 것이 놀라울 만큼 제자리를 찾아갈 거에요.</p>
@@ -2796,7 +2801,6 @@ body[data-view="letter"] .letter-view {
      and headings move whole to the next page, so nothing is ever cut at the bottom edge. Each page
      carries the cream border, the gold rule and a footer "GUEST_NAME 님께 · page / total". */
   function wrapText(ctx, text, maxWidth) {
-    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
     var lines = [], line = '';
     function addWord(w) {
       if (!w) return;
@@ -2813,7 +2817,12 @@ body[data-view="letter"] .letter-view {
       }
       line = chunk;
     }
-    for (var k = 0; k < words.length; k++) addWord(words[k]);
+    /* an explicit line break (\n) in the text starts a new line, just as <br> does on the page */
+    String(text || '').split('\n').forEach(function (seg) {
+      if (line) { lines.push(line); line = ''; }
+      var words = seg.replace(/\s+/g, ' ').trim().split(' ');
+      for (var k = 0; k < words.length; k++) addWord(words[k]);
+    });
     if (line) lines.push(line);
     return lines;
   }
@@ -2913,6 +2922,17 @@ body[data-view="letter"] .letter-view {
 
   function normText(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
+  /* Paragraph text for the PDF. A <br> is a deliberate line break in the letter
+     (05 히든 메시지), so keep it as \n rather than gluing the two lines together. */
+  function blockText(el) {
+    if (!el) return '';
+    var c = el.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('br'), function (br) {
+      br.parentNode.replaceChild(document.createTextNode('\n'), br);
+    });
+    return String(c.textContent || '').split('\n').map(normText).filter(function (t) { return !!t; }).join('\n');
+  }
+
   /* Read the letter exactly as it is shown on screen, so the PDF always follows the page edits. */
   function collectLetterContent() {
     var q = function (sel, root) { return (root || document).querySelector(sel); };
@@ -2921,10 +2941,10 @@ body[data-view="letter"] .letter-view {
     var chapters = qa('.letter-chapter').map(function (sec) {
       var imgEl = q('.chapter-photo img', sec);
       var slot = q('.photo-slot', sec);
-      var paras = qa('.chapter-reading p', sec).map(function (p) { return normText(p.textContent); }).filter(function (t) { return !!t; });
+      var paras = qa('.chapter-reading p', sec).map(function (p) { return blockText(p); }).filter(function (t) { return !!t; });
       /* month sub-headings (04 월별 운세) + paragraphs, kept in their reading order */
       var blocks = qa('.chapter-reading p, .chapter-reading .month-title', sec).map(function (el) {
-        return { kind: el.classList.contains('month-title') ? 'head' : 'para', text: normText(el.textContent) };
+        return { kind: el.classList.contains('month-title') ? 'head' : 'para', text: blockText(el) };
       }).filter(function (b) { return !!b.text; });
       var slotData = null;
       if (slot) {
