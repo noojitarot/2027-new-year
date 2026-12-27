@@ -2525,12 +2525,15 @@ body[data-view="letter"] .letter-view {
     var allBtn = document.getElementById('scratchAllBtn');
     if (!sceneEl || !cardEl || !canvas || !photoEl) return;
 
-    /* locked preview for real guests: REVIEW_UNLOCKED = false, or ?locked=1 in the URL */
+    /* locked preview for real guests: REVIEW_UNLOCKED = false, or ?locked=1 in the URL.
+       Preview the open card with ?locked=0 or ?unlocked=1. */
     var reviewUnlocked = REVIEW_UNLOCKED;
     try {
-      var lockParam = new URLSearchParams(window.location.search).get('locked');
+      var qs = new URLSearchParams(window.location.search);
+      var lockParam = qs.get('locked');
       if (lockParam === '1') reviewUnlocked = false;
       else if (lockParam === '0') reviewUnlocked = true;
+      else if (qs.get('unlocked') === '1') reviewUnlocked = true;
     } catch (e) {}
     if (!reviewUnlocked) {
       var chapterEl = document.getElementById('mindsetChapter');
