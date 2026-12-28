@@ -1241,15 +1241,6 @@ body[data-view="letter"] .letter-view {
   color: var(--burgundy);
   text-align: left;
 }
-/* Letter-with-heart emoji tucked right after the salutation ("재란빵 님께 💌"). */
-.salutation-emoji {
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-  font-size: 0.95em;
-  letter-spacing: 0;
-  line-height: 1;
-  vertical-align: -0.12em;
-}
-
 .intro-note {
   margin: 18px 2px 22px;
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -2073,12 +2064,12 @@ body[data-view="letter"] .letter-view {
         <img class="letter-logo" src="../sample/letter-logo.webp" alt="Happy New Year">
       </header>
 
-      <p class="letter-salutation"><span id="guestName">재란빵</span> 님께 <span class="salutation-emoji">💌</span></p>
+      <p class="letter-salutation"><span id="guestName">재란빵</span> 님께</p>
 
       <div class="dot-rule" aria-hidden="true"></div>
 
       <p class="intro-note">
-        안녕하세요, <span class="guest-name" id="guestNameIntro">재란빵</span>님💗 누지입니다. 2027 정미년을 응원하며 차분히 타로 카드를 펼쳐보았어요. 새해의 흐름과 더불어 한 해를 보내는 데 도움이 될 만한 중요한 메시지들을 담아보았으니 앞으로의 시간을 준비하는 작은 길잡이가 되었으면 좋겠습니다.
+        안녕하세요, <span class="guest-name" id="guestNameIntro">재란빵</span>님💌 누지입니다. 2027 정미년을 응원하며 차분히 타로 카드를 펼쳐보았어요. 새해의 흐름과 더불어 한 해를 보내는 데 도움이 될 만한 중요한 메시지들을 담아보았으니 앞으로의 시간을 준비하는 작은 길잡이가 되었으면 좋겠습니다.
       </p>
 
       <!-- Chapter 01 · 2027년 전반 운세 -->
@@ -3033,13 +3024,8 @@ body[data-view="letter"] .letter-view {
     ctx.fillStyle = '#6E232B';
     ctx.font = '38px Hahmlet, "MaruBuri", "Noto Serif CJK KR", Georgia, serif';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '2.2px';
-    var salText = GUEST_NAME + ' 님께';
-    ctx.fillText(salText, MX, y + 142);
-    var salW = ctx.measureText(salText).width;
+    ctx.fillText(GUEST_NAME + ' 님께', MX, y + 142);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-    ctx.fillText('💌', MX + salW + 10, y + 144);
-    ctx.font = '38px Hahmlet, "MaruBuri", "Noto Serif CJK KR", Georgia, serif';
     drawDottedRule(ctx, MX, W - MX, y + 166);
     y += 208;
 
