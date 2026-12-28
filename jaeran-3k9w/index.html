@@ -3071,11 +3071,13 @@ body[data-view="letter"] .letter-view {
     }
 
     /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as at least
-       two lines of its paragraph so a month heading never sits alone at the bottom edge. */
+       two lines of its paragraph so a month heading never sits alone at the bottom edge.
+       The 6px gap that drawParagraph adds after a heading counts toward that room too — without
+       it, a heading could land with only 2 lines left and then be stranded alone on the page. */
     function drawMonthHeading(text) {
       var MH_H = 42;
       if (y > MT + 4) {
-        if (room() < 18 + MH_H + BODY_LINE * 2) newPage();
+        if (room() < 18 + MH_H + 6 + BODY_LINE * 2) newPage();
         else y += 18;
       }
       ctx.textAlign = 'left';
