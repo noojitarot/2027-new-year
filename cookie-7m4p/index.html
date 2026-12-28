@@ -1879,10 +1879,20 @@ body[data-view="letter"] .letter-view {
   .mindset-card-wrap .scratch-all,
   .mindset-card-wrap .flip-hint,
   .mindset-card-wrap .locked-card { display: none !important; }
+  /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
   .mindset-reading {
     display: block !important;
-    margin-top: 12px;
+    margin: 14px 2px 0;
+    text-align: center;
+    font-family: 'MaruBuri', 'Hahmlet', serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: -0.01em;
+    color: var(--burgundy);
+    word-break: keep-all;
   }
+  .mindset-reading p { margin: 0; }
   /* locked guest (review not confirmed yet): the PDF keeps the lock too */
   .mindset-chapter.is-locked .chapter-photo,
   .mindset-chapter.is-locked .mindset-reading { display: none !important; }
@@ -2259,10 +2269,9 @@ body[data-view="letter"] .letter-view {
           </div>
         </figure>
         <p class="mindset-locked-note">오픈채팅 소감, 네이버 구매 후기, 인스타(@noojitarot) 스토리·게시글 태그 등<br>여러분만의 후기를 들려주시면 확인 후 히든 메시지를 열어볼 수 있어요.</p>
-        <!-- PDF keepsake / print: the mindset message is printed right under the 9 of Pentacles photo -->
-        <div class="chapter-reading mindset-reading" id="mindsetReading">
-          <p>쿠키님은 지금 이대로도 충분히 온전하고 빛나는 사람이에요. 내 안에 충분한 매력과 재능이 있음을 알아주세요. 아직 손에 잡히지 않은 것들 때문에 나를 부족하다고 여기지 마세요. 모든 일은 이미 제자리를 찾아가고 있고 그저 현실로 드러나기까지 물리적인 시간이 조금 필요할 뿐이거든요.</p>
-          <p>내 안의 단단한 자존감을 지킬 때 모든 바람은 때에 맞춰 자연스레 이뤄질 거에요.</p>
+        <!-- PDF keepsake / print: only the heart bookmark's 4 lines, printed right under the 9 of Pentacles photo -->
+        <div class="mindset-reading" id="mindsetReading">
+          <p>내 안에 충분한 매력과 재능이 있음을 알아주세요.<br>내 안의 단단한 자존감을 지킬 때<br>모든 바람은 때에 맞춰<br>자연스레 이뤄질 거에요.</p>
         </div>
       </section>
 
@@ -2964,6 +2973,9 @@ body[data-view="letter"] .letter-view {
       var imgEl = q('.chapter-photo img', sec);
       var slot = q('.photo-slot', sec);
       var paras = qa('.chapter-reading p', sec).map(function (p) { return blockText(p); }).filter(function (t) { return !!t; });
+      /* 06 마음가짐: the heart bookmark's 4 lines only (no long paragraph body) */
+      var quoteEl = !locked ? q('.mindset-reading', sec) : null;
+      var quoteLines = quoteEl ? blockText(quoteEl).split('\n').filter(function (t) { return !!t; }) : [];
       /* month sub-headings (04 월별 운세) + paragraphs, kept in their reading order */
       var blocks = qa('.chapter-reading p, .chapter-reading .month-title', sec).map(function (el) {
         return { kind: el.classList.contains('month-title') ? 'head' : 'para', text: blockText(el) };
@@ -2987,6 +2999,7 @@ body[data-view="letter"] .letter-view {
         lockedNote: locked ? blockText(q('.mindset-locked-note', sec)) : '',
         imgSrc: (imgEl && !locked) ? imgEl.getAttribute('src') : null,
         slot: slotData,
+        quote: locked ? [] : quoteLines,
         paras: locked ? [] : paras,
         blocks: locked ? [] : blocks
       };
@@ -3076,6 +3089,22 @@ body[data-view="letter"] .letter-view {
         i += fit;
         if (i < lines.length) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; }
       }
+    }
+
+    /* 06 마음가짐: the heart bookmark's 4 lines, centered under the card photo */
+    function drawMindsetQuote(lines) {
+      var QF = '500 28px "MaruBuri", "Hahmlet", "Noto Serif CJK KR", Georgia, serif';
+      var QLH = 48, QPAD = 14;
+      if (room() < lines.length * QLH + QPAD * 2) newPage();
+      var cy = y + QPAD;
+      ctx.textAlign = 'center';
+      ctx.font = QF;
+      ctx.fillStyle = '#6E232B';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      lines.forEach(function (ln, i) {
+        ctx.fillText(ln, W / 2, cy + i * QLH + QLH * 0.72);
+      });
+      y = cy + lines.length * QLH + QPAD;
     }
 
     /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as at least
@@ -3197,6 +3226,14 @@ body[data-view="letter"] .letter-view {
         });
       }
       y += frameH + 30;
+
+      /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
+      if (ch.quote && ch.quote.length) {
+        drawMindsetQuote(ch.quote);
+        y += 24;
+        firstChapter = false;
+        return;
+      }
 
       var blocks = (ch.blocks && ch.blocks.length) ? ch.blocks : ch.paras.map(function (t) { return { kind: 'para', text: t }; });
       var started = false, prevHead = false;

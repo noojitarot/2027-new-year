@@ -1870,10 +1870,20 @@ body[data-view="letter"] .letter-view {
   .mindset-card-wrap .scratch-all,
   .mindset-card-wrap .flip-hint,
   .mindset-card-wrap .locked-card { display: none !important; }
+  /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
   .mindset-reading {
     display: block !important;
-    margin-top: 12px;
+    margin: 14px 2px 0;
+    text-align: center;
+    font-family: 'MaruBuri', 'Hahmlet', serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: -0.01em;
+    color: var(--burgundy);
+    word-break: keep-all;
   }
+  .mindset-reading p { margin: 0; }
   /* locked guest (review not confirmed yet): the PDF keeps the lock too */
   .mindset-chapter.is-locked .chapter-photo,
   .mindset-chapter.is-locked .mindset-reading { display: none !important; }
@@ -2252,10 +2262,9 @@ body[data-view="letter"] .letter-view {
           </div>
         </figure>
         <p class="mindset-locked-note">오픈채팅 소감, 네이버 구매 후기, 인스타(@noojitarot) 스토리·게시글 태그 등<br>여러분만의 후기를 들려주시면 확인 후 히든 메시지를 열어볼 수 있어요.</p>
-        <!-- PDF keepsake / print: the mindset message is printed right under the IX The Hermit photo -->
-        <div class="chapter-reading mindset-reading" id="mindsetReading">
-          <p>재란빵님께 필요한 마음가짐은 밖으로 향하던 시선을 거두고 내면의 목소리에 귀를 기울여 보는 연습이에요. 외부에서 조언을 얻는 것도 좋지만 나의 직관을 믿어도 좋아요. 주변의 이야기는 참고만 할 뿐 마지막 결정과 중심은 스스로에게 두어 보세요.</p>
-          <p>조용히 나에게 집중하는 시간 속에서 가장 선명한 답을 만나게 될 거에요.</p>
+        <!-- PDF keepsake / print: only the heart bookmark's 4 lines, printed right under the IX The Hermit photo -->
+        <div class="mindset-reading" id="mindsetReading">
+          <p>내면의 목소리에 귀를 기울여 보세요.<br>외부 조언보다 나의 직관을 믿어도 좋아요.<br>조용히 나에게 집중하는 시간 속에서<br>가장 선명한 답을 만나게 될 거에요.</p>
         </div>
       </section>
 
@@ -2956,6 +2965,9 @@ body[data-view="letter"] .letter-view {
       var imgEl = q('.chapter-photo img', sec);
       var slot = q('.photo-slot', sec);
       var paras = qa('.chapter-reading p', sec).map(function (p) { return blockText(p); }).filter(function (t) { return !!t; });
+      /* 06 마음가짐: the heart bookmark's 4 lines only (no long paragraph body) */
+      var quoteEl = !locked ? q('.mindset-reading', sec) : null;
+      var quoteLines = quoteEl ? blockText(quoteEl).split('\n').filter(function (t) { return !!t; }) : [];
       /* month sub-headings (04 월별 운세) + paragraphs, kept in their reading order */
       var blocks = qa('.chapter-reading p, .chapter-reading .month-title', sec).map(function (el) {
         return { kind: el.classList.contains('month-title') ? 'head' : 'para', text: blockText(el) };
@@ -2979,6 +2991,7 @@ body[data-view="letter"] .letter-view {
         lockedNote: locked ? blockText(q('.mindset-locked-note', sec)) : '',
         imgSrc: (imgEl && !locked) ? imgEl.getAttribute('src') : null,
         slot: slotData,
+        quote: locked ? [] : quoteLines,
         paras: locked ? [] : paras,
         blocks: locked ? [] : blocks
       };
@@ -3068,6 +3081,22 @@ body[data-view="letter"] .letter-view {
         i += fit;
         if (i < lines.length) { newPage(); ctx.textAlign = 'left'; ctx.font = font; ctx.fillStyle = color; }
       }
+    }
+
+    /* 06 마음가짐: the heart bookmark's 4 lines, centered under the card photo */
+    function drawMindsetQuote(lines) {
+      var QF = '500 28px "MaruBuri", "Hahmlet", "Noto Serif CJK KR", Georgia, serif';
+      var QLH = 48, QPAD = 14;
+      if (room() < lines.length * QLH + QPAD * 2) newPage();
+      var cy = y + QPAD;
+      ctx.textAlign = 'center';
+      ctx.font = QF;
+      ctx.fillStyle = '#6E232B';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      lines.forEach(function (ln, i) {
+        ctx.fillText(ln, W / 2, cy + i * QLH + QLH * 0.72);
+      });
+      y = cy + lines.length * QLH + QPAD;
     }
 
     /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as the start
@@ -3197,6 +3226,14 @@ body[data-view="letter"] .letter-view {
         });
       }
       y += frameH + 30;
+
+      /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
+      if (ch.quote && ch.quote.length) {
+        drawMindsetQuote(ch.quote);
+        y += 24;
+        firstChapter = false;
+        return;
+      }
 
       var blocks = (ch.blocks && ch.blocks.length) ? ch.blocks : ch.paras.map(function (t) { return { kind: 'para', text: t }; });
       var started = false, prevHead = false;
