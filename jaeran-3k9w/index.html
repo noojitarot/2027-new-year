@@ -3070,14 +3070,20 @@ body[data-view="letter"] .letter-view {
       }
     }
 
-    /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as at least
-       two lines of its paragraph so a month heading never sits alone at the bottom edge.
-       The 6px gap that drawParagraph adds after a heading counts toward that room too — without
-       it, a heading could land with only 2 lines left and then be stranded alone on the page. */
-    function drawMonthHeading(text) {
-      var MH_H = 42;
+    /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as the start
+       of its paragraph so a month heading never sits alone at the bottom edge.
+       drawParagraph adds a 6px gap after a heading and will not split a paragraph so that a
+       single line is stranded on the next page — so a 3-line paragraph needs all 3 lines beside
+       the heading, and any other length needs at least 2 lines. */
+    function drawMonthHeading(text, nextText) {
+      var MH_H = 42, GAP = 6;
+      var needLines = 2;
+      if (nextText) {
+        ctx.font = BODY_FONT;
+        if (wrapText(ctx, nextText, CW).length === 3) needLines = 3;
+      }
       if (y > MT + 4) {
-        if (room() < 18 + MH_H + 6 + BODY_LINE * 2) newPage();
+        if (room() < 18 + MH_H + GAP + BODY_LINE * needLines) newPage();
         else y += 18;
       }
       ctx.textAlign = 'left';
@@ -3194,9 +3200,10 @@ body[data-view="letter"] .letter-view {
 
       var blocks = (ch.blocks && ch.blocks.length) ? ch.blocks : ch.paras.map(function (t) { return { kind: 'para', text: t }; });
       var started = false, prevHead = false;
-      blocks.forEach(function (b) {
+      blocks.forEach(function (b, bi) {
         if (b.kind === 'head') {
-          drawMonthHeading(b.text);
+          var nextB = blocks[bi + 1];
+          drawMonthHeading(b.text, (nextB && nextB.kind === 'para') ? nextB.text : '');
           started = true; prevHead = true;
         } else {
           drawParagraph(b.text, { gapBefore: !started ? 0 : (prevHead ? 6 : PARA_GAP) });
