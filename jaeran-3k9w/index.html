@@ -1241,17 +1241,13 @@ body[data-view="letter"] .letter-view {
   color: var(--burgundy);
   text-align: left;
 }
-/* Small watercolor / pressed four-leaf clover tucked at the right end of the salutation row,
-   resting on the blush dotted rule (clover.webp — transparent botanical cutout, ~28px tall). */
-.salutation-clover {
-  position: absolute;
-  right: 0;
-  bottom: -15px;
-  height: 29px;
-  width: auto;
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
+/* Letter-with-heart emoji tucked right after the salutation ("재란빵 님께 💌"). */
+.salutation-emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 0.95em;
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: -0.12em;
 }
 
 .intro-note {
@@ -2077,7 +2073,7 @@ body[data-view="letter"] .letter-view {
         <img class="letter-logo" src="../sample/letter-logo.webp" alt="Happy New Year">
       </header>
 
-      <p class="letter-salutation"><span id="guestName">재란빵</span> 님께<img class="salutation-clover" src="../sample/clover.webp" alt="" aria-hidden="true"></p>
+      <p class="letter-salutation"><span id="guestName">재란빵</span> 님께 <span class="salutation-emoji">💌</span></p>
 
       <div class="dot-rule" aria-hidden="true"></div>
 
@@ -3004,7 +3000,7 @@ body[data-view="letter"] .letter-view {
     };
   }
 
-  function renderLetterPdf(content, images, cloverImg, logoImg) {
+  function renderLetterPdf(content, images, logoImg) {
     var W = 1240, H = 1754;
     var MX = 110, MT = 112, MB = 170;        /* content box: leaves room for the footer lines */
     var CW = W - MX * 2, BOTTOM = H - MB;
@@ -3037,13 +3033,14 @@ body[data-view="letter"] .letter-view {
     ctx.fillStyle = '#6E232B';
     ctx.font = '38px Hahmlet, "MaruBuri", "Noto Serif CJK KR", Georgia, serif';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '2.2px';
-    ctx.fillText(GUEST_NAME + ' 님께', MX, y + 142);
+    var salText = GUEST_NAME + ' 님께';
+    ctx.fillText(salText, MX, y + 142);
+    var salW = ctx.measureText(salText).width;
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+    ctx.fillText('💌', MX + salW + 10, y + 144);
+    ctx.font = '38px Hahmlet, "MaruBuri", "Noto Serif CJK KR", Georgia, serif';
     drawDottedRule(ctx, MX, W - MX, y + 166);
-    if (cloverImg) {
-      var clH = 72, clW = Math.round(clH * cloverImg.naturalWidth / cloverImg.naturalHeight);
-      ctx.drawImage(cloverImg, W - MX - clW - 2, y + 180 - clH, clW, clH);
-    }
     y += 208;
 
     var BODY_FONT = '27px sans-serif', BODY_LINE = 44, BODY_COLOR = '#3D2124';
@@ -3285,14 +3282,12 @@ body[data-view="letter"] .letter-view {
     var loads = content.chapters.map(function (ch) {
       return ch.imgSrc ? loadPdfImage(ch.imgSrc) : Promise.resolve(null);
     });
-    loads.push(loadPdfImage('../sample/clover.webp'));
     loads.push(loadPdfImage('../sample/letter-logo.webp'));
     Promise.all(loads).then(function (all) {
       var logo = all.pop() || null;
-      var clover = all.pop() || null;
-      renderLetterPdf(content, all, clover, logo);
+      renderLetterPdf(content, all, logo);
     }).catch(function () {
-      renderLetterPdf(content, [], null, null);
+      renderLetterPdf(content, [], null);
     });
   }
 
