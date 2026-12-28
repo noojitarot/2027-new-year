@@ -2202,7 +2202,7 @@ body[data-view="letter"] .letter-view {
         </div>
       </section>
 
-      <!-- Chapter 06 · 새해에 필요한 마인드셋: silver heart scratch foil card -> IX The Hermit -> tap to flip the bookmark (locked for real guests: REVIEW_UNLOCKED = false) -->
+      <!-- Chapter 06 · 새해에 필요한 마인드셋: silver heart scratch foil card -> IX The Hermit -> tap to flip the bookmark (unlocked for 재란빵 님: REVIEW_UNLOCKED = true; ?locked=1 previews the lock) -->
       <section class="letter-chapter mindset-chapter" id="mindsetChapter">
         <div class="chapter-head">
           <span class="chapter-index" aria-hidden="true">06</span>
@@ -2228,7 +2228,7 @@ body[data-view="letter"] .letter-view {
             </div>
             <p class="flip-hint" id="flipHint">눌러서 뒤집기</p>
           </div>
-          <!-- real-guest lock: shown when REVIEW_UNLOCKED is false or the link has ?locked=1 -->
+          <!-- real-guest lock: shown when REVIEW_UNLOCKED is false or the link has ?locked=1 (currently unlocked for 재란빵 님) -->
           <div class="locked-card" id="mindsetLocked" hidden>
             <div class="locked-heart">
               <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -2279,8 +2279,8 @@ body[data-view="letter"] .letter-view {
      and the PDF header/footer. */
   var GUEST_NAME = '재란빵';
   /* ---------- Review lock for the 06 mindset card ----------
-     Real guest (재란빵 님): REVIEW_UNLOCKED = false → the heart card stays locked until the
-     open-chat 소감 / 후기가 확인된다.
+     Real guest (재란빵 님): REVIEW_UNLOCKED = true (2026-12-28, 수인님 요청으로 해제) → she can
+     scratch the silver heart and flip the card on her default link.
      Sample (누룽지 님): REVIEW_UNLOCKED = true → anyone can scratch / flip the heart card.
      A real guest whose open-chat 소감 is not confirmed yet: set REVIEW_UNLOCKED = false
      (or add ?locked=1 to their link while testing) → the card shows the soft-locked heart,
@@ -2301,7 +2301,7 @@ body[data-view="letter"] .letter-view {
     if (g6el) g6el.textContent = GUEST_NAME;
   })();
 
-  var REVIEW_UNLOCKED = false;   /* real guest (재란빵 님): locked until review is confirmed */
+  var REVIEW_UNLOCKED = true;   /* real guest (재란빵 님): unlocked 2026-12-28 so she can scratch / flip directly */
 
   /* paper snowfall inside the arched window glass: 26 flakes, 2-6 px, spread across the pane
      (kept light so the two drifting animations stay smooth on mobile / in-app browsers) */
