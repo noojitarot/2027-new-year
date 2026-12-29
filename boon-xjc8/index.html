@@ -1820,6 +1820,11 @@ body[data-view="letter"] .letter-view {
     break-inside: avoid;
     page-break-inside: avoid;
   }
+  /* 04 월별 운세: keep each month heading together with its paragraph so it never sits alone at a page bottom */
+  .chapter-reading .month-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
   .letter-chapter { padding-top: 3mm; }
   .letter-chapter:first-of-type { padding-top: 0; }
   .photo-slot, .letter-salutation {
