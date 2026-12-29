@@ -1862,7 +1862,9 @@ body[data-view="letter"] .letter-view {
   .mindset-card-wrap .scratch-all,
   .mindset-card-wrap .flip-hint,
   .mindset-card-wrap .locked-card { display: none !important; }
-  /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
+  /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo
+     (the long mindset paragraph in .mindset-reading stays off the printed keepsake;
+     data-quote is filled from the bookmark's .bookmark-line on load) */
   .mindset-reading {
     display: block !important;
     margin: 14px 2px 0;
@@ -1875,7 +1877,8 @@ body[data-view="letter"] .letter-view {
     color: var(--burgundy);
     word-break: keep-all;
   }
-  .mindset-reading p { margin: 0; }
+  .mindset-reading p { display: none; }
+  .mindset-reading::before { content: attr(data-quote); display: block; white-space: pre-line; }
   /* locked guest (review not confirmed yet): the PDF keeps the lock too */
   .mindset-chapter.is-locked .chapter-photo,
   .mindset-chapter.is-locked .mindset-reading { display: none !important; }
@@ -2092,11 +2095,11 @@ body[data-view="letter"] .letter-view {
           </div>
         </figure>
         <div class="chapter-reading">
-          <p>2026년은 정말 바쁘고 변화가 많은 한 해였을 거에요. 타워 카드가 나온 만큼 물리적인 환경(취업 등) 자체가 크게 달라지는 일도 있었겠어요. 그 안에서 적응하고 버텨내는 것만으로도 쉽지 않았을 텐데요. 지나온 시간만으로도 충분히 잘 해내신 거에요. 분명 그 과정에서 얻은 값진 경험이 남았다고 보여요.</p>
+          <p>2026년은 정말 바쁘고 변화가 많은 한 해였을 거에요. 타워 카드가 나온 만큼 물리적인 환경(취업, 이사 등) 자체가 크게 달라지는 일도 있었겠어요. 그 안에서 적응하고 버텨내는 것만으로도 쉽지 않았을 텐데요. 지나온 시간만으로도 충분히 잘 해내신 거에요. 분명 그 과정에서 얻은 값진 경험이 남았다고 보여요.</p>
           <p>2027년에도 바쁜 흐름은 이어져요. 다만 이제는 이전보다 상황을 파악하는 눈치도 생기고, 쌓아 온 경험 덕분에 조금씩 여유가 생길 거에요. 활동 반경도 넓어지고 외부에서 움직이는 일도 여전히 많겠어요. 그만큼 다양한 경험을 하게 되고 한 단계 더 성장할 수 있는 시기에요. 특히 어떤 분야에서는 안정적으로 자리를 잡고 주변의 인정을 받으면서 맡은 일에 대한 책임도 더욱 커질 수 있어요. 역량을 발휘할 기회도 많아질 거에요.</p>
           <p>다만 바쁜 일정 속에서 체력과 스트레스 관리는 꼭 신경 써야 해요. 해야 할 일이 많아지는 만큼 스스로를 돌보는 일도 중요해요. 별다른 문제가 없는데도 혼자 생각이 많아지고 걱정을 키우는 모습은 경계할 필요가 있어요. 아직 일어나지 않은 일까지 미리 염려하며 스스로를 지치게 만들지 않았으면 좋겠어요.</p>
           <p>2027년에 필요한 조언은 인내심이에요. 힘 카드가 보여주듯이 지금은 마음이 앞서기보다 하나씩 단계를 밟아가는 과정이 중요해요. 조급해하지 않아도 돼요. 지나가는 모든 과정이 결국 나를 성장시키고 있다는 사실을 기억했으면 좋겠어요. 꾸준히 나아가는 힘을 기르는 시기에요.</p>
-          <p>2028년에는 또 한 번 변화의 흐름이 크게 들어와요. 다만 이 변화가 반드시 직장이나 이직을 의미하는 것은 아니에요. 생활 환경이나 인간관계 그리고 내가 속해 있는 상황에서 새로운 움직임이 생기는 등 여러 방면에서 달라지는 점이 찾아올 수 있어요. 그동안 익숙하게 유지해 왔던 것들이 바뀌거나 새로운 가능성을 고민하게 되는 시기일 수 있겠어요. 2027년에 쌓아가는 경험과 역량이 그때를 준비하는 밑거름이 될 수 있으니 새해를 소중하게 보내며 나아가면 좋겠어요.</p>
+          <p>2028년에는 또 한 번 변화의 흐름이 크게 들어와요. 다만 이 변화가 반드시 직장이나 이직을 의미하는 것은 아니에요. 생활 환경이나 인간관계 그리고 내가 속해 있는 상황에서 새로운 움직임이 생기는 등 여러 방면에서 달라지는 점이 찾아올 수 있어요. 그동안 익숙하게 유지해 왔던 것들이 바뀌거나 새로운 가능성을 고민하게 되는 시기일 수 있겠어요. 2027년에 쌓아가는 경험과 역량이 그때를 준비하는 밑거름이 될 수 있으니 새해를 소중하게 보내시길 바라요.</p>
         </div>
       </section>
 
@@ -2224,7 +2227,7 @@ body[data-view="letter"] .letter-view {
               <div class="flip-face flip-back" aria-hidden="true">
                 <div class="bookmark-card">
                   <span class="bookmark-top" aria-hidden="true">✦</span>
-                  <p class="bookmark-line">[작성 중]</p>
+                  <p class="bookmark-line">내 안엔 아직 깨어나지 않은<br>사자 같은 힘과 결단력이 있어요.<br>서두르지 않아도 괜찮으니 나를 믿고<br>나만의 속도로 여유롭게 나아가세요.</p>
                 </div>
               </div>
             </div>
@@ -2250,9 +2253,9 @@ body[data-view="letter"] .letter-view {
           </div>
         </figure>
         <p class="mindset-locked-note">오픈채팅 소감, 네이버 구매 후기, 인스타(@noojitarot) 스토리·게시글 태그 등<br>여러분만의 후기를 들려주시면 확인 후 히든 메시지를 열어볼 수 있어요.</p>
-        <!-- PDF keepsake / print: the mindset message is printed right under the card photo once written -->
+        <!-- 06 본문(긴 마음가짐 글). The PDF keepsake / print shows only the heart bookmark's 4 lines (see .mindset-reading print rule + data-quote). -->
         <div class="mindset-reading" id="mindsetReading">
-          <p>[작성 중]</p>
+          <p>내게는 충분한 능력과 결단력이 있다는 사실을 기억했으면 좋겠어요. 지금 당장 모든 것을 보여주거나 서둘러 결과를 만들어낼 필요는 없어요. 겉으로는 조금 느긋해 보일지라도 내 안에는 해낼 수 있는 힘과 잠재력이 있거든요. 마치 아직 깨어나지 않은 사자처럼요. 그러니 스스로를 과소평가하거나 조급해하지 마세요. 연애든 일이든 충분히 살펴보고 경험하면서 나만의 속도로 나아가도 괜찮아요. 필요할 때는 누구보다 과감하게 움직일 수 있는 사람이니, 지금은 나 자신을 믿고 마음의 여유를 가지는 것이 중요해요.</p>
         </div>
       </section>
 
@@ -2304,6 +2307,19 @@ body[data-view="letter"] .letter-view {
   })();
 
   var REVIEW_UNLOCKED = false;   /* real guest (보온 님): locked until review is confirmed */
+
+  /* 06 마음가짐: the print keepsake shows only the heart bookmark's 4 lines, so hand them
+     to the print-only .mindset-reading as its data-quote (the long paragraph stays out of print). */
+  (function syncMindsetPrintQuote() {
+    var bm = document.querySelector('#mindsetChapter .flip-back .bookmark-line');
+    var mr = document.getElementById('mindsetReading');
+    if (!bm || !mr) return;
+    var c = bm.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('br'), function (br) {
+      br.parentNode.replaceChild(document.createTextNode('\n'), br);
+    });
+    mr.setAttribute('data-quote', c.textContent.trim());
+  })();
 
   /* paper snowfall inside the arched window glass: 26 flakes, 2-6 px, spread across the pane
      (kept light so the two drifting animations stay smooth on mobile / in-app browsers) */
@@ -2954,7 +2970,7 @@ body[data-view="letter"] .letter-view {
       var slot = q('.photo-slot', sec);
       var paras = qa('.chapter-reading p', sec).map(function (p) { return blockText(p); }).filter(function (t) { return !!t; });
       /* 06 마음가짐: the heart bookmark's 4 lines only (no long paragraph body) */
-      var quoteEl = !locked ? q('.mindset-reading', sec) : null;
+      var quoteEl = !locked ? q('.flip-back .bookmark-line', sec) : null;
       var quoteLines = quoteEl ? blockText(quoteEl).split('\n').filter(function (t) { return !!t; }) : [];
       /* month sub-headings (04 월별 운세) + paragraphs, kept in their reading order */
       var blocks = qa('.chapter-reading p, .chapter-reading .month-title', sec).map(function (el) {
