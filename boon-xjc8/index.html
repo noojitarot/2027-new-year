@@ -2194,12 +2194,18 @@ body[data-view="letter"] .letter-view {
           </div>
         </div>
         <p class="chapter-summary">새해 소원에 맞춰 뽑아본 비밀 메세지에요</p>
+        <figure class="chapter-photo">
+          <div class="photo-frame">
+            <img class="photo-real" src="photo-05.webp" alt="히든 메시지 타로 카드 19 Waking the Lion" width="1400" height="1867" loading="lazy" decoding="async">
+          </div>
+        </figure>
         <div class="chapter-reading">
-          <p>[작성 중]</p>
+          <p>보온님은 2027년 모든 일이 큰 탈 없이 무탈하게 흘러가고 일상 속 작은 행복들을 놓치지 않기를 바라셨네요. 19번 사자 깨우기 카드는 그 무탈함과 행복이 가만히 기다릴 때가 아니라 내 안의 용기를 깨워 한 걸음 내딛을 때 찾아온다고 말해줘요. 아직 모든 것이 확실하지 않고 작은 망설임이 남더라도 모든 일이 결국 잘 풀릴 거라는 믿음을 가지고 먼저 움직여 보세요.</p>
+          <p>그렇다고 거창한 모험을 해야 한다는 뜻은 아니에요. 스스로를 믿고 마음을 열어 작은 행복을 지켜내는 일 역시 큰 용기와 단단함이 필요한 선택이거든요. 내면의 힘과 진실함으로 나아가는 이상 보온님의 2027년은 결코 흔들리지 않을 거에요. 올 한 해 용기 있게 내딛는 걸음마다 바랐던 편안함과 반짝이는 기쁨이 가득하길 진심으로 응원할게요.</p>
         </div>
       </section>
 
-      <!-- Chapter 06 · 새해에 필요한 마인드셋: heart scratch foil card -> tap to flip the bookmark (locked for real guests: REVIEW_UNLOCKED = false; the card photo photo-06.webp is added once she sends it) -->
+      <!-- Chapter 06 · 새해에 필요한 마인드셋: heart scratch foil card -> tap to flip the bookmark (locked for real guests: REVIEW_UNLOCKED = false; card photo photo-06.webp) -->
       <section class="letter-chapter mindset-chapter" id="mindsetChapter">
         <div class="chapter-head">
           <span class="chapter-index" aria-hidden="true">06</span>
@@ -2211,7 +2217,7 @@ body[data-view="letter"] .letter-view {
           <div class="flip-scene" id="mindsetScene">
             <div class="flip-card" id="mindsetCard" role="button" tabindex="0" aria-label="은색 하트를 문질러 카드를 열고, 탭해서 뒤집어 보세요">
               <div class="flip-face flip-front">
-                <!-- 카드 사진이 도착하면 이 자리에 photo-06.webp를 넣어요 (width·height·alt도 사진에 맞춰) -->
+                <img class="mindset-photo" id="mindsetPhoto" src="photo-06.webp" alt="4 of Swords 타로 카드" width="1400" height="1867" loading="lazy" decoding="async" draggable="false">
                 <canvas class="scratch-foil" id="scratchCanvas" aria-hidden="true"></canvas>
                 <button type="button" class="scratch-all" id="scratchAllBtn">한 번에 긁기</button>
               </div>
@@ -2487,7 +2493,7 @@ body[data-view="letter"] .letter-view {
   });
 
   /* ---------- 06 새해에 필요한 마인드셋: one big heart-shaped card ----------
-     The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (9 of Pentacles) under a
+     The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (4 of Swords) under a
      <canvas> silver foil that fills the heart. Dragging (touch / mouse / pen) rubs the foil away with
      destination-out; once ~34% of the heart area is cleared (or the small '한 번에 긁기' button is tapped)
      the leftover foil fades out, the photo shows and the card can be tapped to flip to the cream heart
