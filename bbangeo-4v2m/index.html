@@ -96,8 +96,8 @@
 }
 /* Nanum Myeongjo (3.0 MB TTF) was removed: no rule asks for it any more (the bookmark back and
    the locked-heart title use the 'MaruBuri', 'Hahmlet', serif stack). */
-/* Title / subtitle serif lettering (salutation "누룽지 님께", 01~06 chapter titles, one-line
-   summaries, month sub-headings, bookmark back, locked-heart title, signature): these stacks
+/* Title / subtitle serif lettering (salutation "누룽지 님께", 01~05 chapter titles, one-line
+   summaries, bookmark back, locked-heart title, signature): these stacks
    ask for 'MaruBuri' first — NAVER's MaruBuri (the same font set as the intro page, SIL Open
    Font License), bundled right beside this page (same-origin, no CDN). 'Hahmlet' is the next
    family: the serif the iOS mini-app renders natively if the bundled file is ever missing.
@@ -160,7 +160,7 @@ html, body {
   min-height: 100%;
   background: var(--stage-dark);
   color: var(--ink);
-  /* Everything that is read (intro, 01~05 readings, monthly paragraphs, notices, UI labels,
+  /* Everything that is read (intro, 01~04 readings, notices, UI labels,
      buttons) is Pretendard; only the titles and subtitles switch to MaruBuri / Hahmlet. */
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
@@ -1300,11 +1300,6 @@ body[data-view="letter"] .letter-view {
   word-break: keep-all;
   color: var(--dusty-rose);
 }
-/* 04 월별 운세: a special, kit-only chapter — its summary stands out in botanical green */
-.chapter-summary.summary-green {
-  color: #4C7D5B;
-  font-weight: 600;
-}
 .chapter-photo {
   margin: 0 0 14px;
 }
@@ -1369,32 +1364,8 @@ body[data-view="letter"] .letter-view {
 .chapter-reading p + p {
   margin-top: 0.95em;
 }
-/* 04 2027년 월별 운세: each month's sub-heading + its paragraph */
-.chapter-reading .month-title {
-  margin: 1.15em 0 0.25em;
-  font-family: 'MaruBuri', 'Hahmlet', serif;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: var(--burgundy);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.chapter-reading .month-title:first-child {
-  margin-top: 0;
-}
-.chapter-reading .month-title::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(180, 116, 109, 0.75);
-  flex: 0 0 auto;
-}
 
-/* ---------- 06 새해에 필요한 마인드셋: one big HEART-shaped card ----------
+/* ---------- 05 새해에 필요한 마인드셋: one big HEART-shaped card ----------
    The whole card is a single heart (clip-path polygon shared by both faces):
    front = 9 of Pentacles photo under a silver foil you rub off with a finger,
    back  = clean rose-burgundy paper heart (no inner line) with the mindset message in MaruBuri. */
@@ -1590,7 +1561,7 @@ body[data-view="letter"] .letter-view {
   letter-spacing: 0.16em;
   color: rgba(233, 205, 153, 0.86);
 }
-/* ---------- 06 locked state for real guests (REVIEW_UNLOCKED = false, or ?locked=1 to preview) ---------- */
+/* ---------- 05 locked state for real guests (REVIEW_UNLOCKED = false, or ?locked=1 to preview) ---------- */
 .locked-card[hidden] { display: none; }
 .mindset-chapter.is-locked .flip-scene { display: none; }
 .locked-heart {
@@ -1698,7 +1669,7 @@ body[data-view="letter"] .letter-view {
   align-items: center;
   justify-content: center;
   /* generous air beneath the signature line (수인님 IMG_1242: the gap to the buttons read as
-     too tight) — 18px above from the 06 heart card, 42px below before the button row. */
+     too tight) — 18px above from the 05 heart card, 42px below before the button row. */
   margin: 18px 0 42px;
   font-family: 'MaruBuri', 'Hahmlet', serif;
   font-size: 13px;
@@ -1816,14 +1787,9 @@ body[data-view="letter"] .letter-view {
     print-color-adjust: exact;
   }
   .letter-chapter, .letter-head-clean, .letter-salutation,
-  .chapter-head, .photo-frame, .chapter-reading .month-title {
+  .chapter-head, .photo-frame {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-  /* 04 월별 운세: keep each month heading together with its paragraph so it never sits alone at a page bottom */
-  .chapter-reading .month-title {
-    break-after: avoid;
-    page-break-after: avoid;
   }
   /* one-line summaries keep their full desktop size on paper (the on-screen auto-fit is for phones) */
   .chapter-summary { font-size: 13px !important; }
@@ -1833,7 +1799,7 @@ body[data-view="letter"] .letter-view {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  /* 06 마인드셋: print the 9 of Pentacles photo plainly with the mindset message right under it
+  /* 05 마인드셋: print the 9 of Pentacles photo plainly with the mindset message right under it
      (no scratch foil, no flip — the bookmark back stays out of the paper) */
   .mindset-card-wrap .flip-scene { perspective: none; -webkit-perspective: none; container-type: normal; }
   .mindset-card-wrap .flip-card {
@@ -1864,7 +1830,7 @@ body[data-view="letter"] .letter-view {
   .mindset-card-wrap .scratch-all,
   .mindset-card-wrap .flip-hint,
   .mindset-card-wrap .locked-card { display: none !important; }
-  /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo
+  /* 05 마음가짐: only the heart bookmark's 4 lines, centered under the card photo
      (the long mindset paragraph in .mindset-reading stays off the printed keepsake;
      data-quote is filled from the bookmark's .bookmark-line on load) */
   .mindset-reading {
@@ -2154,24 +2120,10 @@ body[data-view="letter"] .letter-view {
         </div>
       </section>
 
-      <!-- Chapter 04 · 2027년 월별 운세 -->
+      <!-- Chapter 04 · 히든 메시지 -->
       <section class="letter-chapter">
         <div class="chapter-head">
           <span class="chapter-index" aria-hidden="true">04</span>
-          <div>
-            <h2 class="chapter-title">2027년 월별 운세</h2>
-          </div>
-        </div>
-        <p class="chapter-summary">[작성 중]</p>
-        <div class="chapter-reading">
-          <p>[작성 중]</p>
-        </div>
-      </section>
-
-      <!-- Chapter 05 · 히든 메시지 -->
-      <section class="letter-chapter">
-        <div class="chapter-head">
-          <span class="chapter-index" aria-hidden="true">05</span>
           <div>
             <h2 class="chapter-title">히든 메시지</h2>
           </div>
@@ -2187,10 +2139,10 @@ body[data-view="letter"] .letter-view {
         </div>
       </section>
 
-      <!-- Chapter 06 · 새해에 필요한 마인드셋: heart scratch foil card (Seven of Cups) -> tap to flip the bookmark (locked for real guests: REVIEW_UNLOCKED = false) -->
+      <!-- Chapter 05 · 새해에 필요한 마인드셋: heart scratch foil card (Seven of Cups) -> tap to flip the bookmark (locked for real guests: REVIEW_UNLOCKED = false) -->
       <section class="letter-chapter mindset-chapter" id="mindsetChapter">
         <div class="chapter-head">
-          <span class="chapter-index" aria-hidden="true">06</span>
+          <span class="chapter-index" aria-hidden="true">05</span>
           <div>
             <h2 class="chapter-title">새해에 필요한 마음가짐</h2>
           </div>
@@ -2233,7 +2185,7 @@ body[data-view="letter"] .letter-view {
           </div>
         </figure>
         <p class="mindset-locked-note">오픈채팅 소감, 네이버 구매 후기, 인스타(@noojitarot) 스토리·게시글 태그 등<br>여러분만의 후기를 들려주시면 확인 후 히든 메시지를 열어볼 수 있어요.</p>
-        <!-- 06 본문(긴 마음가짐 글). The PDF keepsake / print shows only the heart bookmark's lines (see .mindset-reading print rule + data-quote). -->
+        <!-- 05 본문(긴 마음가짐 글). The PDF keepsake / print shows only the heart bookmark's lines (see .mindset-reading print rule + data-quote). -->
         <div class="mindset-reading" id="mindsetReading">
           <p>꿈꾸는 것들에 한계를 두지 않길 바라요. 아직 현실적으로 갖추지 못했더라도 원하는 삶이 무엇이고 어디까지 나아가고 싶은지 마음껏 상상해 보세요. 지금은 멀어 보이는 목표일지라도 미리 가능성을 닫아 둘 필요는 없답니다.</p>
           <p>다만 꿈을 꾸는 것과 그 꿈 안에 머무르는 것은 달라요. 생각만 많아져 여러 가능성을 저울질하다 정작 아무것도 시작하지 못하지 않도록 우선순위를 정하고 하나씩 현실로 옮겨 가 보세요.</p>
@@ -2265,7 +2217,7 @@ body[data-view="letter"] .letter-view {
      It fills the letter salutation ("○○ 님께"), the intro sentence ("○○ 님을 위해"),
      and the PDF header/footer. */
   var GUEST_NAME = '빵어잉';
-  /* ---------- Review lock for the 06 mindset card ----------
+  /* ---------- Review lock for the 05 mindset card ----------
      Real guest (빵어잉 님): REVIEW_UNLOCKED = false → the heart card stays locked until the
      open-chat 소감 / 후기가 확인된다.
      Sample (누룽지 님): REVIEW_UNLOCKED = true → anyone can scratch / flip the heart card.
@@ -2290,7 +2242,7 @@ body[data-view="letter"] .letter-view {
 
   var REVIEW_UNLOCKED = false;   /* real guest (빵어잉 님): locked until review is confirmed */
 
-  /* 06 마음가짐: the print keepsake shows only the heart bookmark's 4 lines, so hand them
+  /* 05 마음가짐: the print keepsake shows only the heart bookmark's 4 lines, so hand them
      to the print-only .mindset-reading as its data-quote (the long paragraph stays out of print). */
   (function syncMindsetPrintQuote() {
     var bm = document.querySelector('#mindsetChapter .flip-back .bookmark-line');
@@ -2303,9 +2255,9 @@ body[data-view="letter"] .letter-view {
     mr.setAttribute('data-quote', c.textContent.trim());
   })();
 
-  /* One-line chapter summaries: the longest (04, 39 chars) runs wider than the paper on 390px/375px
-     phones, so shrink that summary's font just enough to keep the whole line visible (no clipping,
-     still one line). Summaries that already fit are left alone. */
+  /* One-line chapter summaries: any summary wider than the paper on 390px/375px phones has its
+     font shrunk just enough to keep the whole line visible (no clipping, still one line).
+     Summaries that already fit are left alone. */
   (function fitChapterSummaries() {
     var els = Array.prototype.slice.call(document.querySelectorAll('.chapter-summary'));
     if (!els.length) return;
@@ -2489,7 +2441,7 @@ body[data-view="letter"] .letter-view {
       var lazyPhotos = letterView.querySelectorAll('img[loading="lazy"]');
       for (var lp = 0; lp < lazyPhotos.length; lp++) lazyPhotos[lp].loading = 'eager';
       window.scrollTo(0, 0);
-      /* the 06 마인드셋 scratch canvas can only measure its size once the letter is on screen */
+      /* the 05 마인드셋 scratch canvas can only measure its size once the letter is on screen */
       try { window.dispatchEvent(new Event('nooji-letter-open')); } catch (err) {}
     }, 1320));
   }
@@ -2521,7 +2473,7 @@ body[data-view="letter"] .letter-view {
     });
   });
 
-  /* ---------- 06 새해에 필요한 마인드셋: one big heart-shaped card ----------
+  /* ---------- 05 새해에 필요한 마인드셋: one big heart-shaped card ----------
      The whole card is a heart (CSS clip-path polygon). The front is photo-06.webp (the card she sends) under a
      <canvas> silver foil that fills the heart. Dragging (touch / mouse / pen) rubs the foil away with
      destination-out; once ~34% of the heart area is cleared (or the small '한 번에 긁기' button is tapped)
@@ -2960,7 +2912,7 @@ body[data-view="letter"] .letter-view {
   function normText(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
   /* Paragraph text for the PDF. A <br> is a deliberate line break in the letter
-     (05 히든 메시지), so keep it as \n rather than gluing the two lines together. */
+     (04 히든 메시지), so keep it as \n rather than gluing the two lines together. */
   function blockText(el) {
     if (!el) return '';
     var c = el.cloneNode(true);
@@ -2976,19 +2928,15 @@ body[data-view="letter"] .letter-view {
     var qa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
     var introEl = q('.intro-note');
     var chapters = qa('.letter-chapter').map(function (sec) {
-      /* a locked chapter (06 마인드셋 while REVIEW_UNLOCKED = false): the PDF keeps the lock too —
+      /* a locked chapter (05 마인드셋 while REVIEW_UNLOCKED = false): the PDF keeps the lock too —
          no card photo and no mindset message, only the one-line summary and the review note */
       var locked = sec.classList.contains('is-locked');
       var imgEl = q('.chapter-photo img', sec);
       var slot = q('.photo-slot', sec);
       var paras = qa('.chapter-reading p', sec).map(function (p) { return blockText(p); }).filter(function (t) { return !!t; });
-      /* 06 마음가짐: the heart bookmark's 4 lines only (no long paragraph body) */
+      /* 05 마음가짐: the heart bookmark's 4 lines only (no long paragraph body) */
       var quoteEl = !locked ? q('.flip-back .bookmark-line', sec) : null;
       var quoteLines = quoteEl ? blockText(quoteEl).split('\n').filter(function (t) { return !!t; }) : [];
-      /* month sub-headings (04 월별 운세) + paragraphs, kept in their reading order */
-      var blocks = qa('.chapter-reading p, .chapter-reading .month-title', sec).map(function (el) {
-        return { kind: el.classList.contains('month-title') ? 'head' : 'para', text: blockText(el) };
-      }).filter(function (b) { return !!b.text; });
       var slotData = null;
       if (slot) {
         var spans = qa('span', slot);
@@ -3009,8 +2957,7 @@ body[data-view="letter"] .letter-view {
         imgSrc: (imgEl && !locked) ? imgEl.getAttribute('src') : null,
         slot: slotData,
         quote: locked ? [] : quoteLines,
-        paras: locked ? [] : paras,
-        blocks: locked ? [] : blocks
+        paras: locked ? [] : paras
       };
     });
     var signEl = q('.letter-sign span');
@@ -3096,7 +3043,7 @@ body[data-view="letter"] .letter-view {
       }
     }
 
-    /* 06 마음가짐: the heart bookmark's 4 lines, centered under the card photo */
+    /* 05 마음가짐: the heart bookmark's 4 lines, centered under the card photo */
     function drawMindsetQuote(lines) {
       var QF = '500 28px "MaruBuri", "Hahmlet", "Noto Serif CJK KR", Georgia, serif';
       var QLH = 48, QPAD = 14;
@@ -3110,29 +3057,6 @@ body[data-view="letter"] .letter-view {
         ctx.fillText(ln, W / 2, cy + i * QLH + QLH * 0.72);
       });
       y = cy + lines.length * QLH + QPAD;
-    }
-
-    /* Month sub-heading (04 월별 운세): bold burgundy label, kept on the same page as the start
-       of its paragraph so a month heading never sits alone at the bottom edge.
-       drawParagraph adds a 6px gap after a heading and will not split a paragraph so that a
-       single line is stranded on the next page — so a 3-line paragraph needs all 3 lines beside
-       the heading, and any other length needs at least 2 lines. */
-    function drawMonthHeading(text, nextText) {
-      var MH_H = 42, GAP = 6;
-      var needLines = 2;
-      if (nextText) {
-        ctx.font = BODY_FONT;
-        if (wrapText(ctx, nextText, CW).length === 3) needLines = 3;
-      }
-      if (y > MT + 4) {
-        if (room() < 18 + MH_H + GAP + BODY_LINE * needLines) newPage();
-        else y += 18;
-      }
-      ctx.textAlign = 'left';
-      ctx.font = 'bold 27px "Hahmlet", "MaruBuri", sans-serif';
-      ctx.fillStyle = '#6E232B';
-      ctx.fillText(text, MX, y + 26);
-      y += MH_H;
     }
 
     /* ---- intro note ---- */
@@ -3240,7 +3164,7 @@ body[data-view="letter"] .letter-view {
       }
       y += frameH + 30;
 
-      /* 06 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
+      /* 05 마음가짐: only the heart bookmark's 4 lines, centered under the card photo */
       if (ch.quote && ch.quote.length) {
         drawMindsetQuote(ch.quote);
         y += 24;
@@ -3248,23 +3172,16 @@ body[data-view="letter"] .letter-view {
         return;
       }
 
-      var blocks = (ch.blocks && ch.blocks.length) ? ch.blocks : ch.paras.map(function (t) { return { kind: 'para', text: t }; });
-      var started = false, prevHead = false;
-      blocks.forEach(function (b, bi) {
-        if (b.kind === 'head') {
-          var nextB = blocks[bi + 1];
-          drawMonthHeading(b.text, (nextB && nextB.kind === 'para') ? nextB.text : '');
-          started = true; prevHead = true;
-        } else {
-          drawParagraph(b.text, { gapBefore: !started ? 0 : (prevHead ? 6 : PARA_GAP) });
-          started = true; prevHead = false;
-        }
+      var started = false;
+      ch.paras.forEach(function (t) {
+        drawParagraph(t, { gapBefore: started ? PARA_GAP : 0 });
+        started = true;
       });
       y += 24;
       firstChapter = false;
     });
 
-    /* ---- sign line only: the letter body ends with 06 새해에 필요한 마인드셋 ---- */
+    /* ---- sign line only: the letter body ends with 05 새해에 필요한 마인드셋 ---- */
     if (content.sign) {
       if (room() < 70) newPage();
       y += 18;
